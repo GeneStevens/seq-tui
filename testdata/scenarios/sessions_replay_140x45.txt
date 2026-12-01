@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  Tab: target · F: attack                                                                                                                    
- REPLAY | Testgrounds | nothing heard yet | tui-ann-1: message 30 of 30  Left, Right step  Home, End  Esc back                ? help  q quit
+ REPLAY | Testgrounds | nothing heard yet | tui-ann-1: message 34 of 34  Left, Right step  Home, End  Esc back                ? help  q quit

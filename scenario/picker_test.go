@@ -72,7 +72,7 @@ func TestPickerListsTheAccountsCharactersAndPreselectsTheNewest(t *testing.T) {
 			}
 		})
 		p.LogOut()
-		time.Sleep(5 * time.Millisecond)
+		w.Advance(time.Millisecond) // the server's clock stamps when a character was played: the next one is later
 		p = w.Pick("ann")
 	}
 	s = p.Screen(80, 24)
@@ -147,12 +147,7 @@ func TestPickerShowsOnlineCharacterAndTakesItOver(t *testing.T) {
 	}
 	choose(t, p, "Hale")
 	p.Press("enter")
-	var s2 string
-	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
-		if s2 = p.Screen(80, 24); !strings.Contains(s2, "Logging in") {
-			break
-		}
-	}
+	s2 := p.WaitScreen(80, 24, "the login to finish", func(s string) bool { return !strings.Contains(s, "Logging in") })
 	if strings.Contains(s2, "character_in_use") || strings.Contains(s2, "Logging in") || !strings.Contains(s2, "Hale") || !strings.Contains(s2, "Thornwick") {
 		t.Errorf("picking an online character does not take it over:\n%s", s2)
 	}
@@ -191,12 +186,7 @@ func TestPickerLineFreesItselfWhenTheOtherSessionLeaves(t *testing.T) {
 	}
 	other.LogOut()
 	w.Advance(7 * time.Second) // past the picker's refresh interval; the real redraw tick does the asking
-	var s string
-	for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
-		if s = p.Screen(80, 24); !strings.Contains(lineWith(s, "Hale"), "online") {
-			break
-		}
-	}
+	s := p.WaitScreen(80, 24, "Hale's line to change", func(s string) bool { return !strings.Contains(lineWith(s, "Hale"), "online") })
 	if l := lineWith(s, "Hale"); l == "" || strings.Contains(l, "online") {
 		t.Errorf("Hale's line did not change to free by itself:\n%s", s)
 	}

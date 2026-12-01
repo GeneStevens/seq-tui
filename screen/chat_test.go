@@ -320,7 +320,7 @@ func TestBubblesSitByTheirSpeakersInOpenGroundAndNeverOverAGlyph(t *testing.T) {
 	m := chatWorld()
 	talk(m)
 	v := view()
-	until := time.Now().Add(time.Hour)
+	until := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC) // a bubble in the screen's own time, not the wall clock's
 	v.Bubbles = []screen.Bubble{
 		{Name: "Aria", Text: "on my way", Until: until},
 		{Name: "Nobody", Text: "I am not here", Until: until},
@@ -357,7 +357,7 @@ func TestBubblesSitByTheirSpeakersInOpenGroundAndNeverOverAGlyph(t *testing.T) {
 func TestEveryChatPartDrawsAtItsSizeAndStylingOnlyAddsEscapes(t *testing.T) {
 	m := chatWorld()
 	talk(m)
-	until := time.Now().Add(time.Hour)
+	until := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC) // a bubble in the screen's own time, not the wall clock's
 	for _, sz := range [][2]int{{80, 24}, {81, 25}, {120, 40}, {200, 60}} {
 		for _, tc := range []struct {
 			name string
@@ -468,7 +468,7 @@ func TestMentionsFindsTheWholeWordInAnyCase(t *testing.T) {
 // The goldens of the panel, the drawer, the toast and the bubbles, at 80x24 and
 // 120x40. `make golden` rewrites them; the test only compares.
 func TestChatGoldens(t *testing.T) {
-	until := time.Now().Add(time.Hour)
+	until := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC) // a bubble in the screen's own time, not the wall clock's
 	cases := []struct {
 		name string
 		set  func(m *model.Model, v *screen.View)

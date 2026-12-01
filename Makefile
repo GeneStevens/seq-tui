@@ -1,4 +1,4 @@
-.PHONY: verify golden fixtures play play-web play-testgrounds play-reset web web-smoke web-check web-wasm-test web-nohook release-mac
+.PHONY: verify e2e golden fixtures play play-web play-testgrounds play-reset web web-smoke web-check web-wasm-test web-nohook release-mac
 
 # verify is the repo's gate (seq-design D15): gofmt check, vet, test. Under 60 s.
 # The scenarios read seq-world's packs from the module cache, which no import
@@ -14,6 +14,16 @@ verify:
 	$(MAKE) --no-print-directory web-smoke || exit 1; \
 	$(MAKE) --no-print-directory web-check || exit 1; \
 	echo "make verify: OK in $$(( $$(date +%s) - start )) s"
+
+# e2e is the end-to-end lane (docs/test-lanes.md): the tests that cannot meet the
+# unit lane's caps (a test 100 ms of CPU, a package 10 s) and so are not run by
+# `make verify`, with their assertions intact. They wait on conditions, never on
+# the wall clock, like the unit lane's: the play scripts' tests build and run the
+# real seqd (build tag e2e), and the vendored bubbletea copy is a module of its
+# own, whose tests run on timers and sleeps.
+e2e:
+	go test -tags e2e -count=1 ./scripts
+	cd third_party/bubbletea && go test -count=1 ./...
 
 # fixtures regenerates the recorded logs under testdata/logs: the hand-built ones
 # (cmd/mkfixtures) and the sessions of the client scenarios, which write their

@@ -5,7 +5,6 @@ import (
 	"context"
 	"slices"
 	"testing"
-	"time"
 
 	"github.com/coder/websocket"
 	"google.golang.org/protobuf/proto"
@@ -50,18 +49,9 @@ func TestFramedDropResumeIsExactlyOnce(t *testing.T) {
 	}
 	f1 := <-fc
 	f1.frame(11, 3) // events 11, 12, 13
-	for range 500 {
-		var last uint64
-		s.View(func(m *model.Model) { last = m.Last() })
-		if last == 13 {
-			break
-		}
-		time.Sleep(5 * time.Millisecond)
-	}
+	untilModel(s, func(m *model.Model) bool { return m.Last() == 13 })
 	f1.Close()
-	for closed, _ := s.Closed(); !closed; closed, _ = s.Closed() {
-		time.Sleep(5 * time.Millisecond)
-	}
+	untilClosed(s)
 	go func() {
 		f2 := srv.accept(t)
 		f2.next(t) // hello
@@ -76,14 +66,7 @@ func TestFramedDropResumeIsExactlyOnce(t *testing.T) {
 	if err := s.Reconnect(ctx(t)); err != nil {
 		t.Fatal(err)
 	}
-	for range 500 {
-		var last uint64
-		s.View(func(m *model.Model) { last = m.Last() })
-		if last == 15 {
-			break
-		}
-		time.Sleep(5 * time.Millisecond)
-	}
+	untilModel(s, func(m *model.Model) bool { return m.Last() == 15 })
 	s.View(func(m *model.Model) {
 		if m.Last() != 15 || len(m.Faults) != 0 || m.Duplicates != 0 || m.Connections != 2 {
 			t.Errorf("last %d faults %v dups %d connections %d", m.Last(), m.Faults, m.Duplicates, m.Connections)

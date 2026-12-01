@@ -46,7 +46,7 @@ func TestCreateLinesBodyLine(t *testing.T) {
 // The picker names each body beside the class and offers the free change, only
 // where the server allows it; with one body listed it looks as it did.
 func TestPickerLinesBodyAndChange(t *testing.T) {
-	now := time.Now()
+	now := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC) // the screen is given its time
 	both := bodiesModel(pb.BodyType_BODY_TYPE_MALE, pb.BodyType_BODY_TYPE_FEMALE)
 	one := bodiesModel(pb.BodyType_BODY_TYPE_MALE)
 	rows := []PickerRow{{ID: "a", Name: "Aria", Class: "Ranger", Body: "female", CanChange: true, Level: 3}, {ID: "b", Name: "Brin", Class: "Warrior", Body: "male", Level: 2}}

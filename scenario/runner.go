@@ -22,6 +22,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -444,7 +445,7 @@ func (p *Player) start() {
 	}
 	p.log, cfg.Log = slog, slog.Rec
 	p.Sess = client.NewSession(cfg)
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	login := p.Sess.Login
 	if p.creating {
@@ -731,11 +732,7 @@ func (p *Player) LogOut() {
 	if _, err := io.WriteString(p.in, "o"); err != nil {
 		p.w.T.Fatalf("%s: pressing the logout key: %v", p.Character, err)
 	}
-	select {
-	case <-p.done:
-	case <-time.After(5 * time.Second):
-		p.w.T.Fatalf("%s: the program did not end after the logout key", p.Character)
-	}
+	<-p.done // the program ends once the server has let the character go
 	loggedOut := p.Sess.LoggedOut()
 	p.stop()
 	p.w.players = slices.DeleteFunc(p.w.players, func(q *Player) bool { return q == p })
@@ -766,7 +763,7 @@ func (p *Player) Sync() {
 	if p.idleFrame(p.prog != nil) {
 		p.idle()
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	// A pong comes from the session's actor and can overtake an event still on its
 	// way from a space; the server is made idle first, so that what it sent is on
@@ -809,10 +806,11 @@ func (p *Player) driveDuo(ctx context.Context) {
 		select {
 		case <-stepped:
 			done = true
-		case <-time.After(200 * time.Microsecond):
+		default:
 			if p.waitingOn(s) {
 				p.tick(s)
 			}
+			runtime.Gosched()
 		}
 	}
 	if err := s.Ping(ctx); err != nil {
@@ -845,7 +843,7 @@ func (p *Player) idle() { p.idleFrame(false) }
 func (p *Player) idleFrame(frame bool) (sent bool) {
 	t := p.w.T
 	t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
+	h := startHang()
 	for {
 		ok, commanding := false, false
 		p.probe(func(a *app.App) {
@@ -863,10 +861,10 @@ func (p *Player) idleFrame(frame bool) (sent bool) {
 			p.tick(p.sessions()...)
 			continue
 		}
-		if time.Now().After(deadline) {
+		if h.over() {
 			t.Fatalf("%s: the program did not finish handling %d key presses", p.Character, p.keys)
 		}
-		time.Sleep(200 * time.Microsecond)
+		runtime.Gosched() // the program's own goroutine runs, and the probe above waits for its loop
 	}
 }
 
@@ -916,10 +914,21 @@ func (p *Player) tick(ss ...*client.Session) {
 // sessions sent so far and every player has everything the server sent: a
 // ping on each session (a session answers in the order it was written to), then
 // the server idle, then a ping again. The clock does not move.
+//
+// While some intent has no result, the round is made once more. One round is not
+// always all of it: the server's answer to an intent can still be on its way when
+// the round's last pong is in, so under load a result was missed and the program
+// seemed to wait for the clock, which was then moved for an answer that had
+// needed no time; the screen drawn after it showed everything one tick later than
+// the scenario's steps make it. An intent that does wait for the clock is
+// pending after the second round as after the first, so the second costs nothing
+// but its pings. (Whether to make it is the models' state, not a time; and it is
+// made once, not until nothing changes, so that the pongs in a session's log, which
+// the replay screen counts, are the same from run to run.)
 func (w *World) barrier() {
 	t := w.T
 	t.Helper()
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	pingAll := func() {
 		for _, q := range w.players {
@@ -930,9 +939,25 @@ func (w *World) barrier() {
 			}
 		}
 	}
-	pingAll()
-	w.Srv.Idle()
-	pingAll()
+	round := func() {
+		pingAll()
+		w.Srv.Idle()
+		pingAll()
+	}
+	round()
+	if w.pending() {
+		round()
+	}
+}
+
+// pending says some player's session has an intent without its result.
+func (w *World) pending() (any bool) {
+	for _, q := range w.players {
+		for _, s := range q.sessions() {
+			s.View(func(m *model.Model) { any = any || len(m.PendingIntents()) > 0 })
+		}
+	}
+	return any
 }
 
 // Type presses the keys of the text, one letter at a time, all written before
@@ -973,20 +998,19 @@ func (p *Player) Notice() (text string, bad bool) {
 	return
 }
 
-// Eventually waits, in real time and without moving the server's clock, until
-// pred holds on the model and the program shows the connection as up: for what
-// the program does by itself, such as dialling again after a drop.
+// Eventually waits, without moving the server's clock, until pred holds on the
+// model and the program shows the connection as up: for what the program does by
+// itself, such as dialling again after a drop, and what the server does outside
+// the clock. It waits on the condition: the model's own change, which the session
+// announces (Changed), and then the program's turn to draw it. No wall-clock
+// limit: a wait that never ends is the package's own to stop, and one that spins
+// is stopped by its CPU budget (see HangCPU).
 func (p *Player) Eventually(what string, pred func(*model.Model) bool) {
 	t := p.w.T
 	t.Helper()
-	began := time.Now()
-	defer func() {
-		if d := time.Since(began); d > 300*time.Millisecond {
-			t.Logf("SLOW eventually %s: %v", what, d)
-		}
-	}()
-	deadline := time.Now().Add(5 * time.Second)
+	h := startHang()
 	for {
+		changed := p.Sess.Changed() // before reading, so no change is missed
 		ok := false
 		p.Model(func(m *model.Model) { ok = pred(m) })
 		online := false
@@ -995,49 +1019,63 @@ func (p *Player) Eventually(what string, pred func(*model.Model) bool) {
 			p.Sync()
 			return
 		}
-		if time.Now().After(deadline) {
-			t.Fatalf("%s: gave up waiting for %s", p.Character, what)
+		if ok { // the model is there: the program has yet to show it
+			if h.over() {
+				t.Fatalf("%s: gave up waiting for %s: the program does not show the connection up", p.Character, what)
+			}
+			runtime.Gosched()
+			continue
 		}
-		time.Sleep(time.Millisecond)
+		p.await(changed, nil, what)
+	}
+}
+
+// await blocks until one of the session channels says the model changed, or the
+// program ends (a test that waits for what cannot come then fails at once).
+func (p *Player) await(changed, duoChanged <-chan struct{}, what string) {
+	select {
+	case <-changed:
+	case <-duoChanged: // nil when there is no second character: never ready
+	case <-p.done:
+		p.w.T.Helper()
+		p.w.T.Fatalf("%s: the program ended while waiting for %s", p.Character, what)
 	}
 }
 
 // DuoEventually waits for pred to hold of the second character's model, for what
-// the server does outside the clock (its own handoff).
+// the server does outside the clock (its own handoff). Like Eventually it waits on
+// the sessions' changes, the second character's and the first's.
 func (p *Player) DuoEventually(what string, pred func(*model.Model) bool) {
 	t := p.w.T
 	t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
 	for {
+		changed := p.Sess.Changed()
+		var duoChanged <-chan struct{}
+		if p.duo != nil && p.duo.Session() != nil {
+			duoChanged = p.duo.Session().Changed()
+		}
 		ok := false
 		p.Duo(func(m *model.Model) { ok = pred(m) })
 		if ok {
 			p.Sync()
 			return
 		}
-		if time.Now().After(deadline) {
-			t.Fatalf("%s: gave up waiting for %s", p.second, what)
-		}
-		time.Sleep(time.Millisecond)
+		p.await(changed, duoChanged, what)
 	}
 }
 
 // Drop ends the connection as a network failure would, and waits for the
-// program to dial again and resume, in real time: the clock does not move.
+// program to dial again and resume: the clock does not move, and nothing waits on
+// real time, only on the model's count of connections and the program's turn.
 func (p *Player) Drop() {
 	t := p.w.T
 	t.Helper()
 	var n int
 	p.Model(func(m *model.Model) { n = m.Connections })
 	p.Sess.Drop()
-	began := time.Now()
-	defer func() {
-		if d := time.Since(began); d > 300*time.Millisecond {
-			t.Logf("SLOW drop: %v", d)
-		}
-	}()
-	deadline := time.Now().Add(5 * time.Second)
+	h := startHang()
 	for {
+		changed := p.Sess.Changed()
 		ok, online := false, false
 		p.Model(func(m *model.Model) { ok = m.Connections > n })
 		p.probe(func(a *app.App) { online = a.Online() })
@@ -1045,10 +1083,34 @@ func (p *Player) Drop() {
 			p.Sync()
 			return
 		}
-		if time.Now().After(deadline) {
-			t.Fatalf("%s: the program did not reconnect", p.Character)
+		if ok { // connected again: the program has yet to show it
+			if h.over() {
+				t.Fatalf("%s: the program did not show the new connection up", p.Character)
+			}
+			runtime.Gosched()
+			continue
 		}
-		time.Sleep(time.Millisecond)
+		p.await(changed, nil, "the program to reconnect")
+	}
+}
+
+// WaitScreen waits, without moving the server's clock, until the screen at w x h
+// satisfies pred, and returns it: for what the program draws once an answer it
+// asked for has come (a list the server sent, a login that finished). It waits
+// on the screen itself, the program's own turn between looks; the limit it takes
+// is CPU time (see HangCPU), never a clock.
+func (p *Player) WaitScreen(w, h int, what string, pred func(string) bool) string {
+	t := p.w.T
+	t.Helper()
+	hg := startHang()
+	for {
+		if s := p.Screen(w, h); pred(s) {
+			return s
+		}
+		if hg.over() {
+			t.Fatalf("%s: gave up waiting for %s:\n%s", p.Character, what, p.Screen(w, h))
+		}
+		runtime.Gosched()
 	}
 }
 

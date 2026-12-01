@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -108,3 +109,29 @@ func gate(what string, took, limit time.Duration, fail, warn func(string)) {
 		fail(failure)
 	}
 }
+
+// HangCPU is the CPU time a wait may burn before the scenario calls it a hang
+// (TUI-099). A wait is on the condition itself, an event or the program's turn;
+// the only limit it takes is against a spin that never ends, and that is CPU
+// time, which a busy host does not stretch the way it stretches a wall clock:
+// the same wait takes the same CPU on a quiet machine and on one at a load of 70.
+// It counts the whole process (the scenarios beside this one too), so it is
+// generous.
+const HangCPU = 60 * time.Second
+
+// cpuTime is the CPU time this process has used, user and system.
+func cpuTime() time.Duration {
+	var ru syscall.Rusage
+	if err := syscall.Getrusage(syscall.RUSAGE_SELF, &ru); err != nil {
+		return 0
+	}
+	return time.Duration(ru.Utime.Nano() + ru.Stime.Nano())
+}
+
+// hang is the start of a wait's CPU budget.
+type hang struct{ from time.Duration }
+
+func startHang() hang { return hang{cpuTime()} }
+
+// over says the process has used more than HangCPU since the wait began.
+func (h hang) over() bool { return cpuTime()-h.from > HangCPU }
