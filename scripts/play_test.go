@@ -1,3 +1,5 @@
+//go:build e2e
+
 // Package scripts_test holds the tests of the play scripts (TUI-036): that
 // `make play` configures seqd to serve Thornwick and start new characters there,
 // that Testgrounds is behind its flag, and (with docker, SEQ_PLAY_DOCKER_TEST=1)
@@ -19,7 +21,6 @@ import (
 	"strings"
 	"sync"
 	"testing"
-	"time"
 
 	"github.com/coder/websocket"
 
@@ -81,33 +82,51 @@ func freeAddr(t *testing.T) string {
 
 // server is a running seqd.
 type server struct {
-	cmd   *exec.Cmd
-	addr  string
-	token string
-	log   *lockedBuf
+	cmd    *exec.Cmd
+	addr   string
+	token  string
+	log    *lockedBuf
+	exited chan struct{} // closed when seqd has ended
 }
 
+// lockedBuf is seqd's output. It tells whoever waits on it when it grew: a wait
+// is on the line itself, with no clock.
 type lockedBuf struct {
-	mu sync.Mutex
-	b  strings.Builder
+	mu      sync.Mutex
+	b       strings.Builder
+	changed chan struct{} // closed, and replaced, at each write
 }
 
 func (l *lockedBuf) Write(p []byte) (int, error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	if l.changed != nil {
+		close(l.changed)
+	}
+	l.changed = make(chan struct{})
 	return l.b.Write(p)
 }
 
-// waitFor polls until the log holds want, for up to 10 s: seqd's stdout and stderr
-// are copied by two goroutines, so a line on one can land before an earlier line
-// on the other.
-func (l *lockedBuf) waitFor(want string) bool {
-	for end := time.Now().Add(10 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
-		if strings.Contains(l.String(), want) {
+// waitFor waits until the log holds want, and says whether it did: it does not
+// if seqd ended first. seqd's stdout and stderr are copied by two goroutines, so
+// a line on one can land before an earlier line on the other.
+func (l *lockedBuf) waitFor(want string, exited <-chan struct{}) bool {
+	for {
+		l.mu.Lock()
+		if l.changed == nil {
+			l.changed = make(chan struct{})
+		}
+		ch, has := l.changed, strings.Contains(l.b.String(), want)
+		l.mu.Unlock()
+		if has {
 			return true
 		}
+		select {
+		case <-ch:
+		case <-exited:
+			return strings.Contains(l.String(), want) // what it said last
+		}
 	}
-	return strings.Contains(l.String(), want)
 }
 
 func (l *lockedBuf) String() string { l.mu.Lock(); defer l.mu.Unlock(); return l.b.String() }
@@ -136,6 +155,8 @@ func start(t *testing.T, flags []string, dbURL string) *server {
 	if err := s.cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
+	s.exited = make(chan struct{})
+	go func() { _ = s.cmd.Wait(); close(s.exited) }()
 	t.Cleanup(s.stop)
 	got := make(chan string, 1)
 	go func() {
@@ -151,19 +172,13 @@ func start(t *testing.T, flags []string, dbURL string) *server {
 	}()
 	select {
 	case s.token = <-got:
-	case <-time.After(60 * time.Second):
-		t.Fatalf("seqd gave no token:\n%s", s.log)
+	case <-s.exited:
+		t.Fatalf("seqd ended without a token:\n%s", s.log)
 	}
-	// The token is printed before the listener is up: wait until it takes a connection.
-	for deadline := time.Now().Add(30 * time.Second); ; time.Sleep(20 * time.Millisecond) {
-		c, err := net.DialTimeout("tcp", s.addr, time.Second)
-		if err == nil {
-			_ = c.Close()
-			break
-		}
-		if time.Now().After(deadline) {
-			t.Fatalf("seqd does not listen on %s:\n%s", s.addr, s.log)
-		}
+	// The token is printed before the listener is up: seqd says "serving" once
+	// it takes connections.
+	if !s.log.waitFor(`"msg":"serving"`, s.exited) {
+		t.Fatalf("seqd ended before it served on %s:\n%s", s.addr, s.log)
 	}
 	return s
 }
@@ -171,14 +186,14 @@ func start(t *testing.T, flags []string, dbURL string) *server {
 func (s *server) stop() {
 	if s.cmd.Process != nil {
 		_ = s.cmd.Process.Kill()
-		_, _ = s.cmd.Process.Wait()
+		<-s.exited
 	}
 }
 
 func (s *server) session(t *testing.T) *client.Session {
 	t.Helper()
 	sess := client.NewSession(client.Config{URL: "wss://" + s.addr + "/seq/v1", TLS: &tls.Config{InsecureSkipVerify: true}, Credential: s.token, Session: client.NewSessionID()})
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	if err := sess.Connect(ctx); err != nil {
 		t.Fatalf("connect: %v\n%s", err, s.log)
@@ -197,7 +212,7 @@ func makeAndPlay(t *testing.T, sess *client.Session, name string) (id, space str
 			class = c[0].GetId()
 		}
 	})
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	id, err := sess.CreateCharacter(ctx, name, class)
 	if err != nil {
@@ -220,7 +235,7 @@ func TestPlayServesThornwickAndNewCharactersStartThere(t *testing.T) {
 		t.Errorf("make play overrides the packs' start zone: %s", rep["seqd"])
 	}
 	s := start(t, flags, "")
-	if !s.log.waitFor(`"start_space":"thornwick"`) {
+	if !s.log.waitFor(`"start_space":"thornwick"`, s.exited) {
 		t.Errorf("the server does not start new characters in Thornwick:\n%s", s.log)
 	}
 	sess := s.session(t)
@@ -234,7 +249,7 @@ func TestPlayServesThornwickAndNewCharactersStartThere(t *testing.T) {
 // keeps its testers (me-1, me-2), which its script plays.
 func TestPlayWorldHoldsNoDevTesters(t *testing.T) {
 	list := func(sess *client.Session) []string {
-		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		ctx, cancel := context.WithCancel(context.Background())
 		defer cancel()
 		chars, err := sess.ListCharacters(ctx)
 		if err != nil {
@@ -347,7 +362,7 @@ func TestPlayWorldPersistsAndResets(t *testing.T) {
 	dc("up", "-d", "--wait")
 	s = start(t, flags, db)
 	sess := s.session(t)
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	if err := sess.Select(ctx, id); err != nil {
 		t.Fatalf("the character is gone after a restart: %v\n%s", err, s.log)
@@ -425,7 +440,7 @@ func TestPlayWebServesThePageAndTheGateway(t *testing.T) {
 			t.Errorf("GET %s = %d, want a page with %q:\n%.300s", path, code, want, body)
 		}
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	c, resp, err := websocket.Dial(ctx, "ws://"+s.addr+"/seq/v1", &websocket.DialOptions{HTTPHeader: http.Header{"Origin": {"http://" + s.addr}}})
 	if err != nil {

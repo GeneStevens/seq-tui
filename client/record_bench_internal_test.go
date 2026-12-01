@@ -1,8 +1,8 @@
 package client
 
 import (
+	"runtime"
 	"testing"
-	"time"
 
 	"github.com/GeneStevens/seq-tui/model"
 	"github.com/GeneStevens/seq-tui/record"
@@ -33,10 +33,12 @@ func BenchmarkRecordOne(b *testing.B) {
 	s.Close()
 }
 
-// discardSlow is a disk that takes 20 µs a write.
+// discardSlow is a disk that is slower than the session: each write gives up the
+// writer's turn to every other goroutine first, as a write that waits on a disk
+// does, with no clock in it.
 type discardSlow struct{}
 
 func (discardSlow) Write(p []byte) (int, error) {
-	time.Sleep(20 * time.Microsecond)
+	runtime.Gosched()
 	return len(p), nil
 }

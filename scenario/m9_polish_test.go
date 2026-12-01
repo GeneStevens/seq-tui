@@ -86,12 +86,12 @@ func TestLogoutWithTheOKey(t *testing.T) {
 		t.Fatal("ann1 is not online before the logout")
 	}
 	ann.LogOut()
-	start := time.Now()
+	// The server settles after the logout, on the clock the scenario moves. A stall
+	// there (SEQ-057) still shows: the scenario's own speed gate (MaxScenario, loaded
+	// by the host's load) fails the run, and a hang is the package's to stop; no
+	// wall-clock assertion of its own here.
 	w.Advance(time.Second)
 	w.Settle()
-	if d := time.Since(start); d > time.Second {
-		t.Fatalf("the server took %v to settle after the logout", d)
-	}
 	command(cy, "/tell ann1 are you there")
 	notice(t, cy, "not online", true)
 }

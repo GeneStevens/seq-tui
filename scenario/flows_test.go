@@ -201,6 +201,7 @@ func TestSoloTrialClear(t *testing.T) {
 	p.Press("enter")
 	w.Advance(time.Second)
 	notice(t, p, "instance requested", false)
+	p.Eventually("the instance opened", func(m *model.Model) bool { return m.Opened != nil }) // made off the server's turn: wait for it to be told
 	p.Model(func(m *model.Model) {
 		if m.Opened == nil || m.Opened.Preset != "solo-trial" || m.InInstance() {
 			t.Fatalf("opened %+v, inside %v", m.Opened, m.InInstance())
@@ -379,6 +380,7 @@ func TestDuoGatheringRound(t *testing.T) {
 	openPreset(t, a, "duo-turns", true)
 	w.Advance(time.Second)
 	for _, p := range []*scenario.Player{a, b} {
+		p.Eventually("the instance opened", func(m *model.Model) bool { return m.Opened != nil }) // made off the server's turn: wait for it to be told
 		p.Model(func(m *model.Model) {
 			if m.Opened == nil || m.Opened.Preset != "duo-turns" || m.Opened.PartyCap != 2 {
 				t.Fatalf("%s: opened %+v", p.Character, m.Opened)

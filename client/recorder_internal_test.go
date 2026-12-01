@@ -5,7 +5,6 @@ import (
 	"strings"
 	"sync"
 	"testing"
-	"time"
 
 	"github.com/GeneStevens/seq-tui/model"
 	"github.com/GeneStevens/seq-tui/record"
@@ -69,11 +68,7 @@ func TestAFullQueueNeverBlocksTheSession(t *testing.T) {
 		}
 		close(done)
 	}()
-	select {
-	case <-done:
-	case <-time.After(10 * time.Second):
-		t.Fatal("onMessage blocked on a stalled recording")
-	}
+	<-done // a session that blocked on the stalled recording never gets here
 	s.View(func(m *model.Model) {
 		if m.Last() == 0 {
 			t.Error("the model did not take the messages")

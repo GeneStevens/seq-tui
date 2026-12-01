@@ -8,7 +8,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/coder/websocket"
 	"google.golang.org/protobuf/proto"
@@ -63,13 +62,9 @@ func newServer(t *testing.T) *server {
 
 func (s *server) accept(t *testing.T) *fake {
 	t.Helper()
-	select {
-	case f := <-s.conns:
-		return f
-	case <-time.After(5 * time.Second):
-		t.Fatal("the client did not connect")
-		return nil
-	}
+	// The wait is for the connection itself: a client that cannot connect
+	// fails its own call, which ends the test.
+	return <-s.conns
 }
 
 func (f *fake) Close() { _ = f.conn.CloseNow() }
@@ -99,8 +94,13 @@ func (f *fake) next(t *testing.T) *pb.ClientMessage {
 	select {
 	case m := <-f.in:
 		return m
-	case <-time.After(5 * time.Second):
-		t.Error("the client sent nothing")
+	case <-f.done: // the connection ended: what it sent before is still in f.in
+		select {
+		case m := <-f.in:
+			return m
+		default:
+		}
+		t.Error("the client sent nothing before the connection ended")
 		return &pb.ClientMessage{}
 	}
 }
@@ -110,7 +110,7 @@ func snap(seq uint64) *pb.Snapshot {
 }
 
 func ctx(t *testing.T) context.Context {
-	c, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	c, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	return c
 }
@@ -138,6 +138,33 @@ func login(t *testing.T, srv *server, s *client.Session) *fake {
 		t.Fatal(err)
 	}
 	return <-fc
+}
+
+// untilModel waits on the session's own notice of a change (Changed) until pred
+// holds of its model: no clock, no polling. A wait that cannot end is the test
+// binary's to stop.
+func untilModel(s *client.Session, pred func(*model.Model) bool) {
+	for {
+		changed := s.Changed() // before reading, so no change is missed
+		ok := false
+		s.View(func(m *model.Model) { ok = pred(m) })
+		if ok {
+			return
+		}
+		<-changed
+	}
+}
+
+// untilClosed waits until the session's connection is down: a drop is a change
+// the session announces too.
+func untilClosed(s *client.Session) {
+	for {
+		changed := s.Changed()
+		if closed, _ := s.Closed(); closed {
+			return
+		}
+		<-changed
+	}
 }
 
 func newSession(srv *server, rec *record.Writer) *client.Session {
@@ -272,17 +299,7 @@ func TestDropResumeAndResend(t *testing.T) {
 	}
 	f1.next(t)
 	f1.Close()
-	deadline := time.After(5 * time.Second)
-	for {
-		if closed, _ := s.Closed(); closed {
-			break
-		}
-		select {
-		case <-deadline:
-			t.Fatal("the drop was not noticed")
-		case <-time.After(5 * time.Millisecond):
-		}
-	}
+	untilClosed(s)
 	go func() {
 		f2 := srv.accept(t)
 		f2.next(t) // hello

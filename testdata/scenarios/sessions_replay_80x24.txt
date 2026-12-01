@@ -21,4 +21,4 @@
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Tab: target · F: attack                                                        
- REPLAY | tui-ann-1: message 30 of 30  Left, Right step  Home, End  Esc back    
+ REPLAY | tui-ann-1: message 34 of 34  Left, Right step  Home, End  Esc back    

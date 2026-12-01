@@ -309,6 +309,8 @@ func TestPerilEntryFee(t *testing.T) {
 	p.Golden("peril_menu")
 	p.Press("enter")
 	w.Advance(time.Second)
+	// The instance is made off the server's turn: wait for it to be told, not for a time.
+	p.Eventually("the instance opened and its fee paid", func(m *model.Model) bool { return m.Opened != nil && hasLog(m, "reward", "You pay 50 crowns to enter") })
 	p.Model(func(m *model.Model) {
 		if m.Opened == nil || m.Opened.Preset != "peril-den" || m.Self.Crowns != 30 || !hasLog(m, "reward", "You pay 50 crowns to enter") {
 			t.Fatalf("opened %+v, %d crowns; log ends %+v", m.Opened, m.Self.Crowns, m.Log[len(m.Log)-3:])
