@@ -57,6 +57,8 @@ var reasons = map[string]string{
 	"bad_name":            "a name is 3 to 16 letters",
 	"name_taken":          "someone already has that name",
 	"unknown_class":       "there is no such class",
+	"unknown_style":       "this server does not offer that hair style",
+	"unknown_colour":      "this server does not offer that hair colour",
 	"too_many_characters": "an account has at most 8 characters",
 	// items, NPCs and trade (SEQ-040)
 	"inventory_full":   "your inventory is full",

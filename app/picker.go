@@ -37,7 +37,7 @@ func className(id string) string {
 func pickerRows(chars []*pb.CharacterEntry) []screen.PickerRow {
 	var rows []screen.PickerRow
 	for _, c := range chars {
-		row := screen.PickerRow{ID: c.GetCharacter(), Name: c.GetName(), Class: className(c.GetClass()), Level: int64(c.GetLevel()), Zone: c.GetZone(), Online: c.GetOnline(), Body: agentkit.BodyWord(c.GetBodyType()), CanChange: c.GetBodyChangeAvailable()}
+		row := screen.PickerRow{ID: c.GetCharacter(), Name: c.GetName(), Class: className(c.GetClass()), Level: int64(c.GetLevel()), Zone: c.GetZone(), Online: c.GetOnline(), Body: agentkit.BodyWord(c.GetBodyType()), CanChange: c.GetBodyChangeAvailable(), HairStyle: c.GetHairStyle(), HairColour: c.GetHairColour()}
 		if ms := c.GetLastPlayedMs(); ms > 0 {
 			row.Played = time.UnixMilli(ms)
 		}
@@ -64,7 +64,7 @@ func NewPicker(sess *client.Session, chars []*pb.CharacterEntry) *App {
 }
 
 // pickerKey handles a key on the picker.
-func (a *App) pickerKey(k string) Action {
+func (a *App) pickerKey(k string, m *model.Model) Action {
 	p := a.picker
 	if k == "ctrl+c" {
 		return Action{Kind: Quit}
@@ -73,6 +73,9 @@ func (a *App) pickerKey(k string) Action {
 		return Action{}
 	}
 	p.Err, p.Note = "", ""
+	if p.Hair != nil {
+		return a.hairKey(k)
+	}
 	if p.Confirm { // "Change body?": Enter says yes, anything else no
 		p.Confirm = false
 		if c := p.Chosen(); c != nil && (k == "enter" || k == "y") {
@@ -81,6 +84,8 @@ func (a *App) pickerKey(k string) Action {
 		return Action{}
 	}
 	switch k {
+	case "h":
+		a.openHair(m)
 	case "b":
 		if c := p.Chosen(); c != nil && c.CanChange && otherBody(c.Body) != "" {
 			p.Confirm = true
@@ -104,6 +109,98 @@ func (a *App) pickerKey(k string) Action {
 		}
 	}
 	return Action{}
+}
+
+// openHair opens the change of the chosen character's hair, when the server
+// lists any and the character is not in play (the server refuses it in play;
+// the key says so in plain words, without asking).
+func (a *App) openHair(m *model.Model) {
+	p := a.picker
+	c := p.Chosen()
+	styles, colours := m.HairStyles(), m.HairColours()
+	switch {
+	case c == nil || !screen.HairLooks(styles, colours):
+	case c.Online:
+		p.Err = "That character is in play, so its hair cannot be changed now. Change it when it is not."
+	default:
+		p.Hair = &screen.HairEdit{ID: c.ID, Name: c.Name, Style: listed1(styles, c.HairStyle), Colour: listed1(colours, c.HairColour),
+			Colours: len(styles) == 0, StyleIDs: styles, ColourIDs: colours}
+	}
+}
+
+// hairKey handles a key while the hair is being changed: Left and Right choose,
+// Up, Down and Tab change the line, Enter sends the change, Esc leaves.
+func (a *App) hairKey(k string) Action {
+	h := a.picker.Hair
+	both := len(h.StyleIDs) > 0 && len(h.ColourIDs) > 0
+	switch k {
+	case "esc", "q":
+		a.picker.Hair = nil
+	case "up", "down", "tab":
+		if both {
+			h.Colours = !h.Colours
+		}
+	case "left", "right":
+		forward := k == "right"
+		if h.Colours {
+			h.Colour = screen.NextHair(h.ColourIDs, h.Colour, forward)
+		} else {
+			h.Style = screen.NextHair(h.StyleIDs, h.Style, forward)
+		}
+	case "enter":
+		return Action{Kind: ChangeHair, ID: h.ID, HairStyle: h.Style, HairColour: h.Colour}
+	}
+	return Action{}
+}
+
+// changeHairCmd sends the owner's change of a character's hair.
+func (a *App) changeHairCmd(id, style, colour string) tea.Cmd {
+	return func() tea.Msg {
+		ctx, cancel := context.WithTimeout(context.Background(), commandTimeout)
+		defer cancel()
+		return hairChanged{a.sess.ChangeHair(ctx, id, style, colour)}
+	}
+}
+
+// hairRefusals say a refused change of hair in plain words, by the server's
+// reason.
+var hairRefusals = map[string]string{
+	"not_permitted":  "Only the character's owner can change its hair.",
+	"unknown_style":  "The server does not offer that hair style.",
+	"unknown_colour": "The server does not offer that hair colour.",
+	"in_play":        "That character is in play, so its hair cannot be changed now. Change it when it is not.",
+	"try_again":      "The character was being saved at that moment. Try again.",
+}
+
+// hairRefusalWords is why a change of hair was refused: the words for the
+// server's reason (the error reads "hair change refused: in_play: ..."), else
+// the error as it came.
+func hairRefusalWords(err error) string {
+	text := strings.TrimPrefix(err.Error(), "hair change refused: ")
+	reason, _, _ := strings.Cut(text, ":")
+	if w, ok := hairRefusals[reason]; ok {
+		return w
+	}
+	return text
+}
+
+// hairChangedMsg takes the answer to the change: the list is asked for again
+// either way, so the picker shows the hair the server has now; a refusal says
+// why, plainly.
+func (a *App) hairChangedMsg(msg hairChanged) tea.Cmd {
+	a.inflight--
+	p := a.picker
+	if p == nil {
+		return nil
+	}
+	p.Busy, p.ChangingHair, p.Err, p.Note = false, false, "", ""
+	if msg.err != nil {
+		p.Err = hairRefusalWords(msg.err)
+	} else {
+		p.Note = "Hair changed. It shows the next time the character plays."
+	}
+	a.refreshing = false
+	return a.refreshPicker()
 }
 
 // otherBody is the body a change from this one goes to: "" when this one is

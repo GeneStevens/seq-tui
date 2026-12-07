@@ -1,7 +1,8 @@
 ┌─ New character ──────────────────────────────────────────────────────────────┐
-│ Make a character: a name and a class.                                        │
+│ Make a character: a name, its hair and a class.                              │
 │                                                                              │
 │ Name   zEDD   3 to 16 letters                                                │
+│ Hair   Style < Default >   Colour < Default >                                │
 │                                                                              │
 │ Class (the server's menu)                                                    │
 │   1  Warrior   tank                                                          │
@@ -16,9 +17,8 @@
 │   Minor Heal (1.5 s cast, 10 mana, range 25m, ally)                          │
 │   Smite (1.5 s cast, cd 6s, 8 mana, range 25m, enemy)                        │
 │                                                                              │
-│                                                                              │
 │ ! someone already has that name (name_taken)                                 │
-│ Type the name. Tab or Down moves to the classes: Up / Down or 1-6 choose.    │
+│ Type the name. Tab moves on: Left / Right choose the hair; 1-6 choose the cl…│
 │ Enter makes the character and plays it. Ctrl+C quits.                        │
 └──────────────────────────────────────────────────────────────────────────────┘
  ONLINE | no space | heard N.Ns ago                               ? help  q quit

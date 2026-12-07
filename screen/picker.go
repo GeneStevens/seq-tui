@@ -13,10 +13,13 @@ type PickerRow struct {
 	ID, Name, Class string
 	Body            string // "female" or "male", "" when the server said none
 	CanChange       bool   // the owner's one free change of body is open (D202)
-	Level           int64
-	Zone            string
-	Played          time.Time
-	Online          bool // a connection plays it now: picking it is refused
+	// HairStyle and HairColour are the character's stored hair (SW-056), the
+	// server's ids; "" is the default.
+	HairStyle, HairColour string
+	Level                 int64
+	Zone                  string
+	Played                time.Time
+	Online                bool // a connection plays it now: picking it is refused
 }
 
 // Picker is the character picker, when it is open (a session with no character
@@ -34,6 +37,10 @@ type Picker struct {
 	Note    string
 	// Changing: the busy work is the change of body, not a login.
 	Changing bool
+	// Hair is the change of the chosen character's hair, while it is open
+	// (SW-056); ChangingHair says it is being sent.
+	Hair         *HairEdit
+	ChangingHair bool
 }
 
 // Create says the cursor is on the "Create a new character" row.
@@ -150,12 +157,26 @@ func pickerLines(m *model.Model, p *Picker, now time.Time, w, h int, st Styler) 
 	if p.Create() {
 		create = st.Reverse(fit(" > + Create a new character", w))
 	}
-	rows = append(rows, create, fit("", w))
+	// The chosen character's body and hair in words, when the server has hair or
+	// the character a chosen one (SW-056); else the line is blank, as it was.
+	about := fit("", w)
+	if c := p.Chosen(); c != nil && (HairLooks(m.HairStyles(), m.HairColours()) || c.HairStyle != "" || c.HairColour != "") {
+		words := BodyHair(c.Body, c.HairStyle, c.HairColour)
+		if HairWords(c.HairStyle, c.HairColour) == "" {
+			words = strings.TrimPrefix(c.Body+", the default hair", ", ")
+		}
+		about = fit(" Looks: "+words, w)
+	}
+	rows = append(rows, create, about)
 	var tail []string
 	chosen := p.Chosen()
 	switch {
+	case p.Busy && p.ChangingHair:
+		tail = append(tail, fit(" Changing the hair…", w))
 	case p.Busy && p.Changing:
 		tail = append(tail, fit(" Changing the body…", w))
+	case p.Hair != nil:
+		tail = append(tail, hairLines(p.Hair, w, st)...)
 	case p.Busy:
 		tail = append(tail, fit(" Logging in…", w))
 	case p.Confirm && chosen != nil:
@@ -171,8 +192,13 @@ func pickerLines(m *model.Model, p *Picker, now time.Time, w, h int, st Styler) 
 	if chosen != nil && chosen.CanChange {
 		keys = append([][2]string{{"B", "Change body (once, free)"}}, keys...)
 	}
-	for _, l := range keyTable(keys, w) {
-		tail = append(tail, help(l, w, st))
+	if chosen != nil && !chosen.Online && HairLooks(m.HairStyles(), m.HairColours()) {
+		keys = append([][2]string{{"H", "Change hair (free, any time)"}}, keys...)
+	}
+	if p.Hair == nil {
+		for _, l := range keyTable(keys, w) {
+			tail = append(tail, help(l, w, st))
+		}
 	}
 	for len(rows)+len(tail) < h {
 		rows = append(rows, strings.Repeat(" ", w))

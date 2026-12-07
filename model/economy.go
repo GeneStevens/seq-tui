@@ -282,6 +282,14 @@ func (m *Model) Bodies() []pb.BodyType {
 	return out
 }
 
+// HairStyles are the hair style ids creation and the hair change take, as the
+// welcome lists them (SW-056), in the server's order. None from a server that
+// predates hair: then there is no choice to offer.
+func (m *Model) HairStyles() []string { return m.Welcome.GetHairStyles() }
+
+// HairColours are the hair colour ids the welcome lists (SW-056), in order.
+func (m *Model) HairColours() []string { return m.Welcome.GetHairColours() }
+
 // Class is the menu entry with that id, or nil.
 func (m *Model) Class(id string) *pb.ClassInfo {
 	for _, c := range m.Classes() {
