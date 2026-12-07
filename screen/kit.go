@@ -265,11 +265,58 @@ type Create struct {
 	// (shown only when the server lists more than one body); else it is on
 	// the name.
 	Classes, Bodies bool
+	// Styles and Colours say the cursor is on the hair style or the hair colour
+	// line (SW-056), after the body line; each is shown only when the server
+	// lists some.
+	Styles, Colours bool
+	// Style and Colour are the hair chosen, as the server's ids; "" is the
+	// default, the body's own hair in today's colour, and what each begins as.
+	Style, Colour string
 	// Body is the body chosen, none to begin with (D202): the player chooses.
 	Body pb.BodyType
 	// Busy: the character is being made. Err is why the last try failed.
 	Busy bool
 	Err  string
+}
+
+// The lines of the creation screen the cursor moves between, in order.
+const (
+	FieldName = iota
+	FieldBody
+	FieldStyle
+	FieldColour
+	FieldClass
+)
+
+// Field is the line the cursor is on.
+func (c *Create) Field() int {
+	switch {
+	case c.Bodies:
+		return FieldBody
+	case c.Styles:
+		return FieldStyle
+	case c.Colours:
+		return FieldColour
+	case c.Classes:
+		return FieldClass
+	}
+	return FieldName
+}
+
+// SetField puts the cursor on the line d steps along from line at among the
+// lines that are shown (fields, in order), wrapping round; d 0 puts it on at.
+func (c *Create) SetField(fields []int, at, d int) {
+	i := 0
+	for j, f := range fields {
+		if f == at {
+			i = j
+		}
+	}
+	to := fields[min(max(i+d, 0), len(fields)-1)]
+	if d == 1 && i == len(fields)-1 {
+		to = fields[0] // Tab from the last line goes back to the name
+	}
+	c.Bodies, c.Styles, c.Colours, c.Classes = to == FieldBody, to == FieldStyle, to == FieldColour, to == FieldClass
 }
 
 // MaxName is the longest name the server takes.
@@ -311,18 +358,25 @@ func createLines(m *model.Model, c *Create, w, h int, st Styler) []string {
 	if len(bodies) < 2 {
 		bodies = nil
 	}
-	if bodies != nil {
+	styles, colours := m.HairStyles(), m.HairColours()
+	switch {
+	case bodies != nil && HairLooks(styles, colours):
+		add(" Make a character: a name, a body, its hair and a class.")
+	case bodies != nil:
 		add(" Make a character: a name, a body and a class.")
-	} else {
+	case HairLooks(styles, colours):
+		add(" Make a character: a name, its hair and a class.")
+	default:
 		add(" Make a character: a name and a class.")
 	}
 	add("")
+	onName := !c.Classes && !c.Bodies && !c.Styles && !c.Colours
 	cursor := "_"
-	if c.Classes || c.Bodies {
+	if !onName {
 		cursor = ""
 	}
 	name := fmt.Sprintf(" Name   %s%s", c.Name, cursor)
-	if !c.Classes && !c.Bodies {
+	if onName {
 		rows = append(rows, st.Reverse(fit(name+strings.Repeat(" ", max(MaxName-width(c.Name), 0))+"   3 to 16 letters", w)))
 	} else {
 		add(name + "   3 to 16 letters")
@@ -334,6 +388,33 @@ func createLines(m *model.Model, c *Create, w, h int, st Styler) []string {
 		} else {
 			add(line)
 		}
+	}
+	// The hair on one line, "Hair   Style < Swept back >   Colour < Black >",
+	// the part the cursor is on reversed.
+	if len(styles) > 0 || len(colours) > 0 {
+		line, on := " Hair   ", ""
+		if len(styles) > 0 {
+			p := hairChoice("Style", HairStyleName(c.Style))
+			line += p
+			if c.Styles {
+				on = p
+			}
+		}
+		if len(colours) > 0 {
+			if len(styles) > 0 {
+				line += "   "
+			}
+			p := hairChoice("Colour", HairColourName(c.Colour))
+			line += p
+			if c.Colours {
+				on = p
+			}
+		}
+		line = fit(line, w)
+		if on != "" { // fit takes control characters out, so the style goes on after it
+			line = strings.Replace(line, on, st.Reverse(on), 1)
+		}
+		rows = append(rows, line)
 	}
 	add("")
 	add(" Class (the server's menu)")
@@ -364,9 +445,14 @@ func createLines(m *model.Model, c *Create, w, h int, st Styler) []string {
 	default:
 		tail = append(tail, fit("", w))
 	}
-	if bodies != nil {
+	switch {
+	case bodies != nil && HairLooks(styles, colours):
+		tail = append(tail, fit(" Type the name. Tab moves on: Left / Right choose the body and hair; 1-"+fmt.Sprint(max(len(menu), 1))+" the class.", w))
+	case HairLooks(styles, colours):
+		tail = append(tail, fit(" Type the name. Tab moves on: Left / Right choose the hair; 1-"+fmt.Sprint(max(len(menu), 1))+" choose the class.", w))
+	case bodies != nil:
 		tail = append(tail, fit(" Type the name. Tab or Down moves on: Left / Right or F / M choose the body; then Up / Down or 1-"+fmt.Sprint(max(len(menu), 1))+" choose the class.", w))
-	} else {
+	default:
 		tail = append(tail, fit(" Type the name. Tab or Down moves to the classes: Up / Down or 1-"+fmt.Sprint(max(len(menu), 1))+" choose.", w))
 	}
 	tail = append(tail, fit(" Enter makes the character and plays it. Ctrl+C quits.", w))

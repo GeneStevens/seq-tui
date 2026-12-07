@@ -256,13 +256,19 @@ func (s *Session) CreateCharacter(ctx context.Context, name, class string) (stri
 // CreateCharacterBody is CreateCharacter with a body (D202), "female" or "male";
 // "" sends none, which the server answers with its default.
 func (s *Session) CreateCharacterBody(ctx context.Context, name, class, body string) (string, error) {
+	return s.CreateCharacterLook(ctx, name, class, body, "", "")
+}
+
+// CreateCharacterLook is CreateCharacterBody with a hair style and colour
+// (SW-056): ids of the welcome's lists, "" for the default of either.
+func (s *Session) CreateCharacterLook(ctx context.Context, name, class, body, hairStyle, hairColour string) (string, error) {
 	s.mu.Lock()
 	a, before := s.agent, len(s.m.Errors)
 	s.mu.Unlock()
 	if a == nil {
 		return "", errors.New("not connected")
 	}
-	cc, err := a.CreateCharacterBody(ctx, name, class, body)
+	cc, err := a.CreateCharacterLook(ctx, name, class, body, hairStyle, hairColour)
 	if err != nil {
 		s.mu.Lock()
 		defer s.mu.Unlock()
@@ -284,6 +290,19 @@ func (s *Session) ChangeBody(ctx context.Context, character, body string) error 
 		return errors.New("not connected")
 	}
 	_, err := a.ChangeBody(ctx, character, body)
+	return err
+}
+
+// ChangeHair is the owner's change of a character's hair (SW-056): a style and
+// a colour id, "" for the default of either. It is free and may be made any
+// number of times, while the character is not in play. A refusal is an error
+// that says why.
+func (s *Session) ChangeHair(ctx context.Context, character, style, colour string) error {
+	a := s.agentOrNil()
+	if a == nil {
+		return errors.New("not connected")
+	}
+	_, err := a.ChangeHair(ctx, character, style, colour)
 	return err
 }
 

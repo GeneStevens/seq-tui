@@ -1,7 +1,8 @@
 ┌─ New character ──────────────────────────────────────────────────────────────┐
-│ Make a character: a name and a class.                                        │
+│ Make a character: a name, its hair and a class.                              │
 │                                                                              │
 │ Name   _                   3 to 16 letters                                   │
+│ Hair   Style < Default >   Colour < Default >                                │
 │                                                                              │
 │ Class (the server's menu)                                                    │
 │ > 1  Warrior   tank                                                          │
@@ -17,8 +18,7 @@
 │   Bash (instant, cd 18s, range 2m, enemy)                                    │
 │                                                                              │
 │                                                                              │
-│                                                                              │
-│ Type the name. Tab or Down moves to the classes: Up / Down or 1-6 choose.    │
+│ Type the name. Tab moves on: Left / Right choose the hair; 1-6 choose the cl…│
 │ Enter makes the character and plays it. Ctrl+C quits.                        │
 └──────────────────────────────────────────────────────────────────────────────┘
  ONLINE | no space | heard N.Ns ago                               ? help  q quit

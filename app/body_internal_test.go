@@ -63,7 +63,7 @@ func TestMadeNotChosenOffersTheCharacter(t *testing.T) {
 	if c := a.picker.Chosen(); c == nil || c.ID != "c9" || a.want != "" {
 		t.Errorf("chosen %v", c)
 	}
-	if act := a.pickerKey("enter"); act.Kind != PickCharacter || act.ID != "c9" {
+	if act := a.pickerKey("enter", model.New()); act.Kind != PickCharacter || act.ID != "c9" {
 		t.Errorf("enter: %+v", act)
 	}
 }
@@ -74,19 +74,19 @@ func TestPickerChangeBody(t *testing.T) {
 	rows := []*pb.CharacterEntry{{Character: "c1", Name: "Aria", BodyType: pb.BodyType_BODY_TYPE_FEMALE, BodyChangeAvailable: true}, {Character: "c2", Name: "Brin", BodyType: pb.BodyType_BODY_TYPE_MALE}}
 	a := NewPicker(nil, rows)
 	a.picker.Sel = 1
-	if a.pickerKey("b"); a.picker.Confirm {
+	if a.pickerKey("b", model.New()); a.picker.Confirm {
 		t.Fatal("B asked about a character with no change open")
 	}
 	a.picker.Sel = 0
-	a.pickerKey("b")
+	a.pickerKey("b", model.New())
 	if !a.picker.Confirm {
 		t.Fatal("B did not ask")
 	}
-	if act := a.pickerKey("x"); act.Kind != None || a.picker.Confirm {
+	if act := a.pickerKey("x", model.New()); act.Kind != None || a.picker.Confirm {
 		t.Errorf("other key: %+v", act)
 	}
-	a.pickerKey("b")
-	if act := a.pickerKey("enter"); act.Kind != ChangeBody || act.ID != "c1" || act.Body != "male" {
+	a.pickerKey("b", model.New())
+	if act := a.pickerKey("enter", model.New()); act.Kind != ChangeBody || act.ID != "c1" || act.Body != "male" {
 		t.Errorf("enter: %+v", act)
 	}
 	a.inflight, a.picker.Busy = 1, true

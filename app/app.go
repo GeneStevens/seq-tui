@@ -150,6 +150,8 @@ type (
 	}
 	// bodyChanged answers the owner's change of a character's body.
 	bodyChanged struct{ err error }
+	// hairChanged answers the owner's change of a character's hair (SW-056).
+	hairChanged struct{ err error }
 )
 
 // now is the time the screen reads.
@@ -320,6 +322,8 @@ func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 	case bodyChanged:
 		return a, a.bodyChangedMsg(msg)
+	case hairChanged:
+		return a, a.hairChangedMsg(msg)
 	case resultMsg:
 		a.inflight--
 		if msg.quiet {
@@ -406,7 +410,7 @@ func (a *App) key(k string) (tea.Model, tea.Cmd) {
 		case a.ses != nil:
 			act = a.sessionsKey(k)
 		case a.picker != nil:
-			act = a.pickerKey(k)
+			act = a.pickerKey(k, m)
 		case a.create != nil:
 			act = a.createKey(k, m)
 		case a.soc != nil:
@@ -623,11 +627,15 @@ func (a *App) do(act Action) (tea.Model, tea.Cmd) {
 	case CreateCharacter:
 		a.create.Busy, a.create.Err = true, ""
 		a.inflight++
-		return a, a.createCmd(act.Note, act.ID, act.Body)
+		return a, a.createCmd(act.Note, act.ID, act.Body, act.HairStyle, act.HairColour)
 	case ChangeBody:
 		a.picker.Busy, a.picker.Changing, a.picker.Err, a.picker.Confirm = true, true, "", false
 		a.inflight++
 		return a, a.changeBodyCmd(act.ID, act.Body)
+	case ChangeHair:
+		a.picker.Busy, a.picker.ChangingHair, a.picker.Err, a.picker.Hair = true, true, "", nil
+		a.inflight++
+		return a, a.changeHairCmd(act.ID, act.HairStyle, act.HairColour)
 	case Logout:
 		if a.focus {
 			a.view.Notice = "X gives you back to yourself first: O logs yourself out"

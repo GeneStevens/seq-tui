@@ -16,8 +16,9 @@ import (
 
 // createKey handles a key on the character creation screen. The name takes
 // letters; Tab or Down moves on to the body line, when the server lists more
-// than one body (D202), and then to the class list (the server's menu), where
-// Up and Down or the number choose; Enter makes the character from any of them.
+// than one body (D202), then to the hair style and colour lines, when it lists
+// hair (SW-056), and then to the class list (the server's menu), where Up and
+// Down or the number choose; Enter makes the character from any of them.
 func (a *App) createKey(k string, m *model.Model) Action {
 	c := a.create
 	if c.Busy {
@@ -31,6 +32,9 @@ func (a *App) createKey(k string, m *model.Model) Action {
 	if len(bodies) < 2 {
 		bodies = nil
 	}
+	styles, colours := m.HairStyles(), m.HairColours()
+	fields := createFields(bodies != nil, len(styles) > 0, len(colours) > 0)
+	at := c.Field()
 	switch k {
 	case "ctrl+c":
 		return Action{Kind: Quit}
@@ -54,31 +58,28 @@ func (a *App) createKey(k string, m *model.Model) Action {
 		if bodies != nil {
 			act.Body = agentkit.BodyWord(c.Body)
 		}
+		// A server that lists no hair is sent none, and a choice the server's
+		// list does not hold (it changed) is the default.
+		act.HairStyle, act.HairColour = listed1(styles, c.Style), listed1(colours, c.Colour)
 		return act
 	case "tab":
-		switch {
-		case !c.Bodies && !c.Classes && bodies != nil:
-			c.Bodies = true
-		case c.Bodies:
-			c.Bodies, c.Classes = false, true
-		default:
-			c.Classes = !c.Classes
-		}
+		c.SetField(fields, at, 1)
 		return Action{}
 	case "esc":
-		if !c.Classes && !c.Bodies && c.Name == "" && a.back != nil {
+		if at == screen.FieldName && c.Name == "" && a.back != nil {
 			a.picker, a.back, a.create = a.back, nil, nil // back to the characters
 			return Action{}
 		}
-		c.Classes, c.Bodies = false, false
+		c.SetField(fields, screen.FieldName, 0)
 		return Action{}
 	}
-	if c.Bodies {
+	switch at {
+	case screen.FieldBody:
 		switch k {
 		case "up":
-			c.Bodies = false
+			c.SetField(fields, at, -1)
 		case "down":
-			c.Bodies, c.Classes = false, true
+			c.SetField(fields, at, 1)
 		case "right", "left":
 			c.Body = nextBody(bodies, c.Body, k == "right")
 		case "f", "F":
@@ -87,11 +88,31 @@ func (a *App) createKey(k string, m *model.Model) Action {
 			c.Body = chooseBody(bodies, pb.BodyType_BODY_TYPE_MALE, c.Body)
 		}
 		return Action{}
-	}
-	if !c.Classes {
+	case screen.FieldStyle, screen.FieldColour:
+		if n := classNumber(k, len(m.Classes())); n >= 0 {
+			// A class number chosen from here goes to the class list and chooses
+			// it, as it did before there was hair: Tab, 3, Enter.
+			c.Class = n
+			c.SetField(fields, screen.FieldClass, 0)
+			return Action{}
+		}
+		switch k {
+		case "up":
+			c.SetField(fields, at, -1)
+		case "down":
+			c.SetField(fields, at, 1)
+		case "right", "left":
+			if at == screen.FieldStyle {
+				c.Style = screen.NextHair(styles, c.Style, k == "right")
+			} else {
+				c.Colour = screen.NextHair(colours, c.Colour, k == "right")
+			}
+		}
+		return Action{}
+	case screen.FieldName:
 		switch {
 		case k == "down":
-			c.Bodies, c.Classes = bodies != nil, bodies == nil
+			c.SetField(fields, at, 1)
 		case k == "backspace":
 			if r := []rune(c.Name); len(r) > 0 {
 				c.Name = string(r[:len(r)-1])
@@ -106,16 +127,51 @@ func (a *App) createKey(k string, m *model.Model) Action {
 	switch {
 	case k == "up":
 		if c.Class == 0 {
-			c.Classes, c.Bodies = false, bodies != nil
+			c.SetField(fields, at, -1)
 		} else {
 			c.Class--
 		}
 	case k == "down":
 		c.Class = min(c.Class+1, max(len(m.Classes())-1, 0))
-	case len(k) == 1 && k[0] >= '1' && k[0] <= byte('0'+min(len(m.Classes()), 9)):
-		c.Class = int(k[0] - '1')
+	case classNumber(k, len(m.Classes())) >= 0:
+		c.Class = classNumber(k, len(m.Classes()))
 	}
 	return Action{}
+}
+
+// classNumber is the class a number key chooses among n (1 to 9), as its
+// place in the menu, or -1 when the key is no number of one.
+func classNumber(k string, n int) int {
+	if len(k) == 1 && k[0] >= '1' && k[0] <= byte('0'+min(n, 9)) {
+		return int(k[0] - '1')
+	}
+	return -1
+}
+
+// createFields are the lines the server's choices make: always the name and the
+// class, the body when it lists two, the hair style and colour when it lists
+// any of each.
+func createFields(body, style, colour bool) []int {
+	f := []int{screen.FieldName}
+	for _, on := range []struct {
+		f  int
+		is bool
+	}{{screen.FieldBody, body}, {screen.FieldStyle, style}, {screen.FieldColour, colour}} {
+		if on.is {
+			f = append(f, on.f)
+		}
+	}
+	return append(f, screen.FieldClass)
+}
+
+// listed1 is id when the server's list holds it, else "", the default.
+func listed1(list []string, id string) string {
+	for _, l := range list {
+		if l == id {
+			return id
+		}
+	}
+	return ""
 }
 
 // nextBody is the body after (or before) the chosen one among the listed; with
@@ -152,11 +208,11 @@ func chooseBody(bodies []pb.BodyType, want, cur pb.BodyType) pb.BodyType {
 // snapshot is in the model when it returns. When the character is made and the
 // choosing fails, the answer carries its id, so the picker offers it and
 // nothing makes it a second time.
-func (a *App) createCmd(name, class, body string) tea.Cmd {
+func (a *App) createCmd(name, class, body, hairStyle, hairColour string) tea.Cmd {
 	return func() tea.Msg {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*commandTimeout)
 		defer cancel()
-		id, err := a.sess.CreateCharacterBody(ctx, name, class, body)
+		id, err := a.sess.CreateCharacterLook(ctx, name, class, body, hairStyle, hairColour)
 		if err != nil {
 			return created{err: err}
 		}

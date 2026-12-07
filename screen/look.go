@@ -19,7 +19,16 @@ func LookPhrase(e *pb.EntityState) string {
 	if e.GetKind() == pb.EntityKind_ENTITY_KIND_MOB && e.GetAppearance() != "" {
 		return e.GetAppearance()
 	}
-	return agentkit.EntityLook(e, true)
+	if e.GetHairStyle() == "" && e.GetHairColour() == "" {
+		return agentkit.EntityLook(e, true)
+	}
+	// A chosen hair is named as the terminal's words have it (SW-056), after the
+	// body: "female, auburn hair, braided crown; ...".
+	w, look := lookWord(e), agentkit.LookPhrase(e.GetVisibleGear(), e.GetHeld(), true)
+	if look == "" {
+		return w
+	}
+	return w + "; " + look
 }
 
 // WearsLine is the "Wears: …" line of a figure, "" when it has no look to say.

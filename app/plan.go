@@ -122,6 +122,7 @@ const (
 	ClearDestination // clear the destination
 	ShowItems        // show the details of an item linked in the chat or in what a person said (D206)
 	LinkItem         // link the item ID (named Note) into the chat line, opening it if it is shut (D206)
+	ChangeHair       // the owner's free change of the hair of the character ID to HairStyle and HairColour (SW-056)
 )
 
 // Action is a key's meaning, with the choice it needs already made.
@@ -136,6 +137,9 @@ type Action struct {
 	NPC    string // Buy, Sell, Train, Bind, BankDeposit, BankWithdraw: the trader
 	Gear   string // Unequip: the gear slot
 	Body   string // CreateCharacter, ChangeBody: "female" or "male", "" for none
+	// HairStyle and HairColour are the server's ids, "" for the default:
+	// CreateCharacter, ChangeHair.
+	HairStyle, HairColour string
 	// Count is how many Buy buys; Amount is the crowns of TradeCrowns.
 	Count  int
 	Amount int64
