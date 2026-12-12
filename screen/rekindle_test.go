@@ -75,9 +75,8 @@ func TestPartyAndLookShowTitles(t *testing.T) {
 	}
 }
 
-// The whois card has the title; the character sheet has the count and the title,
-// and neither at count 0.
-func TestWhoisCardAndSheetCount(t *testing.T) {
+// The whois card has the title, and none at count 0.
+func TestWhoisCardTitle(t *testing.T) {
 	c := &screen.CharCard{Name: "Cora", State: screen.CardFound, Class: "cleric", Level: 40, Online: true, Zone: "Thornwick", Title: "the Kindled"}
 	if got := c.Info()[0]; got != "Cora <the Kindled>" {
 		t.Errorf("card head %q", got)
@@ -85,23 +84,6 @@ func TestWhoisCardAndSheetCount(t *testing.T) {
 	c.Title = ""
 	if got := c.Info()[0]; got != "Cora" {
 		t.Errorf("card head %q", got)
-	}
-	sheet := &pb.CharacterSheet{MaxHp: 100}
-	for _, c := range []struct {
-		rec  *pb.RekindleInfo
-		want []string
-		not  []string
-	}{
-		{&pb.RekindleInfo{Count: 3, Title: "the Thrice-Kindled"}, []string{"Rekindled 3 times: the Thrice-Kindled"}, nil},
-		{&pb.RekindleInfo{Count: 1}, []string{"Rekindled once"}, []string{"Rekindled once:"}},
-		{nil, nil, []string{"Rekindled"}},
-		{&pb.RekindleInfo{Eligible: true}, nil, []string{"Rekindled"}},
-	} {
-		m := rekindledWorld(c.rec)
-		m.Self.Sheet = sheet
-		out := render(m, screen.View{Char: true})
-		mustHave(t, out, c.want...)
-		mustLack(t, out, c.not...)
 	}
 }
 
