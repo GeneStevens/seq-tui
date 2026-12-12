@@ -333,6 +333,8 @@ func (a *App) socialSend(ctx context.Context, act Action) resultMsg {
 			return resultMsg{note: why}
 		}
 		return resultMsg{quiet: true}
+	case "rekindle":
+		return a.rekindleCommand(ctx, arg)
 	case "whois", "whoisask":
 		if name == "" {
 			return bad("usage: /whois NAME")
@@ -508,7 +510,7 @@ func lineVerb(cmd string) string {
 		return "reply"
 	case "ooc":
 		return "ooc"
-	case "oocsay", "report", "whois", "bug", "feedback", "news":
+	case "oocsay", "report", "whois", "bug", "feedback", "news", "rekindle":
 		return cmd
 	case "mute", "ignore":
 		return "mute"
@@ -642,7 +644,7 @@ func (a *App) whoisCard(ctx context.Context, name string) *screen.CharCard {
 		return &screen.CharCard{Name: name, State: screen.CardFailed, Err: model.SocialReason(res.GetReason())}
 	}
 	return &screen.CharCard{Name: firstNonEmpty(reply.GetName(), name), State: screen.CardFound, Kind: reply.GetKind(), Class: reply.GetClassId(),
-		Level: reply.GetLevel(), Zone: reply.GetZone(), Online: reply.GetOnline(), Status: reply.GetStatus()}
+		Level: reply.GetLevel(), Zone: reply.GetZone(), Online: reply.GetOnline(), Status: reply.GetStatus(), Title: reply.GetTitle()}
 }
 
 // partyKey is the party member a function key names: 0 for F1 (you), 1 to 5

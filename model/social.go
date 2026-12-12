@@ -349,18 +349,20 @@ type Mate struct {
 	Mana, MaxMana int64
 	Dead          bool
 	Status        string // "away", "autopilot" or "" (D79)
+	Title         string // the Rekindling title (D234), "" for none
 }
 
 // Mates are the party's members for the Party panel, in the order they joined.
 func (m *Model) Mates() []Mate {
 	var out []Mate
 	for _, pm := range m.PartyMembers() {
-		mt := Mate{Name: pm.GetName(), Leader: pm.GetLeader(), Online: pm.GetOnline(), Status: pm.GetStatus()}
+		mt := Mate{Name: pm.GetName(), Leader: pm.GetLeader(), Online: pm.GetOnline(), Status: pm.GetStatus(), Title: pm.GetTitle()}
 		if Key(pm.GetName()) == Key(m.Self.Name) {
 			mt.Status = m.Status
 		}
 		if Key(pm.GetName()) == Key(m.Self.Name) {
 			mt.Me, mt.Level, mt.ID = true, m.Self.Level, m.Self.ID
+			mt.Title = firstText(m.SelfTitle(), mt.Title)
 			mt.HP, mt.MaxHP, mt.Mana, mt.MaxMana, mt.Dead = m.Self.HP, m.Self.MaxHP, m.Self.Mana, m.Self.MaxMana, m.Self.Dead
 		} else if mt.Online {
 			mt.Zone, mt.Level = pm.GetZone(), int64(pm.GetLevel())

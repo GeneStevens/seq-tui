@@ -55,7 +55,7 @@ func classWord(m *model.Model, e *pb.EntityState) string {
 // playerLabel is what hovering a player says: "Aria  Lv 3 Ranger", as a mob's
 // says its level and band.
 func playerLabel(m *model.Model, e *pb.EntityState) string {
-	label := e.GetName()
+	label := model.Titled(e.GetName(), e.GetTitle())
 	if e.GetLevel() > 0 {
 		label += fmt.Sprintf("  Lv %d", e.GetLevel())
 	}

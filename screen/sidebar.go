@@ -182,8 +182,17 @@ func statLines(m *model.Model, w int, st Styler) []string {
 	}
 	rows := []string{
 		st.Bold(fit(fmt.Sprintf(" Level %d %s", m.Self.Level, className(m, m.Self.Class)), w)),
-		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
 	}
+	if n := m.RekindleCount(); n > 0 { // the count and the title it reaches (D234), none at 0
+		line := " " + model.RekindleTimes(n)
+		if t := m.SelfTitle(); t != "" {
+			line += ": " + t
+		}
+		rows = append(rows, fit(line, w))
+	}
+	rows = append(rows,
+		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
+	)
 	if s.GetMaxMana() > 0 {
 		rows = append(rows, fit(fmt.Sprintf(" Mana     %d  (regen %d, resting %d)", s.GetMaxMana(), s.GetManaRegen(), s.GetManaRegenResting()), w))
 	}

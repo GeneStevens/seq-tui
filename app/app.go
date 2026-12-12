@@ -55,6 +55,7 @@ type App struct {
 	cons       *screen.ContractsUI
 	role       *screen.Role       // the choice of the recruit's role, nil when closed
 	dirs       *screen.Dirs       // the guard's list of directions, nil when closed (D203)
+	rekindle   *screen.Rekindle   // the Rekindling preview, nil when closed (D234)
 	items      *screen.ItemUI     // a linked item's details, or the links to choose from, nil when closed (D206)
 	duo        *client.Duo        // the second character on a stance, nil when there is none
 	toDuo      bool               // the helper keys talk to it, not to the house companion
@@ -424,6 +425,8 @@ func (a *App) key(k string) (tea.Model, tea.Cmd) {
 			act = a.roleKey(k, m)
 		case a.dirs != nil:
 			act = a.dirsKey(k, m)
+		case a.rekindle != nil:
+			act = a.rekindleKey(k)
 		case a.quest != nil:
 			act = a.questKey(k, m)
 		case a.cons != nil:
@@ -873,6 +876,7 @@ func (a *App) render(w, h int, since time.Duration, st screen.Styler) string {
 	v.Char, v.Traders, v.Trade = a.char, a.traders, a.trade
 	v.Talk, v.Board, v.Contracts, v.Overview, v.Role, v.Dirs, v.Item = a.talk, a.board, a.cons, a.overview, a.role, a.dirs, a.items
 	v.Line, v.Social, v.Sessions, v.Quest = a.line, a.soc, a.ses, a.quest
+	v.Rekindle = a.rekindle
 	a.chatView(&v)
 	a.mouseView(&v)
 	a.checkFocus()

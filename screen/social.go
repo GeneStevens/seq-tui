@@ -89,7 +89,7 @@ func partyPanel(m *model.Model, iw int, st Styler) *panel {
 		if mt.Leader {
 			mark = "*"
 		}
-		head := fmt.Sprintf(" %s%s%s", key, mark, mt.Name) + statusTag(mt.Status)
+		head := fmt.Sprintf(" %s%s%s", key, mark, model.Titled(mt.Name, mt.Title)) + statusTag(mt.Status)
 		if mt.Level > 0 {
 			head += fmt.Sprintf("  Lv %d", mt.Level)
 		}
@@ -258,15 +258,20 @@ func tableRows(head string, lines []string, sel, w, h int, empty string, st Styl
 
 func whoRows(ui *SocialUI, w, h int, st Styler) []string {
 	var lines []string
+	nw := 16 // the name column grows for a title beside a name (D234), up to a third of the width
+	for _, e := range ui.Who {
+		nw = max(nw, min(len([]rune(model.Titled(e.GetName(), e.GetTitle()))), max(w/3, 16)))
+	}
 	for _, e := range ui.Who {
 		zone := e.GetZone()
 		if zone == "" {
 			zone = "(hidden)"
 		}
-		lines = append(lines, fmt.Sprintf("%-16s %-10s %3d  %s%s", e.GetName(), e.GetClassId(), e.GetLevel(), zone, statusTag(e.GetStatus())+afkWho(e)+hiddenWho(e)))
+		name := fit(model.Titled(e.GetName(), e.GetTitle()), nw)
+		lines = append(lines, fmt.Sprintf("%s %-10s %3d  %s%s", name, e.GetClassId(), e.GetLevel(), zone, statusTag(e.GetStatus())+afkWho(e)+hiddenWho(e)))
 	}
 	ui.Sel = max(min(ui.Sel, len(lines)-1), 0)
-	head := fmt.Sprintf("  %-16s %-10s %3s  %s", "Name", "Class", "Lv", "Zone")
+	head := fmt.Sprintf("  %-*s %-10s %3s  %s", nw, "Name", "Class", "Lv", "Zone")
 	if ui.WhoFilter != "" {
 		head += "   (" + ui.WhoFilter + ")"
 	}
