@@ -105,6 +105,10 @@ type Self struct {
 	// BankSize is the bank's slots, the bought ones included; BankTiers how many
 	// tiers of extra slots were bought (SEQ-192).
 	BankSize, BankTiers int64
+	// Rekindle is the character's Rekindling record (D234): its count and title,
+	// whether it may Rekindle now, whether its bank and purse are locked. nil when
+	// its zone offers none or it has never met a gate.
+	Rekindle *pb.RekindleInfo
 
 	// Class, and the XP the level began at and ends at (XPNext 0: the cap).
 	Class           string
@@ -142,11 +146,18 @@ type Member struct {
 
 // Model is what a client knows of the world.
 type Model struct {
-	Space      string
-	terrain    *Terrain    // the ground of Map (areas and patrols), built on first use
-	terrainOf  *pb.ZoneMap // the map terrain was built from
-	Tick       uint64
-	GameTimeMs int64
+	Space string
+	// Offer is the preview of a Rekindling the character holds (D234), nil for none;
+	// RekindleLast the server's last line of a step of it; LockText the server's
+	// words for a refused withdrawal from the bank a Rekindling locked.
+	Offer        *RekindleOffer
+	RekindleLast string
+	RekindleKind string
+	LockText     string
+	terrain      *Terrain    // the ground of Map (areas and patrols), built on first use
+	terrainOf    *pb.ZoneMap // the map terrain was built from
+	Tick         uint64
+	GameTimeMs   int64
 	// itemReady is the game time each consumable cooldown group is ready, regen
 	// the resting bonus running: both kept from the use rewards (D115).
 	itemReady  map[string]int64
@@ -413,6 +424,7 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 }
 
 func (m *Model) applyResult(r *pb.IntentResult) {
+	m.noteBankLocked(r)
 	if !r.GetAccepted() && !r.GetResultUnknown() {
 		m.noteRefused(firstText(r.GetText(), Words(r.GetReason())))
 	}
@@ -467,7 +479,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 		Owed: slices.Clone(self.GetOwed()), Quest: self.GetQuest(),
 		InCombat: self.GetInCombat(), Attackers: slices.Clone(self.GetAttackers()), Place: self.GetPlace(), Hints: slices.Clone(self.GetHints()),
 		Sheet: self.GetSheet(), Facts: factsByItem(self.GetFacts()), BagSlots: self.GetBagSlots(),
-		BankSize: self.GetBankSize(), BankTiers: self.GetBankTiers(),
+		BankSize: self.GetBankSize(), BankTiers: self.GetBankTiers(), Rekindle: cloneRekindle(self.GetRekindle()),
 	}
 	m.Self.setKit(self, s.GetGameTimeMs())
 	if old.ID == m.Self.ID {
@@ -722,6 +734,8 @@ func (m *Model) apply(e *pb.Event) {
 		m.applyDialogue(b.Dialogue)
 	case *pb.Event_Directions:
 		m.applyDirections(b.Directions)
+	case *pb.Event_Rekindle:
+		m.applyRekindle(b.Rekindle)
 	case *pb.Event_WorldEvent:
 		m.applyWorldEvent(b.WorldEvent, e.GetGameTimeMs())
 	case *pb.Event_InstanceOpened, *pb.Event_InstanceEnded, *pb.Event_InstanceClosing, *pb.Event_InstanceCurrent, *pb.Event_RoundStarted, *pb.Event_RoundResolved:
@@ -804,7 +818,7 @@ func clonePos(p *pb.Pos) *pb.Pos { return &pb.Pos{X: p.GetX(), Y: p.GetY(), Z: p
 func cloneEntity(e *pb.EntityState) *pb.EntityState {
 	return &pb.EntityState{Id: e.GetId(), Kind: e.GetKind(), Name: e.GetName(), Pos: clonePos(e.GetPos()),
 		Hp: e.GetHp(), MaxHp: e.GetMaxHp(), Level: e.GetLevel(), Dead: e.GetDead(), Rare: e.GetRare(), Owner: e.GetOwner(), Target: e.GetTarget(), Con: e.GetCon(),
-		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden()}
+		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden(), Title: e.GetTitle()}
 }
 
 // cloneHeld and cloneGear copy what a figure holds and wears. A nil stays nil: an

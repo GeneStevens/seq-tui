@@ -99,6 +99,8 @@ func (m *Model) logEvent(e *pb.Event) {
 		kind, quiet = "objective_hints", true
 	case *pb.Event_LevelUp:
 		kind = "level_up"
+	case *pb.Event_Rekindle:
+		kind = "rekindle" // the server's line; the offer itself is on the Rekindling screen
 	case *pb.Event_Directions:
 		kind, quiet = "directions", true // the Directions screen shows the list
 	case *pb.Event_DestinationEnded:

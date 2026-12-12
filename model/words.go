@@ -104,6 +104,14 @@ var reasons = map[string]string{
 	"encounter_open": "an encounter is under way: a replacement can join between encounters",
 	"slot_account":   "a second character of an account already in cannot take that slot",
 	"no_slot":        "every slot is held: a replacement never adds one",
+	// the Rekindling (D234): the server's own words come with a refusal; these
+	// are only for one that came with none
+	"no_rekindling": "nobody here can Rekindle you",
+	"not_eligible":  "you cannot Rekindle yet: reach the level cap and defeat the gate's foe first",
+	"in_instance":   "you cannot Rekindle on an expedition",
+	"no_preview":    "ask about Rekindling first, then confirm",
+	"stale_token":   "that Rekindling offer has lapsed: ask again",
+	"bank_locked":   "your bank is locked since you Rekindled: you can deposit, but not withdraw",
 }
 
 // Words is the reason code in plain words followed by the code itself, as

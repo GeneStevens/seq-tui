@@ -289,6 +289,19 @@ func (s *Session) Bind(ctx context.Context, npc string) (string, error) {
 	return s.intent(ctx, "bind", agentkit.Bind(npc))
 }
 
+// RekindlePreview asks the NPC that offers the Rekindling what one would do (D234):
+// step 1 of 2, answered by a rekindle event that carries the preview and its token.
+func (s *Session) RekindlePreview(ctx context.Context, npc string) (string, error) {
+	return s.intent(ctx, "rekindle_preview", agentkit.RekindlePreview(npc))
+}
+
+// RekindleConfirm makes the Rekindling in the class with the preview's token (D234):
+// step 2 of 2. An empty token is sent as it is: the server refuses it in its own
+// words, and the client holds no rule of its own about the preview.
+func (s *Session) RekindleConfirm(ctx context.Context, npc, class, token string) (string, error) {
+	return s.intent(ctx, "rekindle_confirm", agentkit.RekindleConfirm(npc, class, token))
+}
+
 // BankDeposit puts an item from the inventory in the bank.
 func (s *Session) BankDeposit(ctx context.Context, npc, item string) (string, error) {
 	return s.intent(ctx, "bank_deposit", agentkit.BankDeposit(npc, item))

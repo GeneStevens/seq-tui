@@ -53,7 +53,7 @@ var Bindings = []Binding{
 	{Keys: []string{"t"}, Show: "T", What: "trade with a character in reach", Group: "People and things"},
 	{Keys: []string{"i"}, Show: "I", What: "this zone's instance menu (Enter opens one; L leaves yours, C closes it for everyone if you lead)", Group: "People and things"},
 	{Keys: []string{"I"}, Show: "Shift+I", What: "details of an item linked in chat or speech, against what you wear (1-9 picks); L in C links one", Group: "People and things"},
-	{Keys: []string{"/"}, Show: "/", What: "the command line: chat, parties, /quest, /dismiss (Backspace on the slash, or Tab, makes it a chat line)", Group: "Screens"},
+	{Keys: []string{"/"}, Show: "/", What: "the command line: chat, parties, /quest, /dismiss, /rekindle at the binder (Backspace on the slash, or Tab, makes it a chat line)", Group: "Screens"},
 	{Keys: []string{"pgup", "pgdown", "home", "end"}, Show: "PgUp, PgDn", What: "scroll the Events, Chat or Party panel back (the wheel over it too); Home: oldest line, End: back to live", Group: "Screens"},
 	{Keys: []string{"C"}, Show: "Shift+C", What: "the chat drawer over the map: PgUp / PgDn, wheel, End scroll (arrows still walk), Tab filters, Esc drops it", Group: "Screens"},
 	{Keys: []string{"N"}, Show: "Shift+N", What: "a name in the Chat tab or drawer: Tab steps, Enter opens its card (tell, invite, ignore, report), Esc lets go", Group: "Screens"},

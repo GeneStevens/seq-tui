@@ -33,6 +33,7 @@ type CharCard struct {
 	Zone   string
 	Online bool
 	Status string
+	Title  string // the Rekindling title (D234), "" for none
 	Err    string
 }
 
@@ -75,7 +76,7 @@ func (c *CharCard) Info() []string {
 	case CardFailed:
 		return []string{c.Name, "could not ask: " + c.Err}
 	}
-	who := c.Name
+	who := model.Titled(c.Name, c.Title)
 	switch c.Kind {
 	case model.KindGM:
 		who += "  (game master)"

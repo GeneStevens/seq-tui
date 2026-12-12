@@ -250,7 +250,14 @@ func window(total, cursor, n int) (from, to int) {
 	return from, min(from+n, total)
 }
 
-func inCrowns(m *model.Model) string { return crownsWord(m.Self.Crowns) }
+// inCrowns is the crowns the character carries; the crowns a Rekindling holds in
+// its locked purse (D234) are said apart, never added in.
+func inCrowns(m *model.Model) string {
+	if locked, purse := m.BankLock(); locked && purse > 0 {
+		return fmt.Sprintf("%s (+%d held)", crownsWord(m.Self.Crowns), purse)
+	}
+	return crownsWord(m.Self.Crowns)
+}
 
 func crownsWord(n int64) string {
 	if n == 1 {
@@ -507,7 +514,10 @@ func bankLines(m *model.Model, n *pb.NpcInfo, t *Traders, w, h int, st Styler) [
 	lw := (w - 1) / 2
 	rw := w - 1 - lw
 	top := []string{fit(bankTierWords(m, n, t), w)}
-	h--
+	if locked, purse := m.BankLock(); locked { // the lock a Rekindling put on the bank and purse (D234)
+		top = append(top, bankLockRows(m, purse, w, st)...)
+	}
+	h -= len(top)
 	left := []string{st.Bold(fit(" You carry (Enter banks one)", lw))}
 	var texts []string
 	for _, sk := range m.Stacks(m.Self.Inventory) {
@@ -517,7 +527,11 @@ func bankLines(m *model.Model, n *pb.NpcInfo, t *Traders, w, h int, st Styler) [
 		left = append(left, fit("  (nothing)", lw))
 	}
 	left = append(left, listRows(texts, t.Cur[0], max(h-3, 1), lw, t.Pane == 0, st)...)
-	right := []string{st.Bold(fit(fmt.Sprintf(" In the bank, %s (Enter takes one)", bankWords(m)), rw))}
+	takes := "Enter takes one"
+	if locked, _ := m.BankLock(); locked {
+		takes = "locked: Enter is refused" // the server refuses a withdrawal and says why
+	}
+	right := []string{st.Bold(fit(fmt.Sprintf(" In the bank, %s (%s)", bankWords(m), takes), rw))}
 	texts = nil
 	for _, sk := range m.Stacks(m.Self.Bank) {
 		texts = append(texts, itemRowM(m, sk.Inst, sk.Count, max(rw-4, 1)))
@@ -536,6 +550,16 @@ func shortWords(price, have int64) string {
 		return fmt.Sprintf(" (you are short %s)", crownsWord(price-have))
 	}
 	return ""
+}
+
+// bankLockRows marks the lock on the bank and says why, in the server's words when
+// it has said them; the crowns held in the purse are shown apart from the ones to spend.
+func bankLockRows(m *model.Model, purse int64, w int, st Styler) []string {
+	rows := []string{st.Red(fit(" LOCKED: deposits only. "+m.BankLockWords(), w))}
+	if purse > 0 {
+		rows = append(rows, fit(fmt.Sprintf(" Held purse: %s (kept apart from the %s you carry; locked with the bank)", crownsWord(purse), crownsWord(m.Self.Crowns)), w))
+	}
+	return rows
 }
 
 // bankTierWords is the banker's line above the lists: the next tier of bank
