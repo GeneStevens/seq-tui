@@ -14,14 +14,25 @@ import (
 // lapses by itself. Every rule, refusal and line is the server's.
 
 // rekindleUsage is the line for a command the client cannot read.
-const rekindleUsage = "usage: /rekindle (see what a Rekindling would do), then /rekindle confirm CLASS"
+const rekindleUsage = "usage: /rekindle (see what a Rekindling would do), then /rekindle confirm CLASS [VOW ...] [echo=CLASS:ABILITY]"
 
 // rekindleNPC is the NPC a Rekindling step is asked of: the one the preview came
 // from, else the binder nearest the character, else the nearest NPC (the server
 // says "can't Rekindle you" in its own words when it is the wrong one).
 func rekindleNPC(m *model.Model, confirming bool) string {
-	if o := m.Offer; confirming && o != nil && o.NPC != "" {
-		return o.NPC
+	offer := ""
+	if m.Offer != nil {
+		offer = m.Offer.NPC
+	}
+	return stepNPC(m, confirming, offer)
+}
+
+// stepNPC is the NPC a step of the Rekindling or its rewards is asked of: for a
+// confirm the one its preview came from, else the binder nearest the character,
+// else the nearest NPC.
+func stepNPC(m *model.Model, confirming bool, offerNPC string) string {
+	if confirming && offerNPC != "" {
+		return offerNPC
 	}
 	best := m.NearestBinder()
 	if best == nil {
@@ -32,7 +43,8 @@ func rekindleNPC(m *model.Model, confirming bool) string {
 
 // rekindleCommand runs /rekindle: arg is what follows it.
 func (a *App) rekindleCommand(ctx context.Context, arg string) resultMsg {
-	word, class := firstWord(arg)
+	word, rest := firstWord(arg)
+	class, extra := firstWord(rest)
 	confirm := strings.EqualFold(word, "confirm")
 	if arg != "" && !confirm {
 		return resultMsg{note: rekindleUsage, bad: true}
@@ -40,11 +52,13 @@ func (a *App) rekindleCommand(ctx context.Context, arg string) resultMsg {
 	if confirm && class == "" {
 		return resultMsg{note: "rekindle confirm: name the class, one of the preview's: " + rekindleUsage, bad: true}
 	}
-	var npc, token string
+	var npc, token, echo string
+	var vows []string
 	a.sess.View(func(m *model.Model) {
 		npc, token = rekindleNPC(m, confirm), m.Offer.Token()
 		if confirm {
 			class = m.ClassID(m.Offer, class)
+			echo, vows = confirmChoices(m, extra)
 			m.ForgetRekindleLine()
 		}
 	})
@@ -54,7 +68,7 @@ func (a *App) rekindleCommand(ctx context.Context, arg string) resultMsg {
 	var id string
 	var err error
 	if confirm {
-		id, err = a.sess.RekindleConfirm(ctx, npc, class, token)
+		id, err = a.sess.RekindleConfirmWith(ctx, npc, class, token, echo, vows...)
 	} else {
 		id, err = a.sess.RekindlePreview(ctx, npc)
 	}
@@ -95,4 +109,19 @@ func (a *App) rekindleKey(k string) Action {
 		return Action{Kind: OpenLine}
 	}
 	return Action{}
+}
+
+// confirmChoices reads what follows the class of a confirm: "echo=CLASS:ABILITY"
+// is the Echo to take, every other word (or comma list) a vow, each as the preview
+// offered it. A word the preview does not offer is sent as typed, and the server
+// refuses it in its own words.
+func confirmChoices(m *model.Model, extra string) (echo string, vows []string) {
+	for _, w := range strings.Fields(strings.ReplaceAll(extra, ",", " ")) {
+		if k, v, ok := strings.Cut(w, "="); ok && strings.EqualFold(k, "echo") {
+			echo = m.EchoID(v)
+			continue
+		}
+		vows = append(vows, m.VowID(w))
+	}
+	return echo, vows
 }

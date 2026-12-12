@@ -335,6 +335,16 @@ func (a *App) socialSend(ctx context.Context, act Action) resultMsg {
 		return resultMsg{quiet: true}
 	case "rekindle":
 		return a.rekindleCommand(ctx, arg)
+	case "embers":
+		return a.embersCommand()
+	case "boon":
+		return a.boonCommand(ctx, arg)
+	case "echo":
+		return a.echoCommand(ctx, arg)
+	case "roll":
+		return a.rollCommand(ctx, arg)
+	case "set":
+		return a.setCommand(ctx, arg)
 	case "whois", "whoisask":
 		if name == "" {
 			return bad("usage: /whois NAME")
@@ -510,7 +520,7 @@ func lineVerb(cmd string) string {
 		return "reply"
 	case "ooc":
 		return "ooc"
-	case "oocsay", "report", "whois", "bug", "feedback", "news", "rekindle":
+	case "oocsay", "report", "whois", "bug", "feedback", "news", "rekindle", "embers", "boon", "echo", "roll", "set":
 		return cmd
 	case "mute", "ignore":
 		return "mute"

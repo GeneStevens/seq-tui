@@ -1,0 +1,65 @@
+{
+  "snapshot": {
+    "seq": "73",
+    "game_time_ms": "23000",
+    "tick": "230",
+    "space": "thornwick",
+    "self": {
+      "entity": {
+        "id": "char-aria",
+        "kind": "ENTITY_KIND_CHARACTER",
+        "name": "Aria",
+        "pos": {
+          "x": "1000",
+          "y": "2000"
+        },
+        "hp": "50",
+        "max_hp": "50",
+        "level": "1",
+        "title": "the Rekindled"
+      },
+      "stats": {
+        "level": "1",
+        "max_hp": "50"
+      },
+      "abilities": [
+        {
+          "id": "warrior-bash",
+          "name": "Bash",
+          "cooldown_ms": "8000",
+          "range_mm": "2500",
+          "target": "enemy"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 9,
+          "ability": "warrior-bash"
+        }
+      ],
+      "class": "cleric",
+      "rekindle": {
+        "count": 1,
+        "title": "the Rekindled",
+        "earned_classes": [
+          "warrior"
+        ],
+        "echo": {
+          "class_id": "warrior",
+          "ability_id": "warrior-bash",
+          "name": "Bash",
+          "slot": 9,
+          "active": true
+        },
+        "echo_offer": [
+          {
+            "class_id": "warrior",
+            "ability_id": "warrior-taunt",
+            "name": "Taunt",
+            "level": 1
+          }
+        ]
+      }
+    }
+  }
+}

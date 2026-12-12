@@ -209,7 +209,7 @@ func Plan(key string, m *model.Model) Action {
 	case "H":
 		return healAction(m)
 	}
-	if n := slotKey(key); n > 0 {
+	if n := playSlotKey(m, key); n > 0 {
 		return Action{Kind: UseAbility, Slot: n, Note: slotLabel(m, n)}
 	}
 	if n := partyKey(key); n >= 0 {
@@ -277,9 +277,29 @@ func slotKey(key string) int {
 	return 0
 }
 
+// playSlotKey is the slot a number key uses in play: 1 to 8, and 9 for the Echo
+// when the character has one (D235); the key does nothing for an Echo it lacks.
+func playSlotKey(m *model.Model, key string) int {
+	if key == "9" && m.Self.Echo.Ability != "" {
+		return model.EchoSlot
+	}
+	return slotKey(key)
+}
+
+// slotAbility is the ability in a slot, the Echo's included, "" for none.
+func slotAbility(m *model.Model, n int) string {
+	switch {
+	case n == model.EchoSlot:
+		return m.Self.Echo.Ability
+	case n >= 1 && n <= model.Slots:
+		return m.Self.Slots[n-1].Ability
+	}
+	return ""
+}
+
 // slotLabel names a slot for the status line and the plan: "key 1 Flame Dart".
 func slotLabel(m *model.Model, n int) string {
-	if id := m.Self.Slots[n-1].Ability; id != "" {
+	if id := slotAbility(m, n); id != "" {
 		return fmt.Sprintf("key %d %s", n, m.AbilityName(id))
 	}
 	return fmt.Sprintf("key %d", n)

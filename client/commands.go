@@ -299,7 +299,46 @@ func (s *Session) RekindlePreview(ctx context.Context, npc string) (string, erro
 // step 2 of 2. An empty token is sent as it is: the server refuses it in its own
 // words, and the client holds no rule of its own about the preview.
 func (s *Session) RekindleConfirm(ctx context.Context, npc, class, token string) (string, error) {
-	return s.intent(ctx, "rekindle_confirm", agentkit.RekindleConfirm(npc, class, token))
+	return s.RekindleConfirmWith(ctx, npc, class, token, "")
+}
+
+// RekindleConfirmWith is RekindleConfirm that also takes vows for the new run and
+// an Echo, "class:ability" ("" keeps the character's own) (D235): each is as the
+// preview offered it, and the server refuses another in its own words.
+func (s *Session) RekindleConfirmWith(ctx context.Context, npc, class, token, echo string, vows ...string) (string, error) {
+	return s.intent(ctx, "rekindle_confirm", agentkit.RekindleConfirmEcho(npc, class, token, echo, vows...))
+}
+
+// BoonPreview asks what an ember would buy of the boon at the NPC that offers the
+// Rekindling (D235): step 1 of 2, answered by a rekindle event of kind
+// "boon_preview" with the token step 2 needs.
+func (s *Session) BoonPreview(ctx context.Context, npc, boon string) (string, error) {
+	return s.intent(ctx, "boon_preview", agentkit.BoonPreview(npc, boon))
+}
+
+// BoonConfirm spends the ember on the boon previewed, with the preview's token (D235):
+// step 2 of 2. A spent ember is final.
+func (s *Session) BoonConfirm(ctx context.Context, npc, boon, token string) (string, error) {
+	return s.intent(ctx, "boon_confirm", agentkit.BoonConfirm(npc, boon, token))
+}
+
+// EchoPreview asks to see the Echo ("class:ability") a confirm would choose
+// (D235, SEQ-420): step 1 of 2, answered by a rekindle event of kind "echo_preview".
+func (s *Session) EchoPreview(ctx context.Context, npc, echo string) (string, error) {
+	return s.intent(ctx, "echo_preview", agentkit.EchoPreview(npc, echo))
+}
+
+// EchoConfirm takes the Echo previewed, with the preview's token (D235, SEQ-420):
+// step 2 of 2.
+func (s *Session) EchoConfirm(ctx context.Context, npc, echo, token string) (string, error) {
+	return s.intent(ctx, "echo_confirm", agentkit.EchoConfirm(npc, echo, token))
+}
+
+// SetPublicRekindling sets the character's public_rekindling (SEQ-419): off keeps
+// it off the Roll of the Hearth and out of the world's news lines. Answered by a
+// rekindle event of kind "public_rekindling".
+func (s *Session) SetPublicRekindling(ctx context.Context, on bool) (string, error) {
+	return s.intent(ctx, "rekindle_public", agentkit.RekindlePublic(on))
 }
 
 // BankDeposit puts an item from the inventory in the bank.

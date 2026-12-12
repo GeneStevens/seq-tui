@@ -24,6 +24,12 @@ func (m *Model) announce(a *pb.Announcement) {
 	if text == "" {
 		return
 	}
+	if a.GetKind() == "news" {
+		// A news line of the world (SEQ-419): its own line in the log, no banner.
+		m.Log = append(m.Log, LogEntry{Seq: m.last, GameTimeMs: m.GameTimeMs, Kind: "hearth_news", Text: NewsPrefix + text})
+		m.trimLog()
+		return
+	}
 	m.announcements++
 	m.Banner = &Banner{Text: text, N: m.announcements}
 	m.Log = append(m.Log, LogEntry{Seq: m.last, GameTimeMs: m.GameTimeMs, Kind: "announcement", Text: ServerPrefix + text})

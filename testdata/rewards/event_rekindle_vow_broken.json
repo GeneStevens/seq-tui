@@ -1,0 +1,12 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40570",
+    "rekindle": {
+      "actor": "char-aria",
+      "kind": "vow_broken",
+      "text": "Your vow alone is broken.",
+      "vow": "alone"
+    }
+  }
+}

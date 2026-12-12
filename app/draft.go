@@ -181,10 +181,10 @@ func stepText(s Action, m *model.Model) string {
 
 // slotWords is "Flame Dart (key 1)", or "key 1" for an empty slot.
 func slotWords(m *model.Model, n int) string {
-	if n < 1 || n > model.Slots {
+	if n < 1 || n > model.EchoSlot {
 		return fmt.Sprintf("key %d", n)
 	}
-	if id := m.Self.Slots[n-1].Ability; id != "" {
+	if id := slotAbility(m, n); id != "" {
 		return fmt.Sprintf("%s (key %d)", m.AbilityName(id), n)
 	}
 	return fmt.Sprintf("key %d (empty)", n)
@@ -282,7 +282,7 @@ func TurnKey(key string, m *model.Model, d *Draft) Action {
 	case "enter":
 		return Action{Kind: PlanSubmit}
 	}
-	if n := slotKey(key); n > 0 {
+	if n := playSlotKey(m, key); n > 0 {
 		return step(Action{Kind: UseAbility, Slot: n})
 	}
 	return common(key)

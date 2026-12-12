@@ -19,7 +19,7 @@
 │   Esc               clear the target                                                                                                     │
 │   F, Space          auto-attack on or off                                                                                                │
 │   Ctrl+R            auto-retaliate on or off (on, you fight back when attacked, even with no input)                                      │
-│   1-8               use the ability in that slot on your target                                                                          │
+│   1-8               use the ability in that slot on your target (9: your Echo, once you have one)                                        │
 │   R                 when you are dead: give up your body and wake at your bind point                                                     │
 │                                                                                                                                          │
 │   With no target, an attack or an ability goes to whatever is attacking you, the nearest first; the status line names the one picked. If │

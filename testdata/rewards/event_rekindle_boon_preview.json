@@ -1,0 +1,25 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40550",
+    "rekindle": {
+      "actor": "char-aria",
+      "npc": "binder",
+      "kind": "boon_preview",
+      "text": "An ember would buy rank 1 of Vigor: confirm within two minutes. A spent ember is spent for good.",
+      "boon_preview": {
+        "token": "3a7d0c9e1f2b4c58",
+        "expires_at_ms": "160550",
+        "boon_id": "vigor",
+        "name": "Vigor",
+        "stat": "max_hp",
+        "ranks": 1,
+        "max_ranks": 3,
+        "pct": 5,
+        "unspent": 1,
+        "cap_left": 1
+      },
+      "boon": "vigor"
+    }
+  }
+}
