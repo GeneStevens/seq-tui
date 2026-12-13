@@ -1,0 +1,33 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "trainer-elsewhere",
+      "lines": [
+        "Gorran teaches your kind."
+      ],
+      "options": [
+        {
+          "action": "train",
+          "label": "Train"
+        },
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "train",
+          "id": "wizard",
+          "standing": "elsewhere",
+          "remembered": true,
+          "reason": "class:wizard",
+          "main": true
+        }
+      ]
+    }
+  }
+}

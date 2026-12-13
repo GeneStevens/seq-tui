@@ -1,0 +1,32 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "trainer-outgrown",
+      "lines": [
+        "There is nothing left I can teach you."
+      ],
+      "options": [
+        {
+          "action": "train",
+          "label": "Train"
+        },
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "train",
+          "id": "warrior",
+          "standing": "outgrown",
+          "reason": "known:all",
+          "main": true
+        }
+      ]
+    }
+  }
+}

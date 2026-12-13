@@ -1,0 +1,289 @@
+{
+  "snapshot": {
+    "seq": "72",
+    "game_time_ms": "22000",
+    "tick": "220",
+    "space": "thornwick",
+    "self": {
+      "entity": {
+        "id": "char-aria",
+        "kind": "ENTITY_KIND_CHARACTER",
+        "name": "Aria",
+        "pos": {
+          "x": "1000",
+          "y": "2000"
+        },
+        "hp": "63",
+        "max_hp": "63",
+        "level": "3"
+      },
+      "stats": {
+        "level": "3",
+        "max_hp": "60"
+      },
+      "class": "warrior"
+    },
+    "npcs": [
+      {
+        "id": "trainer-welcome",
+        "name": "Gorran Stoutarm",
+        "role": "trainer",
+        "pos": {
+          "x": "1100",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "trains": [
+          {
+            "ability": "warrior-taunt",
+            "level": "1",
+            "cost": "10",
+            "known": false
+          }
+        ],
+        "standing": [
+          {
+            "kind": "train",
+            "id": "warrior",
+            "standing": "welcome",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "trainer-notyet",
+        "name": "Brenna Ironhand",
+        "role": "trainer",
+        "pos": {
+          "x": "1200",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "trains": [
+          {
+            "ability": "warrior-taunt",
+            "level": "1",
+            "cost": "10",
+            "known": false
+          }
+        ],
+        "standing": [
+          {
+            "kind": "train",
+            "id": "warrior",
+            "standing": "not_yet",
+            "reason": "level:6",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "trainer-elsewhere",
+        "name": "Ormond Quill",
+        "role": "trainer",
+        "pos": {
+          "x": "1300",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "trains": [
+          {
+            "ability": "warrior-taunt",
+            "level": "1",
+            "cost": "10",
+            "known": false
+          }
+        ],
+        "standing": [
+          {
+            "kind": "train",
+            "id": "wizard",
+            "standing": "elsewhere",
+            "remembered": true,
+            "reason": "class:wizard",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "trainer-outgrown",
+        "name": "Old Tam",
+        "role": "trainer",
+        "pos": {
+          "x": "1400",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "trains": [
+          {
+            "ability": "warrior-taunt",
+            "level": "1",
+            "cost": "10",
+            "known": false
+          }
+        ],
+        "standing": [
+          {
+            "kind": "train",
+            "id": "warrior",
+            "standing": "outgrown",
+            "reason": "known:all",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "trainer-absent",
+        "name": "Plain Trainer",
+        "role": "trainer",
+        "pos": {
+          "x": "1500",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "trains": [
+          {
+            "ability": "warrior-taunt",
+            "level": "1",
+            "cost": "10",
+            "known": false
+          }
+        ]
+      },
+      {
+        "id": "binder",
+        "name": "Isolde Fenn",
+        "role": "binder",
+        "pos": {
+          "x": "1600",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "roles": [
+          "quest_giver"
+        ],
+        "bind_fee": "20",
+        "quest_offers": [
+          {
+            "id": "grave-goods",
+            "name": "Grave Goods",
+            "description": "Bury the dead.",
+            "min_level": "6",
+            "locked": "level"
+          }
+        ],
+        "standing": [
+          {
+            "kind": "quest",
+            "id": "grave-goods",
+            "standing": "not_yet",
+            "reason": "level:6",
+            "main": true
+          },
+          {
+            "kind": "service",
+            "id": "bind",
+            "standing": "welcome"
+          },
+          {
+            "kind": "service",
+            "id": "rekindle",
+            "standing": "not_yet",
+            "reason": "level:12"
+          }
+        ]
+      },
+      {
+        "id": "binder-notyet",
+        "name": "Cora Wend",
+        "role": "binder",
+        "pos": {
+          "x": "1700",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "bind_fee": "20",
+        "standing": [
+          {
+            "kind": "service",
+            "id": "bind",
+            "standing": "not_yet",
+            "reason": "gate",
+            "main": true
+          },
+          {
+            "kind": "service",
+            "id": "rekindle",
+            "standing": "not_yet",
+            "reason": "level:12"
+          }
+        ]
+      },
+      {
+        "id": "giver-welcome",
+        "name": "Mira Oake",
+        "role": "quest_giver",
+        "pos": {
+          "x": "1800",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "quest_offers": [
+          {
+            "id": "first-steps",
+            "name": "First Steps",
+            "description": "Begin.",
+            "min_level": "1"
+          }
+        ],
+        "standing": [
+          {
+            "kind": "quest",
+            "id": "first-steps",
+            "standing": "welcome",
+            "main": true
+          }
+        ]
+      },
+      {
+        "id": "giver-mixed",
+        "name": "Hob Reed",
+        "role": "quest_giver",
+        "pos": {
+          "x": "1900",
+          "y": "2000"
+        },
+        "reach_mm": "3000",
+        "quest_offers": [
+          {
+            "id": "wolves",
+            "name": "Wolves",
+            "description": "Hunt.",
+            "min_level": "1"
+          },
+          {
+            "id": "bears",
+            "name": "Bears",
+            "description": "Hunt more.",
+            "locked": "requires",
+            "text": "Finish first: Wolves"
+          }
+        ],
+        "standing": [
+          {
+            "kind": "quest",
+            "id": "wolves",
+            "standing": "welcome",
+            "main": true
+          },
+          {
+            "kind": "quest",
+            "id": "bears",
+            "standing": "not_yet",
+            "reason": "quest:wolves"
+          }
+        ]
+      }
+    ]
+  }
+}

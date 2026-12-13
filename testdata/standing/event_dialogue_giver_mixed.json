@@ -1,0 +1,33 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "giver-mixed",
+      "lines": [
+        "Wolves first, then bears."
+      ],
+      "options": [
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "quest",
+          "id": "wolves",
+          "standing": "welcome",
+          "main": true
+        },
+        {
+          "kind": "quest",
+          "id": "bears",
+          "standing": "not_yet",
+          "reason": "quest:wolves"
+        }
+      ]
+    }
+  }
+}

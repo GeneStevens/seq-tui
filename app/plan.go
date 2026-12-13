@@ -143,8 +143,11 @@ type Action struct {
 	// Count is how many Buy buys; Amount is the crowns of TradeCrowns.
 	Count  int
 	Amount int64
-	Note   string  // None: why nothing happens, for the status line
-	Step   *Action // PlanAdd: the step to add
+	Note   string // None: why nothing happens, for the status line
+	// Hint is what a Talk adds to its good answer: the reason, in words, a quest
+	// the NPC holds is not yet on offer (D236).
+	Hint string
+	Step *Action // PlanAdd: the step to add
 
 	// PlanSubmit: the plan as the toolkit takes it, and the round and edit it
 	// is a copy of.

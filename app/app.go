@@ -844,7 +844,11 @@ func (a *App) send(act Action) tea.Cmd {
 		case act.Kind == CloseInstance:
 			return resultMsg{note: "closing the instance: a 60 s countdown has started"}
 		case act.Kind == Talk:
-			return resultMsg{note: what + " ok", talk: act.NPC}
+			note := what + " ok"
+			if act.Hint != "" {
+				note += ". " + act.Hint
+			}
+			return resultMsg{note: note, talk: act.NPC}
 		case act.Kind == OpenDirections:
 			return resultMsg{quiet: true} // the list is on the screen
 		case act.Kind == ChooseDirection:

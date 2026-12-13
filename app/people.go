@@ -20,7 +20,7 @@ func talkAction(m *model.Model) Action {
 	if n == nil {
 		return Action{Note: "nobody here to talk to"}
 	}
-	return Action{Kind: Talk, NPC: n.GetId(), Note: n.GetName()}
+	return Action{Kind: Talk, NPC: n.GetId(), Note: n.GetName(), Hint: m.QuestNotYetWhy(n.GetId())}
 }
 
 // people sends the intent for an action of talk or contracts, and says in a
@@ -58,18 +58,15 @@ func (a *App) people(ctx context.Context, act Action) (what, id string, err erro
 // talkKey handles a key on the conversation screen.
 func (a *App) talkKey(k string, m *model.Model) Action {
 	t := a.talk
-	d := m.Said(t.NPC)
-	n := 0
-	if d != nil {
-		n = len(d.Options)
-	}
+	opts := m.TalkOptions(t.NPC)
+	n := len(opts)
 	t.Sel = max(min(t.Sel, n-1), 0)
 	choose := func(i int) Action {
-		if d == nil || i >= len(d.Options) {
+		if i >= len(opts) {
 			return Action{}
 		}
 		t.Sel = i
-		return a.option(m, t.NPC, d.Options[i])
+		return a.option(m, t.NPC, opts[i])
 	}
 	switch {
 	case k == "ctrl+c":
@@ -77,7 +74,7 @@ func (a *App) talkKey(k string, m *model.Model) Action {
 	case k == "esc" || k == "q":
 		a.talk = nil
 	case k == "g":
-		return Action{Kind: Talk, NPC: t.NPC, Note: m.NPCName(t.NPC)}
+		return Action{Kind: Talk, NPC: t.NPC, Note: m.NPCName(t.NPC), Hint: m.QuestNotYetWhy(t.NPC)}
 	case k == "I":
 		return Action{Kind: ShowItems}
 	case up(k) || down(k):

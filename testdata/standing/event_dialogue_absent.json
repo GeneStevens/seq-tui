@@ -1,0 +1,23 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "trainer-absent",
+      "lines": [
+        "Ready to learn?"
+      ],
+      "options": [
+        {
+          "action": "train",
+          "label": "Train"
+        },
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ]
+    }
+  }
+}
