@@ -261,21 +261,10 @@ func TestNewsLineIsItsOwnChannel(t *testing.T) {
 	}
 }
 
-// The Roll is kept as the server sent it, and the board is the NPC it came from or
-// the nearest that names a roll.
-func TestRollKeptAndBoonBoard(t *testing.T) {
-	m := rewardsWorld(t, "")
-	at := func(x int64) *pb.Pos { return &pb.Pos{X: x} }
-	m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_Snapshot{Snapshot: &pb.Snapshot{Space: "z", Seq: 1,
-		Self: &pb.SelfState{Entity: &pb.EntityState{Id: "hale", Name: "Hale", Pos: at(0)}},
-		Npcs: []*pb.NpcInfo{
-			{Id: "guard", Role: "guard", Pos: at(100)},
-			{Id: "hearth_roll", Role: "board", Pos: at(5000)},
-			{Id: "far", Role: "roll", Pos: at(9000)},
-		}}}})
-	if got := m.NearestRollBoard().GetId(); got != "hearth_roll" {
-		t.Errorf("board = %q", got)
-	}
+// The Roll is kept as the server sent it, and its board is only the NPC the server
+// marks.
+func TestRollKept(t *testing.T) {
+	m := rewardsWorld(t, "snapshot_roll_board")
 	if m.Roll != nil || m.RollN != 0 {
 		t.Error("a Roll before one was read")
 	}
@@ -284,10 +273,48 @@ func TestRollKeptAndBoonBoard(t *testing.T) {
 	if m.RollN != 1 || r.GetSeason() != 3 || len(r.GetAllTime()) != 2 || r.GetRecent()[0].GetClassTo() != "cleric" || r.GetVows()[0].GetVow() != "unbroken" {
 		t.Errorf("roll = %v", r)
 	}
-	if got := m.NearestRollBoard().GetId(); got != "hearth_roll" {
+}
+
+// The board is the NPC the server marks, however far, and not one named like it.
+func TestRollBoardIsTheMarkedNPC(t *testing.T) {
+	m := rewardsWorld(t, "snapshot_roll_board")
+	if got := m.RollBoard().GetId(); got != "hearth-board" {
+		t.Errorf("board = %q, want the marked NPC", got)
+	}
+	// reading the Roll elsewhere does not move the board
+	m.Apply(server(t, "roll"))
+	if got := m.RollBoard().GetId(); got != "hearth-board" {
 		t.Errorf("board after a read = %q", got)
 	}
-	if got := model.New().NearestRollBoard(); got != nil {
+}
+
+// An NPC whose id, name or role says roll is not the board without the mark, and
+// with no mark known there is no board.
+func TestUnmarkedRollNPCIsNoBoard(t *testing.T) {
+	m := rewardsWorld(t, "snapshot_roll_unmarked")
+	if got := m.RollBoard(); got != nil {
+		t.Errorf("an unmarked NPC was taken as the board: %v", got)
+	}
+	m.Apply(server(t, "roll"))
+	if got := m.RollBoard(); got != nil {
+		t.Errorf("a Roll read made %v the board", got)
+	}
+	if got := model.New().RollBoard(); got != nil {
 		t.Errorf("a board with nobody known: %v", got)
+	}
+}
+
+// A board that appears later, as the server tells it, is found by its mark; the
+// nearest of two marked ones is taken.
+func TestRollBoardAppears(t *testing.T) {
+	m := rewardsWorld(t, "snapshot_roll_unmarked")
+	m.Apply(server(t, "event_npc_appeared_roll_board"))
+	if got := m.RollBoard().GetId(); got != "hearth_roll" {
+		t.Errorf("board = %q", got)
+	}
+	m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_Event{Event: &pb.Event{Seq: 9000, Body: &pb.Event_NpcAppeared{NpcAppeared: &pb.NpcAppeared{
+		Npc: &pb.NpcInfo{Id: "near-board", RollBoard: true, Pos: &pb.Pos{X: 1100, Y: 2000}}}}}}})
+	if got := m.RollBoard().GetId(); got != "near-board" {
+		t.Errorf("nearest marked board = %q", got)
 	}
 }

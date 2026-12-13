@@ -1,0 +1,103 @@
+{
+  "snapshot": {
+    "seq": "72",
+    "game_time_ms": "22000",
+    "tick": "220",
+    "space": "thornwick",
+    "self": {
+      "entity": {
+        "id": "char-aria",
+        "kind": "ENTITY_KIND_CHARACTER",
+        "name": "Aria",
+        "pos": {
+          "x": "1000",
+          "y": "2000"
+        },
+        "hp": "63",
+        "max_hp": "63",
+        "level": "1",
+        "title": "Thrice-Kindled"
+      },
+      "stats": {
+        "level": "1",
+        "max_hp": "60"
+      },
+      "class": "warrior",
+      "sheet": {
+        "level": "1",
+        "max_hp": "63",
+        "boons": [
+          {
+            "id": "vigor",
+            "name": "Vigor",
+            "stat": "max_hp",
+            "ranks": 1,
+            "pct": 5
+          }
+        ]
+      },
+      "rekindle": {
+        "count": 3,
+        "title": "Thrice-Kindled",
+        "embers": 3,
+        "spent": 1,
+        "ember_cap_left": 1,
+        "boons": [
+          {
+            "id": "vigor",
+            "name": "Vigor",
+            "stat": "max_hp",
+            "ranks": 1,
+            "pct": 5
+          }
+        ],
+        "vows": [
+          {
+            "id": "unbroken"
+          },
+          {
+            "id": "alone",
+            "broken": true
+          }
+        ],
+        "vow_counts": [
+          {
+            "id": "unbroken",
+            "taken": 2,
+            "kept": 1
+          },
+          {
+            "id": "alone",
+            "taken": 1,
+            "broken": 1
+          }
+        ]
+      }
+    },
+    "npcs": [
+      {
+        "id": "gate-guard",
+        "name": "Gate Guard",
+        "role": "guard",
+        "pos": {
+          "x": "1100",
+          "y": "2000"
+        },
+        "reach_mm": "3000"
+      },
+      {
+        "id": "hearth_roll_keeper",
+        "name": "Roll Keeper",
+        "role": "roll",
+        "roles": [
+          "roll"
+        ],
+        "pos": {
+          "x": "1200",
+          "y": "2000"
+        },
+        "reach_mm": "3000"
+      }
+    ]
+  }
+}

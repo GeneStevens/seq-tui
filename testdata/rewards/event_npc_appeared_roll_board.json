@@ -1,0 +1,20 @@
+{
+  "event": {
+    "seq": "86",
+    "game_time_ms": "12470",
+    "npc_appeared": {
+      "npc": {
+        "id": "hearth_roll",
+        "name": "The Roll of the Hearth",
+        "role": "greeter",
+        "pos": {
+          "x": "15000",
+          "y": "58000"
+        },
+        "reach_mm": "5000",
+        "title": "Roll of the Hearth",
+        "roll_board": true
+      }
+    }
+  }
+}
