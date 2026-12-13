@@ -165,12 +165,16 @@ func (a *App) echoCommand(ctx context.Context, arg string) resultMsg {
 	return resultMsg{note: line, after: openPage(npc, screen.PageEcho, "")}
 }
 
+// noRollBoard is what /roll says when no NPC known here is marked as the board.
+const noRollBoard = "There is no Roll board here."
+
 // rollFilters are the lists /roll may name; none shows every list.
 var rollFilters = map[string]bool{"": true, "all": true, "season": true, "recent": true, "vows": true}
 
 // rollCommand runs /roll: it reads the Roll of the Hearth at its board with a talk
-// to the board's NPC, answered by the Roll before the talk's result, and shows the
-// list asked for. Where no Roll comes the NPC was not the board.
+// to the NPC the server marks as the board, answered by the Roll before the talk's
+// result, and shows the list asked for. With no marked board known it says so and
+// sends nothing.
 func (a *App) rollCommand(ctx context.Context, arg string) resultMsg {
 	filter := strings.ToLower(arg)
 	if !rollFilters[filter] {
@@ -179,10 +183,10 @@ func (a *App) rollCommand(ctx context.Context, arg string) resultMsg {
 	var npc string
 	var before int
 	a.sess.View(func(m *model.Model) {
-		npc, before = m.NearestRollBoard().GetId(), m.RollN
+		npc, before = m.RollBoard().GetId(), m.RollN
 	})
 	if npc == "" {
-		return resultMsg{note: "nobody here to read the Roll from: go to its board", bad: true}
+		return resultMsg{note: noRollBoard, bad: true}
 	}
 	id, err := a.sess.Talk(ctx, npc)
 	if r, ok := a.stepResult(ctx, "roll", id, err); !ok {

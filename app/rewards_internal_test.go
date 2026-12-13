@@ -181,18 +181,47 @@ func TestRewardCommandUsage(t *testing.T) {
 	}
 }
 
-// With nobody to ask, a roll or a boon says so rather than sending.
+// With nobody to ask, a boon or an echo says so rather than sending.
 func TestRewardCommandsWithNobodyToAsk(t *testing.T) {
 	a, _ := rewardsApp(t, "snapshot_rekindled_rewards")
 	ctx := context.Background()
 	for name, r := range map[string]resultMsg{
-		"roll":         a.rollCommand(ctx, ""),
-		"roll season":  a.rollCommand(ctx, "Season"),
 		"boon preview": a.boonCommand(ctx, "vigor"),
 		"echo preview": a.echoCommand(ctx, "warrior:warrior-bash"),
 	} {
 		if !r.bad || r.note == "" {
 			t.Errorf("%s: %+v", name, r)
 		}
+	}
+}
+
+// With no NPC the server marks as the board, /roll says so, plainly, and sends
+// nothing, whether nobody is near or one is named like a board.
+func TestRollWithNoMarkedBoard(t *testing.T) {
+	ctx := context.Background()
+	for _, snapshot := range []string{"snapshot_rekindled_rewards", "snapshot_roll_unmarked"} {
+		a, _ := rewardsApp(t, snapshot)
+		for _, arg := range []string{"", "Season", "vows"} {
+			r := a.rollCommand(ctx, arg)
+			if !r.bad || r.note != "There is no Roll board here." || r.after != nil {
+				t.Errorf("%s /roll %q: %+v", snapshot, arg, r)
+			}
+		}
+	}
+}
+
+// With a marked board known, /roll goes on to talk to it: it is not turned away
+// for want of one. (The test session has no connection, so the talk itself fails.)
+func TestRollWithAMarkedBoardAsksIt(t *testing.T) {
+	a, m := rewardsApp(t, "snapshot_roll_board")
+	if got := m.RollBoard().GetId(); got != "hearth-board" {
+		t.Fatalf("board = %q", got)
+	}
+	r := a.rollCommand(context.Background(), "")
+	if r.note == "There is no Roll board here." {
+		t.Errorf("a marked board was not found: %+v", r)
+	}
+	if r := a.rollCommand(context.Background(), "nonsense"); r.note != rollUsage {
+		t.Errorf("usage: %+v", r)
 	}
 }

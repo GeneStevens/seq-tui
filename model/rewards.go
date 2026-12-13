@@ -155,26 +155,17 @@ func (m *Model) applyRoll(r *pb.RollBoard) {
 	m.Roll, m.RollN = proto.Clone(r).(*pb.RollBoard), m.RollN+1
 }
 
-// NearestRollBoard is the NPC the Roll should be asked of: the one it was last
-// read at while it is in view, else the nearest whose id or role names a roll,
-// else the nearest NPC at all (the server answers in its own words when it is not
-// the board). nil when no NPC is known.
-func (m *Model) NearestRollBoard() *pb.NpcInfo {
-	if id := m.Roll.GetNpc(); id != "" {
-		if n := m.NPC(id); n != nil {
-			return n
-		}
-	}
+// RollBoard is the NPC the Roll should be asked of: the nearest of the NPCs known
+// here that the server marks as the board of the Roll of the Hearth
+// (NpcInfo.roll_board). Nothing else names a board: an NPC called "roll", or with
+// a role that says so, is not one unless the server marks it. nil when none is
+// marked or known; the server judges the reach when the talk is made.
+func (m *Model) RollBoard() *pb.NpcInfo {
 	var best *pb.NpcInfo
 	for _, n := range m.KnownNPCs() {
-		named := strings.Contains(strings.ToLower(n.GetId()), "roll") || strings.Contains(strings.ToLower(n.GetRole()), "roll") ||
-			slices.ContainsFunc(n.GetRoles(), func(r string) bool { return strings.Contains(strings.ToLower(r), "roll") })
-		if named && (best == nil || d2(n.GetPos(), m.Self.Pos) < d2(best.GetPos(), m.Self.Pos)) {
+		if n.GetRollBoard() && (best == nil || d2(n.GetPos(), m.Self.Pos) < d2(best.GetPos(), m.Self.Pos)) {
 			best = n
 		}
-	}
-	if best == nil {
-		best = m.NearestNPC()
 	}
 	return best
 }
