@@ -80,12 +80,13 @@ func talkLines(m *model.Model, v View, t *Talk, w, h int, st Styler) []string {
 		rows = append(rows, speechRows(l, parts, w, st)...)
 	}
 	add("")
-	if len(d.Options) == 0 {
+	opts := m.TalkOptions(t.NPC)
+	if len(opts) == 0 {
 		add(" They have nothing more to offer.")
 	} else {
 		add(" What they can do for you:")
 	}
-	for i, o := range d.Options {
+	for i, o := range opts {
 		mark := "  "
 		if i == t.Sel {
 			mark = "> "
@@ -96,7 +97,7 @@ func talkLines(m *model.Model, v View, t *Talk, w, h int, st Styler) []string {
 		}
 		rows = append(rows, line)
 	}
-	rows = append(rows, offerLines(n, w, st)...)
+	rows = append(rows, offerLines(m, n, w, st)...)
 	if len(rows) > h-2 {
 		rows = rows[:h-2]
 	}
@@ -114,15 +115,24 @@ func talkLines(m *model.Model, v View, t *Talk, w, h int, st Styler) []string {
 
 // offerLines are the quest chains the person holds for the character (quests
 // v2): an open one says talking to them offers it, a locked one why not yet. A
-// locked mark is a word as well as a dim line.
-func offerLines(n *pb.NpcInfo, w int, st Styler) []string {
-	offers := model.QuestOffers(n)
+// locked mark is a word as well as a dim line. Where the server tells how the
+// character stands toward a chain (D236), only a welcome one is listed, and it
+// is a new one whatever its lock says; the ones not yet are told when G is tried.
+func offerLines(m *model.Model, n *pb.NpcInfo, w int, st Styler) []string {
+	var offers []*pb.QuestOfferInfo
+	for _, o := range model.QuestOffers(n) {
+		if m.QuestListed(n.GetId(), o) {
+			offers = append(offers, o)
+		}
+	}
 	if len(offers) == 0 {
 		return nil
 	}
 	rows := []string{"", fit(" Quests they hold for you:", w)}
 	for _, o := range offers {
-		if why := model.OfferLocked(o); why != "" {
+		if s := m.OfferStandingOf(n.GetId(), model.OfferQuest, o.GetId()); s != nil {
+			rows = append(rows, st.Yellow(fit(fmt.Sprintf("   [new] %s: G talks to them again to take it", o.GetName()), w)))
+		} else if why := model.OfferLocked(o); why != "" {
 			rows = append(rows, st.Dim(fit(fmt.Sprintf("   [locked] %s: %s", o.GetName(), why), w)))
 		} else {
 			rows = append(rows, st.Yellow(fit(fmt.Sprintf("   [new] %s: G talks to them again to take it", o.GetName()), w)))

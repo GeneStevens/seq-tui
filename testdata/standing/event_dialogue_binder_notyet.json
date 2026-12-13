@@ -1,0 +1,38 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "binder-notyet",
+      "lines": [
+        "Not today."
+      ],
+      "options": [
+        {
+          "action": "bind",
+          "label": "Bind here"
+        },
+        {
+          "action": "rekindle_preview",
+          "label": "Rekindle"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "service",
+          "id": "bind",
+          "standing": "not_yet",
+          "reason": "gate",
+          "main": true
+        },
+        {
+          "kind": "service",
+          "id": "rekindle",
+          "standing": "not_yet",
+          "reason": "level:12"
+        }
+      ]
+    }
+  }
+}

@@ -280,11 +280,17 @@ func (a *App) tradersKey(k string, m *model.Model) Action {
 	case "trainer":
 		t.Pane = 0
 		return a.listKey(k, t, false, len(n.GetTrains()), 0, func(_, i int) Action {
+			if why := m.NotYetWhy(n.GetId(), model.OfferTrain, ""); why != "" {
+				return Action{Note: why} // the server says it stands not yet: say why, as it would
+			}
 			ab := n.GetTrains()[i].GetAbility()
 			return Action{Kind: Train, NPC: n.GetId(), ID: ab, Note: m.AbilityName(ab)}
 		})
 	case "binder":
 		if enter(k) {
+			if why := m.NotYetWhy(n.GetId(), model.OfferService, model.ServiceBind); why != "" {
+				return Action{Note: why}
+			}
 			return Action{Kind: Bind, NPC: n.GetId()}
 		}
 	}

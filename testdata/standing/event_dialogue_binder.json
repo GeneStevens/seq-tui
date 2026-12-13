@@ -1,0 +1,47 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "binder",
+      "lines": [
+        "Rest here."
+      ],
+      "options": [
+        {
+          "action": "bind",
+          "label": "Bind here"
+        },
+        {
+          "action": "rekindle_preview",
+          "label": "Rekindle"
+        },
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "quest",
+          "id": "grave-goods",
+          "standing": "not_yet",
+          "reason": "level:6",
+          "main": true
+        },
+        {
+          "kind": "service",
+          "id": "bind",
+          "standing": "welcome"
+        },
+        {
+          "kind": "service",
+          "id": "rekindle",
+          "standing": "not_yet",
+          "reason": "level:12"
+        }
+      ]
+    }
+  }
+}

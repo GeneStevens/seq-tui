@@ -12,14 +12,14 @@
 │   2  Take a contract                                                                           ││ Legs      -                            │
 │   3  Turn in a contract                                                                        ││ Hands     -                            │
 │                                                                                                ││ Feet      -                            │
-│ Quests they hold for you:                                                                      ││ Ring 1    -                            │
-│   [locked] Marlbridge Iron: needs level 7                                                      ││ Ring 2    -                            │
-│   [locked] The Deserter: needs level 9                                                         ││ Neck      -                            │
-│   [locked] Beads for the Captain: needs level 9                                                ││ Main hand -                            │
-│   [locked] Too Good a Price: needs level 9                                                     ││ Off hand  -                            │
-│   [locked] Night Boats: needs level 10                                                         ││                                        │
-│   [locked] Figures and the Warrant: needs level 11                                             ││                                        │
-│   [locked] The Source: needs level 12                                                          ││                                        │
+│                                                                                                ││ Ring 1    -                            │
+│                                                                                                ││ Ring 2    -                            │
+│                                                                                                ││ Neck      -                            │
+│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Off hand  -                            │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -27,7 +27,7 @@
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││                                        │
-│ talk to Captain Rhosyn Hartley ok                                                              ││                                        │
+│ talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level 7.                 ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhosyn Hartley: There is a larger task for those the Watch can trust. Prove … ─┐
 │   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Watch House Yard, Thornwick | heard N.Ns ago | talk to Captain Rhosyn Hartley ok                                    ? help  q quit
+ ONLINE | Watch House Yard, Thornwick | heard N.Ns ago | talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level 7.     

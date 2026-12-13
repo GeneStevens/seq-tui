@@ -52,10 +52,13 @@ func (a *App) rekindleCommand(ctx context.Context, arg string) resultMsg {
 	if confirm && class == "" {
 		return resultMsg{note: "rekindle confirm: name the class, one of the preview's: " + rekindleUsage, bad: true}
 	}
-	var npc, token, echo string
+	var npc, token, echo, notYet string
 	var vows []string
 	a.sess.View(func(m *model.Model) {
 		npc, token = rekindleNPC(m, confirm), m.Offer.Token()
+		if !confirm && npc != "" {
+			notYet = m.NotYetWhy(npc, model.OfferService, model.ServiceRekindle)
+		}
 		if confirm {
 			class = m.ClassID(m.Offer, class)
 			echo, vows = confirmChoices(m, extra)
@@ -64,6 +67,9 @@ func (a *App) rekindleCommand(ctx context.Context, arg string) resultMsg {
 	})
 	if npc == "" {
 		return resultMsg{note: "nobody here to Rekindle you: go to the binder", bad: true}
+	}
+	if notYet != "" { // the server says this binder stands not yet: say why
+		return resultMsg{note: notYet, bad: true}
 	}
 	var id string
 	var err error

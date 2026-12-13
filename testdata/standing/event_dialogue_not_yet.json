@@ -1,0 +1,32 @@
+{
+  "event": {
+    "seq": "100",
+    "game_time_ms": "23000",
+    "dialogue": {
+      "actor": "char-aria",
+      "npc": "trainer-notyet",
+      "lines": [
+        "Come back when you are stronger."
+      ],
+      "options": [
+        {
+          "action": "train",
+          "label": "Train"
+        },
+        {
+          "action": "buy",
+          "label": "Buy"
+        }
+      ],
+      "standing": [
+        {
+          "kind": "train",
+          "id": "warrior",
+          "standing": "not_yet",
+          "reason": "level:6",
+          "main": true
+        }
+      ]
+    }
+  }
+}

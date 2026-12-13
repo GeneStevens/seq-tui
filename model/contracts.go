@@ -25,6 +25,9 @@ type Dialogue struct {
 	// LinesParts is each line's spans when any line links an item (D206): one
 	// entry for each of Lines, empty for a line with no links; nil when none does.
 	LinesParts [][]ChatPart
+	// Standing is how the character stood toward each thing the NPC offers when it
+	// spoke (D236), as the server told it; nil when it told none.
+	Standing []*pb.OfferStanding
 }
 
 // WorldEventState is the last announcement of a timed world event in the zone:
@@ -225,7 +228,7 @@ func (m *Model) applyDialogue(d *pb.Dialogue) {
 	for _, lp := range d.GetLinesParts() {
 		parts = append(parts, PartsOf(lp.GetParts()))
 	}
-	m.Dialogues[d.GetNpc()] = &Dialogue{NPC: d.GetNpc(), Lines: d.GetLines(), Options: opts, Talks: m.Talks, LinesParts: parts}
+	m.Dialogues[d.GetNpc()] = &Dialogue{NPC: d.GetNpc(), Lines: d.GetLines(), Options: opts, Talks: m.Talks, LinesParts: parts, Standing: d.GetStanding()}
 }
 
 // applyWorldEvent keeps the last announcement of a world event.
