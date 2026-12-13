@@ -11,6 +11,10 @@ import (
 // Slots is how many ability slots a character has (keys 1 to 8).
 const Slots = 8
 
+// EchoSlot is the slot of a Rekindled character's Echo (D235, SEQ-420): one past
+// the class's eight, and not one the player sets: the Rekindling gives it.
+const EchoSlot = Slots + 1
+
 // RulesTickMs is the length of a rules tick (D42). Buffs and damage or heal
 // over time count these; the snapshot says how many are left, not when.
 const RulesTickMs = 6000
@@ -76,12 +80,15 @@ func (m *Model) AbilityName(id string) string {
 	return id
 }
 
-// SlotOf is the slot (1 to 8) an ability is in, 0 if none.
+// SlotOf is the slot (1 to 8, 9 for the Echo) an ability is in, 0 if none.
 func (m *Model) SlotOf(ability string) int {
 	for i, s := range m.Self.Slots {
 		if s.Ability == ability && ability != "" {
 			return i + 1
 		}
+	}
+	if ability != "" && m.Self.Echo.Ability == ability {
+		return EchoSlot // the Echo's key
 	}
 	return 0
 }
@@ -119,10 +126,13 @@ const (
 // when it waits on a cooldown. The range check uses the straight distance to
 // the target, as the server's does; the server decides.
 func (m *Model) Slot(n int, now int64) (g Gauge, leftMs int64) {
-	if n < 1 || n > Slots {
+	if n < 1 || n > EchoSlot {
 		return SlotEmpty, 0
 	}
-	s := m.Self.Slots[n-1]
+	s := m.Self.Echo
+	if n <= Slots {
+		s = m.Self.Slots[n-1]
+	}
 	a := m.AbilityByID(s.Ability)
 	if a == nil {
 		return SlotEmpty, 0
@@ -161,11 +171,14 @@ func (s *Self) setKit(self *pb.SelfState, now int64) {
 	s.Class, s.XPStart, s.XPNext, s.AtCap = self.GetClass(), self.GetXpLevelStart(), self.GetXpNextLevel(), self.GetAtCap()
 	s.Mana, s.MaxMana, s.GCDUntilMs, s.GCDMs = self.GetMana(), self.GetMaxMana(), self.GetGcdUntilMs(), self.GetGcdMs()
 	s.Abilities = slices.Clone(self.GetAbilities())
-	s.Slots = [Slots]SlotState{}
+	s.Slots, s.Echo = [Slots]SlotState{}, SlotState{}
 	s.ReadyAtMs = map[string]int64{}
 	for _, sl := range self.GetSlots() {
 		if n := int(sl.GetSlot()); n >= 1 && n <= Slots {
 			s.Slots[n-1] = SlotState{Ability: sl.GetAbility()}
+			s.ReadyAtMs[sl.GetAbility()] = sl.GetReadyAtMs()
+		} else if n == EchoSlot {
+			s.Echo = SlotState{Ability: sl.GetAbility()}
 			s.ReadyAtMs[sl.GetAbility()] = sl.GetReadyAtMs()
 		}
 	}
@@ -244,6 +257,12 @@ func (m *Model) applyCombatEvent(e *pb.Event) {
 			}
 		}
 	case *pb.Event_SlotSet:
+		if o := b.SlotSet; o.GetActor() == me && o.GetSlot() == EchoSlot {
+			m.Self.Echo = SlotState{Ability: o.GetAbility()}
+			if _, ok := m.Self.ReadyAtMs[o.GetAbility()]; !ok && o.GetAbility() != "" && m.Self.ReadyAtMs != nil {
+				m.Self.ReadyAtMs[o.GetAbility()] = 0
+			}
+		}
 		if o := b.SlotSet; o.GetActor() == me && o.GetSlot() >= 1 && o.GetSlot() <= Slots {
 			m.Self.Slots[o.GetSlot()-1] = SlotState{Ability: o.GetAbility()}
 			if m.Self.ReadyAtMs == nil {

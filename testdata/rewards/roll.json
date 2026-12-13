@@ -1,0 +1,50 @@
+{
+  "roll": {
+    "npc": "hearth_roll",
+    "top": 10,
+    "season": 3,
+    "season_start_ms": "1781913600000",
+    "season_end_ms": "1789689600000",
+    "all_time": [
+      {
+        "name": "Aria",
+        "title": "the Rekindled",
+        "count": 2
+      },
+      {
+        "name": "Bram",
+        "count": 1
+      }
+    ],
+    "this_season": [
+      {
+        "name": "Aria",
+        "title": "the Rekindled",
+        "count": 1
+      }
+    ],
+    "recent": [
+      {
+        "name": "Aria",
+        "title": "the Rekindled",
+        "count": 2,
+        "class_from": "warrior",
+        "class_to": "cleric",
+        "at_ms": "1782000000000"
+      }
+    ],
+    "vows": [
+      {
+        "vow": "unbroken",
+        "keepers": [
+          {
+            "name": "Aria",
+            "title": "the Rekindled",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "text": "The Roll of the Hearth (season 3, ends 2026-09-18)"
+  }
+}

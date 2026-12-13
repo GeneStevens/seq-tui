@@ -13,6 +13,23 @@ import (
 // and the row of effects.
 const abilityRows = 5
 
+// abilityBoxRows is the ability bar's height: a row more for the Echo when the
+// character has one (D235).
+func abilityBoxRows(m *model.Model) int {
+	if m.Self.Echo.Ability != "" {
+		return abilityRows + 1
+	}
+	return abilityRows
+}
+
+// abilityKeys is the bar's title of keys, 1-9 where an Echo is in its slot.
+func abilityKeys(m *model.Model) string {
+	if m.Self.Echo.Ability != "" {
+		return "1-9"
+	}
+	return "1-8"
+}
+
 // gameNow is the game time the countdowns read: the view's, else the last the
 // server said.
 func gameNow(m *model.Model, v View) int64 {
@@ -176,7 +193,14 @@ func slotStatus(g model.Gauge, left int64) string {
 func slotCell(m *model.Model, v View, n, cw int, st Styler) string {
 	g, left := m.Slot(n, gameNow(m, v))
 	name, cost := "-", ""
-	if a := m.AbilityByID(m.Self.Slots[n-1].Ability); a != nil {
+	id := m.Self.Echo.Ability // the Echo's key, 9 (D235)
+	if n <= model.Slots {
+		id = m.Self.Slots[n-1].Ability
+	}
+	if n == model.EchoSlot && !m.EchoActive() && g != model.SlotEmpty {
+		return st.Dim(fit(fmt.Sprintf("%d %s silent", n, m.AbilityName(id)), cw-1) + " ") // chosen, but the server has silenced it
+	}
+	if a := m.AbilityByID(id); a != nil {
 		name = a.GetName()
 		if cw >= 28 && a.GetManaCost() > 0 {
 			cost = fmt.Sprintf("%dmp ", a.GetManaCost())
@@ -238,6 +262,9 @@ func abilityLines(m *model.Model, v View, w int, st Styler) []string {
 			line += slotCell(m, v, r*4+c+1, cw+boolInt(c < extra), st)
 		}
 		rows = append(rows, line)
+	}
+	if m.Self.Echo.Ability != "" { // a Rekindled character's Echo, in a row of its own (D235)
+		rows = append(rows, " "+slotCell(m, v, model.EchoSlot, cw*2, st))
 	}
 	list := effectList(m, v, m.Self.Effects)
 	if r := m.RegenActive(); r != nil { // a regen item's resting bonus (D115)
@@ -539,6 +566,9 @@ func slotScreenLines(m *model.Model, v View, w, h int, st Styler) []string {
 			line = st.Reverse(line)
 		}
 		rows = append(rows, line)
+	}
+	if e := m.Self.Echo.Ability; e != "" {
+		add(fmt.Sprintf("    %d  %-16s your Echo: its key, not a slot to set (it changes at a Rekindling)", model.EchoSlot, m.AbilityName(e)))
 	}
 	add("")
 	if sl.Pick {

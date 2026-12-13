@@ -1,0 +1,14 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40560",
+    "rekindle": {
+      "actor": "char-aria",
+      "npc": "binder",
+      "kind": "ember_spent",
+      "text": "You spend an ember: Vigor is now rank 1.",
+      "boon": "vigor",
+      "ranks": 1
+    }
+  }
+}

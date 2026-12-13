@@ -105,6 +105,9 @@ type Self struct {
 	// BankSize is the bank's slots, the bought ones included; BankTiers how many
 	// tiers of extra slots were bought (SEQ-192).
 	BankSize, BankTiers int64
+	// Echo is the ability in the character's Echo slot (D235, SEQ-420), "" for none:
+	// one past the class's eight slots, on a world whose Echo is on.
+	Echo SlotState
 	// Rekindle is the character's Rekindling record (D234): its count and title,
 	// whether it may Rekindle now, whether its bank and purse are locked. nil when
 	// its zone offers none or it has never met a gate.
@@ -151,6 +154,10 @@ type Model struct {
 	// RekindleLast the server's last line of a step of it; LockText the server's
 	// words for a refused withdrawal from the bank a Rekindling locked.
 	Offer        *RekindleOffer
+	BoonPrev     *BoonOffer    // the preview of a boon an ember would buy (D235), nil for none
+	EchoPrev     *EchoOffer    // the preview of an Echo a confirm would choose (D235), nil for none
+	Roll         *pb.RollBoard // the Roll of the Hearth as last read at its board (SEQ-419), nil before one
+	RollN        int           // how many Rolls have come: a read is answered when it moves
 	RekindleLast string
 	RekindleKind string
 	LockText     string
@@ -413,6 +420,8 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 		m.noteCut(b.Error)
 	case *pb.ServerMessage_Announcement:
 		m.announce(b.Announcement)
+	case *pb.ServerMessage_Roll:
+		m.applyRoll(b.Roll)
 	case *pb.ServerMessage_Status:
 		m.Status = b.Status.GetStatus()
 	case *pb.ServerMessage_Chat, *pb.ServerMessage_ChatSettings, *pb.ServerMessage_Party, *pb.ServerMessage_PartyVitals, *pb.ServerMessage_Notice, *pb.ServerMessage_Who, *pb.ServerMessage_Friends:

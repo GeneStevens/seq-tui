@@ -227,7 +227,7 @@ func Render(m *model.Model, v View, w, h int, st Styler) string {
 	case v.Dirs != nil:
 		takeover("Directions", func(w, h int) []string { return dirsLines(m, v.Dirs, w, h, st) })
 	case v.Rekindle != nil:
-		takeover("Rekindling", func(w, h int) []string { return RekindleLines(m, v.Rekindle, w, h, st) })
+		takeover(RekindleTitle(v.Rekindle), func(w, h int) []string { return RekindleLines(m, v.Rekindle, w, h, st) })
 	case v.Role != nil:
 		takeover("Recruit's role", func(w, h int) []string { return roleLines(m, v.Role, w, h, st) })
 	case v.Char:
@@ -269,7 +269,7 @@ func Render(m *model.Model, v View, w, h int, st Styler) string {
 		} else {
 			th-- // the line of key hints
 			if m.HasKit() {
-				th -= abilityRows
+				th -= abilityBoxRows(m)
 			}
 			v.Hits.at(1, len(rows)+1)
 			mp := box(mapTitle(m), mapW, th, mapPanel(m, v, mapW-2, th-2, st), st)
@@ -283,7 +283,7 @@ func Render(m *model.Model, v View, w, h int, st Styler) string {
 				rows = append(rows, mp[i]+right[i])
 			}
 			if m.HasKit() {
-				rows = append(rows, box("Abilities (keys 1-8, B sets the slots)", w, abilityRows, abilityLines(m, v, w-2, st), st)...)
+				rows = append(rows, box("Abilities (keys "+abilityKeys(m)+", B sets the slots)", w, abilityBoxRows(m), abilityLines(m, v, w-2, st), st)...)
 			}
 		}
 		evh := lh

@@ -1,0 +1,23 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40590",
+    "rekindle": {
+      "actor": "char-aria",
+      "npc": "binder",
+      "kind": "echo_preview",
+      "text": "You may carry Bash with you as your Echo: confirm within two minutes. It changes only at your next Rekindling.",
+      "echo_preview": {
+        "token": "5c2e9a1d7b3f4e60",
+        "expires_at_ms": "160590",
+        "class_id": "warrior",
+        "ability_id": "warrior-bash",
+        "name": "Bash",
+        "level": 1,
+        "slot": 9
+      },
+      "echo_class": "warrior",
+      "echo_ability": "warrior-bash"
+    }
+  }
+}

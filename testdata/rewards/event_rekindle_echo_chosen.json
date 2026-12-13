@@ -1,0 +1,15 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40600",
+    "rekindle": {
+      "actor": "char-aria",
+      "npc": "binder",
+      "kind": "echo_chosen",
+      "text": "Bash echoes in you now: it is yours in slot 9.",
+      "echo_class": "warrior",
+      "echo_ability": "warrior-bash",
+      "echo_slot": 9
+    }
+  }
+}

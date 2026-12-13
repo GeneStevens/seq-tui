@@ -1,0 +1,198 @@
+package app
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+
+	"github.com/GeneStevens/seq-tui/client"
+	"github.com/GeneStevens/seq-tui/model"
+	pb "github.com/GeneStevens/seq/protocol/seqv1"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+var fixtureSeq uint64 = 1000
+
+// feed applies messages the server sent (testdata/rewards: the server's own
+// fixtures); each event takes the next sequence number.
+func feed(t *testing.T, m *model.Model, names ...string) {
+	t.Helper()
+	for _, n := range names {
+		data, err := os.ReadFile(filepath.Join("..", "testdata", "rewards", n+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		msg := &pb.ServerMessage{}
+		if err := protojson.Unmarshal(data, msg); err != nil {
+			t.Fatalf("%s: %v", n, err)
+		}
+		if e := msg.GetEvent(); e != nil {
+			fixtureSeq++
+			e.Seq = fixtureSeq
+		}
+		m.Apply(msg)
+	}
+}
+
+func rewardsApp(t *testing.T, names ...string) (*App, *model.Model) {
+	t.Helper()
+	m := model.New()
+	feed(t, m, names...)
+	return New(client.NewSession(client.Config{Model: m})), m
+}
+
+func TestRewardCommandsAreCommands(t *testing.T) {
+	for _, c := range []string{"rekindle", "embers", "boon", "echo", "roll", "set"} {
+		if got := lineVerb(c); got != c {
+			t.Errorf("/%s: %q", c, got)
+		}
+	}
+}
+
+// The words after the class of a confirm are the vows and the Echo, as the preview
+// offered them; one it did not offer goes as typed.
+func TestConfirmChoices(t *testing.T) {
+	m := model.New()
+	feed(t, m, "snapshot_rekindled_echo")
+	m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_Event{Event: &pb.Event{Seq: 5000, Body: &pb.Event_Rekindle{Rekindle: &pb.RekindleEvent{
+		Kind: "preview", Npc: "binder", Preview: &pb.RekindlePreviewInfo{Token: "t", Classes: []string{"cleric"}, Vows: []string{"unbroken", "alone"},
+			Echoes: []*pb.EchoOption{{ClassId: "warrior", AbilityId: "warrior-taunt", Name: "Taunt", ForClasses: []string{"cleric"}}}}}}}}})
+	for _, c := range []struct {
+		extra string
+		echo  string
+		vows  []string
+	}{
+		{"", "", nil},
+		{"unbroken", "", []string{"unbroken"}},
+		{"UNBROKEN alone", "", []string{"unbroken", "alone"}},
+		{"unbroken,alone", "", []string{"unbroken", "alone"}},
+		{"echo=taunt", "warrior:warrior-taunt", nil},
+		{"alone ECHO=warrior:warrior-taunt", "warrior:warrior-taunt", []string{"alone"}},
+		{"fasting echo=nonesuch", "nonesuch", []string{"fasting"}},
+	} {
+		echo, vows := confirmChoices(m, c.extra)
+		if echo != c.echo || !reflect.DeepEqual(vows, c.vows) {
+			t.Errorf("confirmChoices(%q) = %q %v, want %q %v", c.extra, echo, vows, c.echo, c.vows)
+		}
+	}
+}
+
+// A boon or Echo confirm goes to the NPC its preview came from; a preview or a
+// first step to the nearest binder.
+func TestStepNPC(t *testing.T) {
+	m := model.New()
+	at := func(x int64) *pb.Pos { return &pb.Pos{X: x} }
+	m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_Snapshot{Snapshot: &pb.Snapshot{Space: "z", Seq: 1,
+		Self: &pb.SelfState{Entity: &pb.EntityState{Id: "hale", Pos: at(0)}},
+		Npcs: []*pb.NpcInfo{{Id: "binder", Role: "binder", Pos: at(3000)}, {Id: "other", Role: "binder", Pos: at(9000)}}}}})
+	feed(t, m, "event_rekindle_boon_preview")
+	if got := stepNPC(m, false, m.BoonPrev.NPC); got != "binder" {
+		t.Errorf("first step: %q", got)
+	}
+	if got := stepNPC(m, true, "other"); got != "other" {
+		t.Errorf("confirm: %q", got)
+	}
+	if got := stepNPC(m, true, ""); got != "binder" {
+		t.Errorf("confirm with no preview: %q", got)
+	}
+}
+
+// Key 9 uses the Echo when the character has one, and does nothing else.
+func TestEchoKey(t *testing.T) {
+	_, plain := rewardsApp(t, "snapshot_rekindled_rewards")
+	if got := playSlotKey(plain, "9"); got != 0 {
+		t.Errorf("9 with no Echo is slot %d", got)
+	}
+	_, m := rewardsApp(t, "snapshot_rekindled_echo")
+	for key, want := range map[string]int{"1": 1, "8": 8, "9": 9, "0": 0, "x": 0} {
+		if got := playSlotKey(m, key); got != want {
+			t.Errorf("key %q = slot %d, want %d", key, got, want)
+		}
+	}
+	if got := slotLabel(m, 9); got != "key 9 Bash" {
+		t.Errorf("slotLabel(9) = %q", got)
+	}
+	if got := slotWords(m, 9); got != "Bash (key 9)" {
+		t.Errorf("slotWords(9) = %q", got)
+	}
+	if got := slotWords(m, 10); got != "key 10" {
+		t.Errorf("slotWords(10) = %q", got)
+	}
+	// slot 9 is no slot to set: the slot screen's keys still stop at 8
+	if got := slotKey("9"); got != 0 {
+		t.Errorf("the slot screen takes 9: %d", got)
+	}
+	if got := action(Action{Kind: UseAbility}.Kind); !got {
+		t.Error("an ability use is an action")
+	}
+}
+
+// With none of the rewards sent, the commands say so and open nothing.
+func TestRewardCommandsWithNothingSent(t *testing.T) {
+	a, _ := rewardsApp(t)
+	for name, r := range map[string]resultMsg{
+		"embers": a.embersCommand(),
+		"boon":   a.boonCommand(context.Background(), ""),
+		"echo":   a.echoCommand(context.Background(), ""),
+	} {
+		if r.note == "" || r.bad || r.after != nil {
+			t.Errorf("/%s with none sent: %+v", name, r)
+		}
+	}
+}
+
+func TestRewardCommandsOpenTheirPages(t *testing.T) {
+	a, _ := rewardsApp(t, "snapshot_rekindled_rewards")
+	r := a.embersCommand()
+	if r.after == nil {
+		t.Fatalf("/embers opened nothing: %+v", r)
+	}
+	r.after(a)
+	if a.rekindle == nil || a.rekindle.Page != "embers" {
+		t.Errorf("page = %+v", a.rekindle)
+	}
+	a.rekindle = nil
+	a, _ = rewardsApp(t, "snapshot_rekindled_echo")
+	r = a.echoCommand(context.Background(), "")
+	r.after(a)
+	if a.rekindle == nil || a.rekindle.Page != "echo" {
+		t.Errorf("echo page = %+v", a.rekindle)
+	}
+}
+
+// A command the client cannot read is refused with its usage, and nothing is sent.
+func TestRewardCommandUsage(t *testing.T) {
+	a, _ := rewardsApp(t, "snapshot_rekindled_rewards")
+	ctx := context.Background()
+	for name, r := range map[string]resultMsg{
+		"boon confirm":     a.boonCommand(ctx, "confirm"),
+		"boon two words":   a.boonCommand(ctx, "vigor extra"),
+		"echo confirm":     a.echoCommand(ctx, "confirm"),
+		"roll nonsense":    a.rollCommand(ctx, "nonsense"),
+		"set nothing":      a.setCommand(ctx, ""),
+		"set public maybe": a.setCommand(ctx, "public maybe"),
+		"set other":        a.setCommand(ctx, "title on"),
+	} {
+		if !r.bad || r.note == "" {
+			t.Errorf("%s: %+v", name, r)
+		}
+	}
+}
+
+// With nobody to ask, a roll or a boon says so rather than sending.
+func TestRewardCommandsWithNobodyToAsk(t *testing.T) {
+	a, _ := rewardsApp(t, "snapshot_rekindled_rewards")
+	ctx := context.Background()
+	for name, r := range map[string]resultMsg{
+		"roll":         a.rollCommand(ctx, ""),
+		"roll season":  a.rollCommand(ctx, "Season"),
+		"boon preview": a.boonCommand(ctx, "vigor"),
+		"echo preview": a.echoCommand(ctx, "warrior:warrior-bash"),
+	} {
+		if !r.bad || r.note == "" {
+			t.Errorf("%s: %+v", name, r)
+		}
+	}
+}

@@ -101,6 +101,9 @@ func (m *Model) logEvent(e *pb.Event) {
 		kind = "level_up"
 	case *pb.Event_Rekindle:
 		kind = "rekindle" // the server's line; the offer itself is on the Rekindling screen
+		if t := b.Rekindle.GetText(); t != "" && e.GetText() == "" {
+			text = t // the line the event carries, when the event itself has none
+		}
 	case *pb.Event_Directions:
 		kind, quiet = "directions", true // the Directions screen shows the list
 	case *pb.Event_DestinationEnded:

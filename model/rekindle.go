@@ -88,6 +88,7 @@ func cloneRekindle(r *pb.RekindleInfo) *pb.RekindleInfo {
 
 // applyRekindle follows a step of the character's Rekindling, told to it alone.
 func (m *Model) applyRekindle(r *pb.RekindleEvent) {
+	m.applyRewards(r)
 	if r.GetText() != "" {
 		m.RekindleLast, m.RekindleKind = r.GetText(), r.GetKind()
 	}

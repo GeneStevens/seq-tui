@@ -1,0 +1,12 @@
+{
+  "event": {
+    "seq": "125",
+    "game_time_ms": "40580",
+    "rekindle": {
+      "actor": "char-aria",
+      "kind": "public_rekindling",
+      "text": "You are on the Roll of the Hearth and in its news again.",
+      "public_rekindling": true
+    }
+  }
+}

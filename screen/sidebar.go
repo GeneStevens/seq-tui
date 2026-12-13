@@ -190,6 +190,7 @@ func statLines(m *model.Model, w int, st Styler) []string {
 		}
 		rows = append(rows, fit(line, w))
 	}
+	rows = append(rows, rewardLines(m, w)...)
 	rows = append(rows,
 		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
 	)

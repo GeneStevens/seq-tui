@@ -611,6 +611,8 @@ func logEntryRows(m *model.Model, e *model.LogEntry, w int, st Styler) []logRow 
 		mark, fn = "!", func(s string) string { return st.Red(st.Bold(s)) }
 	case e.Kind == "announcement":
 		mark, fn = "#", func(s string) string { return st.Chat.Server(s) }
+	case e.Kind == "hearth_news":
+		mark, fn = "~", st.Bold // a news line of the world (SEQ-419): its own mark, no banner
 	case (e.Kind == "combat_hit" || e.Kind == "combat_miss") && e.Target == m.Self.ID:
 		mark, fn = "<", st.Red
 	case e.Kind == "combat_death":
