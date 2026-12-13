@@ -168,7 +168,7 @@ func TestQuestChainsAreListedOnlyWhenWelcome(t *testing.T) {
 			t.Errorf("%s lists %v, want %v", npc, got, want)
 		}
 	}
-	if why := m.QuestNotYetWhy("binder"); why != "Isolde Fenn won't give you Grave Goods yet: you need level 6." {
+	if why := m.QuestNotYetWhy("binder"); why != "Grave Goods: not yet, you need level 6." {
 		t.Errorf("binder: %q", why)
 	}
 	for _, npc := range []string{"giver-welcome", "giver-mixed", "trainer-notyet"} {

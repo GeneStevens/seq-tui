@@ -103,7 +103,7 @@ func TestTalkingAgainTellsWhyAQuestIsNotYet(t *testing.T) {
 	a, m := standingApp(t, "event_dialogue_binder")
 	a.talk = &screen.Talk{NPC: "binder"}
 	act := a.talkKey("g", m)
-	if act.Kind != Talk || act.NPC != "binder" || act.Hint != "Isolde Fenn won't give you Grave Goods yet: you need level 6." {
+	if act.Kind != Talk || act.NPC != "binder" || act.Hint != "Grave Goods: not yet, you need level 6." {
 		t.Errorf("binder: %+v", act)
 	}
 	for _, npc := range []string{"giver-welcome", "giver-mixed", "trainer-absent"} {

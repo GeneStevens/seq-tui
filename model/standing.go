@@ -189,9 +189,10 @@ func (m *Model) QuestListed(npc string, o *pb.QuestOfferInfo) bool {
 	return s == nil || s.GetStanding() == StandWelcome
 }
 
-// QuestNotYetWhy is the reason, in words, one quest chain the NPC holds stands
-// not_yet, when it holds no chain that is welcome; else empty. It is what
-// talking to them again tells when no chain is on offer yet.
+// QuestNotYetWhy is the reason, in a few words, one quest chain the NPC holds
+// stands not_yet ("Grave Goods: not yet, you need level 6."), when it holds no
+// chain that is welcome; else empty. It is what talking to them again tells when
+// no chain is on offer yet.
 func (m *Model) QuestNotYetWhy(npc string) string {
 	if len(m.StandingsOf(npc)) == 0 {
 		return ""
@@ -211,5 +212,14 @@ func (m *Model) QuestNotYetWhy(npc string) string {
 	if wait == nil {
 		return ""
 	}
-	return m.NotYetWhy(npc, OfferQuest, wait.GetId())
+	name := ""
+	for _, q := range m.npcOffers(npc) {
+		if q.GetId() == wait.GetId() {
+			name = q.GetName()
+		}
+	}
+	if name == "" {
+		name = "a quest"
+	}
+	return fmt.Sprintf("%s: not yet, %s.", name, ReasonWords(wait.GetReason()))
 }
