@@ -13,7 +13,7 @@
 │                                                                                                ││ P ann1  Lv 1                           │
 │                                                                                                ││ HP 100/100 ##################### 1m S  │
 │                                                                                                ││ not in a fight                         │
-│                                                @                                               ││ Wears: male; plain clothes; empty hands│
+│                                                @                                               ││ Wears: plain clothes; empty hands      │
 │                                                P                                               │└────────────────────────────────────────┘
 │                                                                                                │┌─ Nearby ───────────────────────────────┐
 │                                                                                                ││ ! Testgrounds Recruiter   85m SW [new] │
