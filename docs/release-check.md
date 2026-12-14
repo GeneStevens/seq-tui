@@ -48,10 +48,10 @@ small and both fixed here (each is in the checks above as "after fix"):
    Test: `model/rewards_test.go` (`TestFirstRankOfABoonJoinsTheRecord`).
 2. **The client never named another player's hair or body** (client, `model/model.go`).
    `cloneEntity` copied an entity without `body_type`, `hair_style` and
-   `hair_colour`, so the look card said `Wears: male; plain clothes` however the
+   `hair_colour`, so the look card said `Wears: plain clothes; ...` however the
    hair was chosen (SW-056). It now copies them. Steps: a second player looks at a
    character with chosen hair. Expected: `Wears: male, chestnut hair, short crop; ...`.
-   Actual before: `male; ...`. Test: `model/look_test.go`
+   Actual before: `Wears: plain clothes; ...`, no body and no hair. The party target's "Wears" line in the unit lane's golden `party_target_f2` now starts with the body (`Wears: male; plain clothes; ...`) for the same reason. Test: `model/look_test.go`
    (`TestAFiguresBodyAndHairAreKept`); check 6 holds the whole path.
 
 ## Things the checks cannot say
