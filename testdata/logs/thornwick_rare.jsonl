@@ -33,10 +33,9 @@
 {"pong":{"nonce":"106"}}
 {"pong":{"nonce":"107"}}
 {"pong":{"nonce":"108"}}
-{"pong":{"nonce":"109"}}
 {"tick_frame":{"base_seq":"35","events":[{"game_time_ms":"11200","text":"You target Old Grimtusk","target_changed":{"actor":"hale","target":"mob-grimtusk-1"}},{"game_time_ms":"11200","entity_moved":{"id":"mob-grimtusk-1","pos":{"x":"210320","y":"305000"}}}],"results":[{"intent_id":"tui-1","accepted":true}]}}
+{"pong":{"nonce":"109"}}
 {"pong":{"nonce":"110"}}
 {"pong":{"nonce":"111"}}
 {"pong":{"nonce":"112"}}
-{"pong":{"nonce":"113"}}
 # mark rare_in_view

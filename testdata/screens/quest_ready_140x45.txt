@@ -29,7 +29,7 @@
 │ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ Q Godric Ashdown <Reeve>        24m SW │
 │ Up / Down choose. The answer is on the status line; every refusal says why.                    ││ +15 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •1  Party ─ [say] Captain Rhoswen Hartley: Captain Hartley of the Thornwick Watch. We hold the walls. … ─┐
+┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
 │   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
 │                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
 │                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │

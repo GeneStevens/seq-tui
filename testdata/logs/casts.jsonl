@@ -60,22 +60,19 @@
 {"pong":{"nonce":"139"}}
 {"pong":{"nonce":"140"}}
 {"pong":{"nonce":"141"}}
+{"tick_frame":{"base_seq":"19","events":[{"game_time_ms":"2700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-4","accepted":true}]}}
 {"pong":{"nonce":"142"}}
 {"pong":{"nonce":"143"}}
 {"pong":{"nonce":"144"}}
-{"tick_frame":{"base_seq":"19","events":[{"game_time_ms":"2700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-4","accepted":true}]}}
 {"pong":{"nonce":"145"}}
 {"pong":{"nonce":"146"}}
-{"pong":{"nonce":"147"}}
-{"pong":{"nonce":"148"}}
-{"pong":{"nonce":"149"}}
 {"tick_frame":{"base_seq":"20","events":[{"game_time_ms":"4700","text":"You spend 12 mana","resource_changed":{"actor":"zedd","resource":"mana","delta":"-12","reason":"cost"}},{"game_time_ms":"4700","text":"You use Frost Bolt on Plain Scuttler","ability_used":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","slot":2,"ability_name":"Frost Bolt"}},{"game_time_ms":"4700","text":"You begin fighting Plain Scuttler","encounter_opened":{"id":"testgrounds.enc-1","owner":"zedd","mob":"mob-near-1"}},{"game_time_ms":"4700","text":"You hit Plain Scuttler with Frost Bolt for 13 cold damage","combat":{"kind":"COMBAT_KIND_HIT","attacker":"zedd","target":"mob-near-1","amount":"13","ability":"wizard-frost-bolt","school":"cold","ability_name":"Frost Bolt"}},{"game_time_ms":"4700","text":"Plain Scuttler is affected by Frost Bolt","effect_applied":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","duration_ms":"12000","ability_name":"Frost Bolt"}},{"game_time_ms":"4700","entity_turned":{"id":"zedd","heading_deg":1}},{"game_time_ms":"4700","text":"You are in combat with Plain Scuttler","combat_state":{"actor":"zedd","in_combat":true,"attackers":["mob-near-1"]}}]}}
 {"tick_frame":{"base_seq":"27","events":[{"game_time_ms":"4800","target_changed":{"actor":"mob-near-1","target":"zedd"}}]}}
 {"tick_frame":{"base_seq":"28","events":[{"game_time_ms":"4900","entity_moved":{"id":"mob-near-1","pos":{"x":"22467","y":"50180"},"heading_deg":181}}]}}
 {"tick_frame":{"base_seq":"29","events":[{"game_time_ms":"5000","entity_moved":{"id":"mob-near-1","pos":{"x":"22288","y":"50178"}}}]}}
-{"pong":{"nonce":"150"}}
-{"pong":{"nonce":"151"}}
-{"pong":{"nonce":"152"}}
+{"pong":{"nonce":"147"}}
+{"pong":{"nonce":"148"}}
+{"pong":{"nonce":"149"}}
 {"tick_frame":{"base_seq":"30","events":[{"game_time_ms":"5100","entity_moved":{"id":"mob-near-1","pos":{"x":"22109","y":"50176"}}}]}}
 {"tick_frame":{"base_seq":"31","events":[{"game_time_ms":"5200","entity_moved":{"id":"mob-near-1","pos":{"x":"21930","y":"50174"}}}]}}
 {"tick_frame":{"base_seq":"32","events":[{"game_time_ms":"5300","entity_moved":{"id":"mob-near-1","pos":{"x":"21751","y":"50172"}}}]}}
@@ -92,17 +89,17 @@
 {"tick_frame":{"base_seq":"46","events":[{"game_time_ms":"6400","entity_moved":{"id":"mob-near-1","pos":{"x":"19772","y":"50150"}}}]}}
 {"tick_frame":{"base_seq":"47","events":[{"game_time_ms":"6500","entity_moved":{"id":"mob-near-1","pos":{"x":"19592","y":"50148"}}}]}}
 {"tick_frame":{"base_seq":"48","events":[{"game_time_ms":"6600","entity_moved":{"id":"mob-near-1","pos":{"x":"19412","y":"50146"}}}]}}
+{"pong":{"nonce":"150"}}
+{"pong":{"nonce":"151"}}
+{"pong":{"nonce":"152"}}
 {"pong":{"nonce":"153"}}
 {"pong":{"nonce":"154"}}
+{"tick_frame":{"base_seq":"49","events":[{"game_time_ms":"6700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}},{"game_time_ms":"6700","entity_moved":{"id":"mob-near-1","pos":{"x":"19232","y":"50144"}}}],"results":[{"intent_id":"tui-5","accepted":true}]}}
 {"pong":{"nonce":"155"}}
 {"pong":{"nonce":"156"}}
 {"pong":{"nonce":"157"}}
-{"tick_frame":{"base_seq":"49","events":[{"game_time_ms":"6700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}},{"game_time_ms":"6700","entity_moved":{"id":"mob-near-1","pos":{"x":"19232","y":"50144"}}}],"results":[{"intent_id":"tui-5","accepted":true}]}}
 {"pong":{"nonce":"158"}}
 {"pong":{"nonce":"159"}}
-{"pong":{"nonce":"160"}}
-{"pong":{"nonce":"161"}}
-{"pong":{"nonce":"162"}}
 {"tick_frame":{"base_seq":"51","events":[{"game_time_ms":"6800","entity_moved":{"id":"mob-near-1","pos":{"x":"19052","y":"50142"}}}]}}
 {"tick_frame":{"base_seq":"52","events":[{"game_time_ms":"6900","entity_moved":{"id":"mob-near-1","pos":{"x":"18872","y":"50140"}}}]}}
 {"tick_frame":{"base_seq":"53","events":[{"game_time_ms":"7000","entity_moved":{"id":"mob-near-1","pos":{"x":"18692","y":"50138"}}}]}}
@@ -126,9 +123,9 @@
 {"tick_frame":{"base_seq":"75","events":[{"game_time_ms":"8800","entity_moved":{"id":"mob-near-1","pos":{"x":"15452","y":"50102"}}}]}}
 {"tick_frame":{"base_seq":"76","events":[{"game_time_ms":"8900","entity_moved":{"id":"mob-near-1","pos":{"x":"15272","y":"50100"}}}]}}
 {"tick_frame":{"base_seq":"77","events":[{"game_time_ms":"9000","entity_moved":{"id":"mob-near-1","pos":{"x":"15092","y":"50098"}}}]}}
-{"pong":{"nonce":"163"}}
-{"pong":{"nonce":"164"}}
-{"pong":{"nonce":"165"}}
+{"pong":{"nonce":"160"}}
+{"pong":{"nonce":"161"}}
+{"pong":{"nonce":"162"}}
 {"tick_frame":{"base_seq":"78","events":[{"game_time_ms":"9100","entity_moved":{"id":"mob-near-1","pos":{"x":"14912","y":"50096"}}}]}}
 {"tick_frame":{"base_seq":"79","events":[{"game_time_ms":"9200","entity_moved":{"id":"mob-near-1","pos":{"x":"14732","y":"50094"}}}]}}
 {"tick_frame":{"base_seq":"80","events":[{"game_time_ms":"9300","entity_moved":{"id":"mob-near-1","pos":{"x":"14552","y":"50092"}}}]}}
@@ -145,17 +142,17 @@
 {"tick_frame":{"base_seq":"91","events":[{"game_time_ms":"10400","entity_moved":{"id":"mob-near-1","pos":{"x":"12572","y":"50070"}}}]}}
 {"tick_frame":{"base_seq":"92","events":[{"game_time_ms":"10500","entity_moved":{"id":"mob-near-1","pos":{"x":"12392","y":"50068"}}}]}}
 {"tick_frame":{"base_seq":"93","events":[{"game_time_ms":"10600","entity_moved":{"id":"mob-near-1","pos":{"x":"12212","y":"50066"}}}]}}
+{"pong":{"nonce":"163"}}
+{"pong":{"nonce":"164"}}
+{"pong":{"nonce":"165"}}
 {"pong":{"nonce":"166"}}
 {"pong":{"nonce":"167"}}
+{"tick_frame":{"base_seq":"94","events":[{"game_time_ms":"10700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}},{"game_time_ms":"10700","entity_moved":{"id":"mob-near-1","pos":{"x":"12032","y":"50064"}}}],"results":[{"intent_id":"tui-6","accepted":true}]}}
 {"pong":{"nonce":"168"}}
 {"pong":{"nonce":"169"}}
 {"pong":{"nonce":"170"}}
-{"tick_frame":{"base_seq":"94","events":[{"game_time_ms":"10700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}},{"game_time_ms":"10700","entity_moved":{"id":"mob-near-1","pos":{"x":"12032","y":"50064"}}}],"results":[{"intent_id":"tui-6","accepted":true}]}}
 {"pong":{"nonce":"171"}}
 {"pong":{"nonce":"172"}}
-{"pong":{"nonce":"173"}}
-{"pong":{"nonce":"174"}}
-{"pong":{"nonce":"175"}}
 {"tick_frame":{"base_seq":"96","events":[{"game_time_ms":"10800","entity_moved":{"id":"mob-near-1","pos":{"x":"11852","y":"50062"}}}]}}
 {"tick_frame":{"base_seq":"97","events":[{"game_time_ms":"10900","entity_moved":{"id":"mob-near-1","pos":{"x":"11672","y":"50060"}}}]}}
 {"tick_frame":{"base_seq":"98","events":[{"game_time_ms":"11000","entity_moved":{"id":"mob-near-1","pos":{"x":"11492","y":"50058"}}}]}}
@@ -175,57 +172,57 @@
 {"tick_frame":{"base_seq":"117","events":[{"game_time_ms":"12400","entity_moved":{"id":"mob-near-1","pos":{"x":"8972","y":"50030"}}}]}}
 {"tick_frame":{"base_seq":"118","events":[{"game_time_ms":"12500","entity_moved":{"id":"mob-near-1","pos":{"x":"8792","y":"50028"}}}]}}
 {"tick_frame":{"base_seq":"119","events":[{"game_time_ms":"12700","text":"You spend 12 mana","resource_changed":{"actor":"zedd","resource":"mana","delta":"-12","reason":"cost"}},{"game_time_ms":"12700","text":"You use Frost Bolt on Plain Scuttler","ability_used":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","slot":2,"ability_name":"Frost Bolt"}},{"game_time_ms":"12700","text":"You hit Plain Scuttler with Frost Bolt for 13 cold damage","combat":{"kind":"COMBAT_KIND_HIT","attacker":"zedd","target":"mob-near-1","amount":"13","ability":"wizard-frost-bolt","school":"cold","ability_name":"Frost Bolt"}},{"game_time_ms":"12700","text":"Plain Scuttler is affected by Frost Bolt","effect_applied":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","duration_ms":"3000","ability_name":"Frost Bolt"}}]}}
+{"pong":{"nonce":"173"}}
+{"pong":{"nonce":"174"}}
+{"pong":{"nonce":"175"}}
 {"pong":{"nonce":"176"}}
 {"pong":{"nonce":"177"}}
 {"pong":{"nonce":"178"}}
 {"pong":{"nonce":"179"}}
 {"pong":{"nonce":"180"}}
+{"tick_frame":{"base_seq":"123","events":[{"game_time_ms":"14700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-7","accepted":true}]}}
 {"pong":{"nonce":"181"}}
 {"pong":{"nonce":"182"}}
 {"pong":{"nonce":"183"}}
-{"tick_frame":{"base_seq":"123","events":[{"game_time_ms":"14700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-7","accepted":true}]}}
 {"pong":{"nonce":"184"}}
 {"pong":{"nonce":"185"}}
-{"pong":{"nonce":"186"}}
-{"pong":{"nonce":"187"}}
-{"pong":{"nonce":"188"}}
 {"tick_frame":{"base_seq":"124","events":[{"game_time_ms":"15300","text":"Plain Scuttler misses you","combat":{"kind":"COMBAT_KIND_MISS","attacker":"mob-near-1","target":"zedd"}}]}}
 {"tick_frame":{"base_seq":"125","events":[{"game_time_ms":"15700","text":"Frost Bolt fades from Plain Scuttler","effect_expired":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","ability_name":"Frost Bolt"}}]}}
 {"tick_frame":{"base_seq":"126","events":[{"game_time_ms":"16700","text":"You spend 12 mana","resource_changed":{"actor":"zedd","resource":"mana","delta":"-12","reason":"cost"}},{"game_time_ms":"16700","text":"You use Frost Bolt on Plain Scuttler","ability_used":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","slot":2,"ability_name":"Frost Bolt"}},{"game_time_ms":"16700","text":"You hit Plain Scuttler with Frost Bolt for 12 cold damage","combat":{"kind":"COMBAT_KIND_HIT","attacker":"zedd","target":"mob-near-1","amount":"12","ability":"wizard-frost-bolt","school":"cold","ability_name":"Frost Bolt"}},{"game_time_ms":"16700","text":"Plain Scuttler resists Frost Bolt","effect_expired":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","reason":"resisted","ability_name":"Frost Bolt"}}]}}
+{"pong":{"nonce":"186"}}
+{"pong":{"nonce":"187"}}
+{"pong":{"nonce":"188"}}
+{"tick_frame":{"base_seq":"130","events":[{"game_time_ms":"18000","rules_tick":{}},{"game_time_ms":"18000","combat":{"kind":"COMBAT_KIND_HEAL","target":"mob-near-1","amount":"1"}},{"game_time_ms":"18000","resource_changed":{"actor":"zedd","resource":"mana","delta":"5","reason":"regen"}}]}}
+{"tick_frame":{"base_seq":"133","events":[{"game_time_ms":"18300","text":"Plain Scuttler hits you for 1","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-near-1","target":"zedd","amount":"1"}}]}}
 {"pong":{"nonce":"189"}}
 {"pong":{"nonce":"190"}}
 {"pong":{"nonce":"191"}}
-{"tick_frame":{"base_seq":"130","events":[{"game_time_ms":"18000","rules_tick":{}},{"game_time_ms":"18000","combat":{"kind":"COMBAT_KIND_HEAL","target":"mob-near-1","amount":"1"}},{"game_time_ms":"18000","resource_changed":{"actor":"zedd","resource":"mana","delta":"5","reason":"regen"}}]}}
-{"tick_frame":{"base_seq":"133","events":[{"game_time_ms":"18300","text":"Plain Scuttler hits you for 1","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-near-1","target":"zedd","amount":"1"}}]}}
 {"pong":{"nonce":"192"}}
 {"pong":{"nonce":"193"}}
+{"tick_frame":{"base_seq":"134","events":[{"game_time_ms":"18700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-8","accepted":true}]}}
 {"pong":{"nonce":"194"}}
 {"pong":{"nonce":"195"}}
 {"pong":{"nonce":"196"}}
-{"tick_frame":{"base_seq":"134","events":[{"game_time_ms":"18700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-8","accepted":true}]}}
 {"pong":{"nonce":"197"}}
 {"pong":{"nonce":"198"}}
+{"tick_frame":{"base_seq":"135","events":[{"game_time_ms":"20700","text":"You spend 12 mana","resource_changed":{"actor":"zedd","resource":"mana","delta":"-12","reason":"cost"}},{"game_time_ms":"20700","text":"You use Frost Bolt on Plain Scuttler","ability_used":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","slot":2,"ability_name":"Frost Bolt"}},{"game_time_ms":"20700","text":"You hit Plain Scuttler with Frost Bolt for 12 cold damage","combat":{"kind":"COMBAT_KIND_HIT","attacker":"zedd","target":"mob-near-1","amount":"12","ability":"wizard-frost-bolt","school":"cold","ability_name":"Frost Bolt"}},{"game_time_ms":"20700","text":"Plain Scuttler resists Frost Bolt","effect_expired":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","reason":"resisted","ability_name":"Frost Bolt"}}]}}
 {"pong":{"nonce":"199"}}
 {"pong":{"nonce":"200"}}
 {"pong":{"nonce":"201"}}
-{"tick_frame":{"base_seq":"135","events":[{"game_time_ms":"20700","text":"You spend 12 mana","resource_changed":{"actor":"zedd","resource":"mana","delta":"-12","reason":"cost"}},{"game_time_ms":"20700","text":"You use Frost Bolt on Plain Scuttler","ability_used":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","slot":2,"ability_name":"Frost Bolt"}},{"game_time_ms":"20700","text":"You hit Plain Scuttler with Frost Bolt for 12 cold damage","combat":{"kind":"COMBAT_KIND_HIT","attacker":"zedd","target":"mob-near-1","amount":"12","ability":"wizard-frost-bolt","school":"cold","ability_name":"Frost Bolt"}},{"game_time_ms":"20700","text":"Plain Scuttler resists Frost Bolt","effect_expired":{"source":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","kind":"snare","reason":"resisted","ability_name":"Frost Bolt"}}]}}
+{"tick_frame":{"base_seq":"139","events":[{"game_time_ms":"21300","text":"Plain Scuttler hits you for 3","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-near-1","target":"zedd","amount":"3"}}]}}
 {"pong":{"nonce":"202"}}
 {"pong":{"nonce":"203"}}
 {"pong":{"nonce":"204"}}
-{"tick_frame":{"base_seq":"139","events":[{"game_time_ms":"21300","text":"Plain Scuttler hits you for 3","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-near-1","target":"zedd","amount":"3"}}]}}
 {"pong":{"nonce":"205"}}
 {"pong":{"nonce":"206"}}
+{"tick_frame":{"base_seq":"140","events":[{"game_time_ms":"22700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-9","accepted":true}]}}
 {"pong":{"nonce":"207"}}
 {"pong":{"nonce":"208"}}
 {"pong":{"nonce":"209"}}
-{"tick_frame":{"base_seq":"140","events":[{"game_time_ms":"22700","text":"You begin casting Frost Bolt on Plain Scuttler","cast_started":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","cast_ms":"2000","ability_name":"Frost Bolt"}}],"results":[{"intent_id":"tui-9","accepted":true}]}}
 {"pong":{"nonce":"210"}}
 {"pong":{"nonce":"211"}}
-{"pong":{"nonce":"212"}}
-{"pong":{"nonce":"213"}}
-{"pong":{"nonce":"214"}}
 {"tick_frame":{"base_seq":"141","events":[{"game_time_ms":"24000","rules_tick":{}},{"game_time_ms":"24000","combat":{"kind":"COMBAT_KIND_HEAL","target":"mob-near-1","amount":"1"}},{"game_time_ms":"24000","text":"You regenerate 1 health","combat":{"kind":"COMBAT_KIND_HEAL","target":"zedd","amount":"1"}},{"game_time_ms":"24000","resource_changed":{"actor":"zedd","resource":"mana","delta":"5","reason":"regen"}}]}}
 {"tick_frame":{"base_seq":"145","events":[{"game_time_ms":"24300","text":"Plain Scuttler hits you for 4","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-near-1","target":"zedd","amount":"4"}},{"game_time_ms":"24300","text":"Your Frost Bolt is interrupted","cast_interrupted":{"actor":"zedd","target":"mob-near-1","ability":"wizard-frost-bolt","reason":"damage","ability_name":"Frost Bolt"}}]}}
-{"pong":{"nonce":"215"}}
-{"pong":{"nonce":"216"}}
+{"pong":{"nonce":"212"}}
+{"pong":{"nonce":"213"}}
 # mark cast_interrupted

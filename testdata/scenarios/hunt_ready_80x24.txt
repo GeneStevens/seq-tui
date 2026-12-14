@@ -1,13 +1,13 @@
-┌─ Thornwick Downs — Barleycross Fields, at 44,2… ─┐┌─ You ────────────────────┐
-│             ░                   ····    c  """"""││ Hale  Lv 1 Warrior  | 7cr│
-│             ░                  ····        """"""││ HP 121/130 ############- │
-│             ░                 ····          "c"""││ MP 40/40 ############### │
-│             ░          *c    ····           """""││ XP ##--------- 32 to Lv 2│
-│             ░           @    ···    c       """""││ Atk off Ret ON | none    │
-│             ░                ···            """""│└──────────────────────────┘
-│             ░  c      ####≈≈##·###      c    ""c"│┌─ Quest chain (Ctrl+K) ───┐
-│             ░         ####≈≈Q#·#Q#           """"││ First Steps              │
-│        ▼ Town Gate 63m Q;    ·◆·##            "  ││ Step 1 of 4              │
+┌─ Thornwick Downs — Barleycross Fields, at 42,2… ─┐┌─ You ────────────────────┐
+│              ░                   ····    c  """""││ Hale  Lv 1 Warrior  | 7cr│
+│              ░                  ····        """""││ HP 125/130 ############- │
+│              ░                 ····          "c""││ MP 40/40 ############### │
+│              ░          *c    ····           """"││ XP ##--------- 32 to Lv 2│
+│              ░          @     ···    c       """"││ Atk off Ret ON | none    │
+│              ░                ···            """"│└──────────────────────────┘
+│              ░  c      ####≈≈##·###      c    ""c│┌─ Quest chain (Ctrl+K) ───┐
+│              ░         ####≈≈Q#·#Q#           """││ First Steps              │
+│         ▼ Town Gate 61m Q;    ·◆·##            " ││ Step 1 of 4              │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -21,4 +21,4 @@
 │ + 16:04:03.2 You find 1 crown                                                │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  L: loot all 2 drops                                                            
- ONLINE | → Go to Thornwick (Thornwick), 64m SW | no target in view       ? help
+ ONLINE | → Go to Thornwick (Thornwick), 62m SW | no target in view       ? help

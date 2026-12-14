@@ -232,7 +232,7 @@ func TestThornwickHuntOutTheGateAndBack(t *testing.T) {
 	})
 
 	// East along the square and Gatehouse Way to the gate, 54 m.
-	walkVia(t, w, p, [2]int64{114000, 45000})
+	walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 	p.Golden("gate_before")
 	p.Press("e")
 	notice(t, p, "use door ok", false)
@@ -375,7 +375,7 @@ func TestThornwickScoutToAMarker(t *testing.T) {
 	w.Advance(time.Second)
 	p.Press("esc", "esc")
 
-	walkVia(t, w, p, [2]int64{114000, 45000})
+	walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 	p.Press("e")
 	p.Eventually("the Downs", inSpace("Thornwick Downs"))
 	p.Model(func(m *model.Model) {
@@ -411,7 +411,7 @@ func TestThornwickScoutToAMarker(t *testing.T) {
 	p.Press("esc")
 
 	// Home and hand it in.
-	walk(w, p, "left", 13)
+	walk(w, p, "left", 14) // the Downs hand a player in at x 13 m now (12 m before), so one step more to the gate at 6 m
 	walk(w, p, "down", 5)
 	p.Press("e")
 	p.Eventually("Thornwick", inSpace("Thornwick"))

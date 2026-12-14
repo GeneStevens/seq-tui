@@ -12,6 +12,7 @@
 {"tick_frame":{"results":[{"intent_id":"tui-1","accepted":true}]}}
 {"tick_frame":{"base_seq":"2","events":[{"game_time_ms":"200","text":"You aren't on an expedition","instance_current":{}}]}}
 {"pong":{"nonce":"106"}}
+# mark peril_paid
 {"pong":{"nonce":"107"}}
 {"pong":{"nonce":"108"}}
 {"tick_frame":{"results":[{"intent_id":"tui-2","accepted":true}]}}
@@ -26,7 +27,6 @@
 {"pong":{"nonce":"114"}}
 {"pong":{"nonce":"115"}}
 {"pong":{"nonce":"116"}}
-# mark peril_paid
 {"pong":{"nonce":"117"}}
 {"pong":{"nonce":"118"}}
 {"pong":{"nonce":"119"}}

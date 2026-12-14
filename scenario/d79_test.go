@@ -148,6 +148,9 @@ func TestTheGroupTierStirSlotsStatusAndEntitlements(t *testing.T) {
 	})
 
 	w.Step("a replacement takes the slot bob leaves", func() {
+		// The delve gate stands at x 10 m now, and the delve hands a player in at (16, 64) m,
+		// 8.5 m from it: bob walks to the gate to leave by it.
+		walkWarren(t, w, bob, [2]int64{10000, 70000})
 		bob.Press("e")
 		w.Advance(time.Second)
 		bob.Eventually("bram out of the delve", func(m *model.Model) bool {

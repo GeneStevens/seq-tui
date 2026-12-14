@@ -15,11 +15,11 @@
 │                                       ░··^^····················································│└────────────────────────────────────────┘
 │                                       ░  ^^                                                    │┌─ Nearby ───────────────────────────────┐
 │                                       ░        """""""""""""""""""""""""""""""                 ││ D Town Gate                       7m W │
-│                                       ░                                                        ││ m Meadow Wolf         27m S 45/45 even │
+│                                       ░                                                        ││ m Meadow Wolf         25m S 45/45 even │
 │                                       ░                                                        ││ m Meadow Wolf         28m N 45/45 even │
 │                                       ░                                                        ││ m Meadow Wolf         28m S 45/45 even │
-│                                       ░                                       c                ││ ; Wickett Mill     36m NE scout marker │
-│                                       ░   m  c m                                               ││ Q Hew Wickett <Miller>          36m NE │
+│                                       ░        m                              c                ││ ; Wickett Mill     36m NE scout marker │
+│                                       ░   m  c                                                 ││ Q Hew Wickett <Miller>          36m NE │
 │                                       ░                                                        ││ Q Tobias Hatch <Headman of Barl… 54m E │
 │                                       ░                                                        ││ +29 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘

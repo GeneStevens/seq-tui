@@ -157,8 +157,8 @@
 {"pong":{"nonce":"191"}}
 {"pong":{"nonce":"192"}}
 {"pong":{"nonce":"193"}}
-# mark duo_guard_fight
 {"pong":{"nonce":"194"}}
+# mark duo_guard_fight
 {"pong":{"nonce":"195"}}
 {"pong":{"nonce":"196"}}
 {"pong":{"nonce":"197"}}
@@ -177,8 +177,8 @@
 {"pong":{"nonce":"209"}}
 {"pong":{"nonce":"210"}}
 {"pong":{"nonce":"211"}}
-{"tick_frame":{"base_seq":"135","events":[{"game_time_ms":"7300","target_changed":{"actor":"bram"}},{"game_time_ms":"7300","auto_attack_changed":{"actor":"bram"}}]}}
 {"pong":{"nonce":"212"}}
+{"tick_frame":{"base_seq":"135","events":[{"game_time_ms":"7300","target_changed":{"actor":"bram"}},{"game_time_ms":"7300","auto_attack_changed":{"actor":"bram"}}]}}
 {"pong":{"nonce":"213"}}
 {"pong":{"nonce":"214"}}
 {"pong":{"nonce":"215"}}
@@ -187,4 +187,5 @@
 {"pong":{"nonce":"218"}}
 {"pong":{"nonce":"219"}}
 {"pong":{"nonce":"220"}}
+{"pong":{"nonce":"221"}}
 # mark duo_ordered_to_stand

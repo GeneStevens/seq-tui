@@ -81,7 +81,6 @@
 {"pong":{"nonce":"151"}}
 {"pong":{"nonce":"152"}}
 {"pong":{"nonce":"153"}}
-{"pong":{"nonce":"154"}}
 {"tick_frame":{"base_seq":"106","events":[{"game_time_ms":"2800","entity_moved":{"id":"hale","pos":{"x":"149018","y":"280099"}}}],"results":[{"intent_id":"tui-7","accepted":true}]}}
 {"tick_frame":{"base_seq":"107","events":[{"game_time_ms":"2900","entity_moved":{"id":"hale","pos":{"x":"149318","y":"280099"}}}]}}
 {"tick_frame":{"base_seq":"108","events":[{"game_time_ms":"3000","entity_moved":{"id":"hale","pos":{"x":"149618","y":"280099"}}}]}}
@@ -93,22 +92,23 @@
 {"tick_frame":{"base_seq":"116","events":[{"game_time_ms":"3600","text":"Watch Shieldman uses Taunt on Bramble Tusker","ability_used":{"actor":"comp-hale","target":"mob-bramble-tuskers-a-1","ability":"warrior-taunt","slot":1,"ability_name":"Taunt"}},{"game_time_ms":"3600","auto_attack_changed":{"actor":"mob-bramble-tuskers-a-1","target":"hale","on":true}},{"game_time_ms":"3600","entity_moved":{"id":"hale","pos":{"x":"151407","y":"280099"},"heading_deg":348}},{"game_time_ms":"3600","text":"Watch Shieldman hits Bramble Tusker for 7","combat":{"kind":"COMBAT_KIND_HIT","attacker":"comp-hale","target":"mob-bramble-tuskers-a-1","amount":"7"}},{"game_time_ms":"3600","entity_turned":{"id":"mob-bramble-tuskers-a-1","heading_deg":168}}]}}
 {"tick_frame":{"base_seq":"121","events":[{"game_time_ms":"3700","target_changed":{"actor":"mob-bramble-tuskers-a-1","target":"comp-hale"}}]}}
 {"tick_frame":{"base_seq":"122","events":[{"game_time_ms":"3800","auto_attack_changed":{"actor":"mob-bramble-tuskers-a-1","target":"comp-hale","on":true}},{"game_time_ms":"3800","entity_turned":{"id":"mob-bramble-tuskers-a-1","heading_deg":177}}]}}
+{"pong":{"nonce":"154"}}
 {"pong":{"nonce":"155"}}
 {"pong":{"nonce":"156"}}
 {"pong":{"nonce":"157"}}
 {"pong":{"nonce":"158"}}
-{"pong":{"nonce":"159"}}
 {"tick_frame":{"base_seq":"124","events":[{"game_time_ms":"3900","text":"You stop attacking","auto_attack_changed":{"actor":"hale"}}],"results":[{"intent_id":"tui-8","accepted":true}]}}
+{"pong":{"nonce":"159"}}
 {"pong":{"nonce":"160"}}
 {"pong":{"nonce":"161"}}
 {"pong":{"nonce":"162"}}
-{"pong":{"nonce":"163"}}
 # mark companion_assist
+{"pong":{"nonce":"163"}}
 {"pong":{"nonce":"164"}}
 {"pong":{"nonce":"165"}}
 {"pong":{"nonce":"166"}}
-{"pong":{"nonce":"167"}}
 {"tick_frame":{"base_seq":"125","events":[{"game_time_ms":"4000","text":"Your companion is ordered: stop","companion":{"owner":"hale","companion":"comp-hale","reason":"order","text":"stop"}},{"game_time_ms":"4000","text":"Your target Bramble Tusker is gone","target_cleared":{"actor":"comp-hale","target":"mob-bramble-tuskers-a-1","reason":"ordered"}},{"game_time_ms":"4000","auto_attack_changed":{"actor":"comp-hale","target":"mob-bramble-tuskers-a-1"}}],"deltas":[{"companion":{"companion":{"stage":"2","unlocked":true,"role":"tank","stance":"assist","summoned":true,"present":true,"id":"comp-hale","order":"stop","mana":"56","max_mana":"56"}}}],"results":[{"intent_id":"tui-9","accepted":true}]}}
+{"pong":{"nonce":"167"}}
 {"pong":{"nonce":"168"}}
 {"pong":{"nonce":"169"}}
 {"pong":{"nonce":"170"}}
@@ -119,32 +119,32 @@
 {"pong":{"nonce":"175"}}
 {"pong":{"nonce":"176"}}
 {"pong":{"nonce":"177"}}
-{"pong":{"nonce":"178"}}
 {"tick_frame":{"base_seq":"128","events":[{"game_time_ms":"4800","text":"Bramble Tusker misses Watch Shieldman","combat":{"kind":"COMBAT_KIND_MISS","attacker":"mob-bramble-tuskers-a-1","target":"comp-hale"}}]}}
+{"pong":{"nonce":"178"}}
 {"pong":{"nonce":"179"}}
 {"pong":{"nonce":"180"}}
 {"pong":{"nonce":"181"}}
 {"pong":{"nonce":"182"}}
-{"pong":{"nonce":"183"}}
 # mark companion_override
+{"pong":{"nonce":"183"}}
 {"pong":{"nonce":"184"}}
-{"pong":{"nonce":"185"}}
 {"tick_frame":{"base_seq":"129","events":[{"game_time_ms":"6000","rules_tick":{}},{"game_time_ms":"6000","combat":{"kind":"COMBAT_KIND_HEAL","target":"comp-hale","amount":"5"}},{"game_time_ms":"6000","resource_changed":{"actor":"hale","resource":"mana","delta":"2","reason":"regen"}},{"game_time_ms":"6000","combat":{"kind":"COMBAT_KIND_HEAL","target":"mob-bramble-tuskers-a-1","amount":"1"}}]}}
 {"tick_frame":{"base_seq":"133","events":[{"game_time_ms":"8000","text":"Bramble Tusker hits Watch Shieldman for 9","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-bramble-tuskers-a-1","target":"comp-hale","amount":"9"}}]}}
+{"pong":{"nonce":"185"}}
 {"pong":{"nonce":"186"}}
 {"pong":{"nonce":"187"}}
 {"pong":{"nonce":"188"}}
 {"pong":{"nonce":"189"}}
-{"pong":{"nonce":"190"}}
 {"tick_frame":{"base_seq":"134","events":[{"game_time_ms":"11100","text":"Your companion is ordered: attack","companion":{"owner":"hale","companion":"comp-hale","reason":"order","text":"attack"}},{"game_time_ms":"11100","target_changed":{"actor":"comp-hale","target":"mob-bramble-tuskers-a-1"}},{"game_time_ms":"11100","auto_attack_changed":{"actor":"comp-hale","target":"mob-bramble-tuskers-a-1","on":true}},{"game_time_ms":"11100","text":"Watch Shieldman hits Bramble Tusker for 6","combat":{"kind":"COMBAT_KIND_HIT","attacker":"comp-hale","target":"mob-bramble-tuskers-a-1","amount":"6"}}],"deltas":[{"companion":{"companion":{"stage":"2","unlocked":true,"role":"tank","stance":"assist","summoned":true,"present":true,"id":"comp-hale","order":"attack","mana":"56","max_mana":"56"}}}],"results":[{"intent_id":"tui-10","accepted":true}]}}
+{"pong":{"nonce":"190"}}
 {"pong":{"nonce":"191"}}
 {"pong":{"nonce":"192"}}
 {"pong":{"nonce":"193"}}
 {"pong":{"nonce":"194"}}
 {"pong":{"nonce":"195"}}
 {"pong":{"nonce":"196"}}
-{"pong":{"nonce":"197"}}
 {"tick_frame":{"base_seq":"138","events":[{"game_time_ms":"11200","text":"Your companion is ordered: clear","companion":{"owner":"hale","companion":"comp-hale","reason":"order","text":"clear"}},{"game_time_ms":"11200","text":"Bramble Tusker hits Watch Shieldman for 5","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-bramble-tuskers-a-1","target":"comp-hale","amount":"5"}}],"deltas":[{"companion":{"companion":{"stage":"2","unlocked":true,"role":"tank","stance":"assist","summoned":true,"present":true,"id":"comp-hale","mana":"56","max_mana":"56"}}}],"results":[{"intent_id":"tui-11","accepted":true}]}}
+{"pong":{"nonce":"197"}}
 {"pong":{"nonce":"198"}}
 {"pong":{"nonce":"199"}}
 {"pong":{"nonce":"200"}}

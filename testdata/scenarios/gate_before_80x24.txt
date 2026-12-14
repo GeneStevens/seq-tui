@@ -1,13 +1,13 @@
-┌─ Thornwick — East Gate, at 113,45 m, north up ───┐┌─ You ────────────────────┐
-│T#·#T###T###T####T###T#···#░                      ││ Hale  Lv 1 Warrior  | 0cr│
-│##························#░                      ││ HP 130/130 ############# │
-│##···      ··         #####░                      ││ MP 40/40 ############### │
-│##·$·   ·····$··      #####░                      ││ XP ----------- 40 to Lv 2│
-│##·Q·····$·!H···········g@D░                      ││ Atk off Ret ON | none    │
-│##···   ·Q&··^·······######░                      │└──────────────────────────┘
-│##·$·###········     ######░                      │┌─ Quest chain (Ctrl+K) ───┐
-│##··g### ####### ####Q#Q###░                      ││ First Steps              │
-│##···### ####### ###$#### #░                      ││ Step 1 of 4              │
+┌─ Thornwick — East Gate, at 115,46 m, north up ───┐┌─ You ────────────────────┐
+│#·#T###T###T####T###T#···#░                       ││ Hale  Lv 1 Warrior  | 0cr│
+│#························#░                       ││ HP 130/130 ############# │
+│#···      ··         #####░                       ││ MP 40/40 ############### │
+│#·$·   ·····$··      #####░                       ││ XP ----------- 40 to Lv 2│
+│#·Q·····$·!H···········g·@░                       ││ Atk off Ret ON | none    │
+│#···   ·Q&··^·······######░                       │└──────────────────────────┘
+│#·$·###········     ######░                       │┌─ Quest chain (Ctrl+K) ───┐
+│#··g### ####### ####Q#Q###░                       ││ First Steps              │
+│#···### ####### ###$#### #░                       ││ Step 1 of 4              │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -20,5 +20,5 @@
 │                went out with. (Thornwick Watch)                              │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                    │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- E: go through the East Gate to the Thornwick Downs  ·  G: talk to Town Guard <…
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 54m W | road: faster, 125%   
+ E: go through the East Gate to the Thornwick Downs                             
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 56m W | road: faster, 125%   

@@ -61,13 +61,12 @@
 {"pong":{"nonce":"135"}}
 {"pong":{"nonce":"136"}}
 {"pong":{"nonce":"137"}}
-{"pong":{"nonce":"138"}}
 {"tick_frame":{"base_seq":"19","events":[{"game_time_ms":"1500","text":"Your companion takes the role of melee","companion":{"owner":"hale","companion":"comp-hale","reason":"role","text":"melee"}},{"game_time_ms":"1500","npc_moved":{"id":"guard-gate","pos":{"x":"80250","y":"45000"}}}],"deltas":[{"companion":{"companion":{"stage":"2","unlocked":true,"role":"melee","stance":"follow"}}}],"results":[{"intent_id":"tui-4","accepted":true}]}}
+{"pong":{"nonce":"138"}}
 {"pong":{"nonce":"139"}}
 {"pong":{"nonce":"140"}}
 {"pong":{"nonce":"141"}}
 {"pong":{"nonce":"142"}}
-{"pong":{"nonce":"143"}}
 {"tick_frame":{"base_seq":"21","events":[{"game_time_ms":"1600","npc_moved":{"id":"guard-gate","pos":{"x":"80400","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"22","events":[{"game_time_ms":"1700","npc_moved":{"id":"guard-gate","pos":{"x":"80550","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"23","events":[{"game_time_ms":"1800","npc_moved":{"id":"guard-gate","pos":{"x":"80700","y":"45000"}}}]}}
@@ -78,21 +77,21 @@
 {"tick_frame":{"base_seq":"28","events":[{"game_time_ms":"2300","npc_moved":{"id":"guard-gate","pos":{"x":"81450","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"29","events":[{"game_time_ms":"2400","npc_moved":{"id":"guard-gate","pos":{"x":"81600","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"30","events":[{"game_time_ms":"2500","npc_moved":{"id":"guard-gate","pos":{"x":"81750","y":"45000"}}}]}}
+{"pong":{"nonce":"143"}}
 {"pong":{"nonce":"144"}}
 {"pong":{"nonce":"145"}}
 {"pong":{"nonce":"146"}}
-{"pong":{"nonce":"147"}}
 # mark companion_away
+{"pong":{"nonce":"147"}}
 {"pong":{"nonce":"148"}}
 {"pong":{"nonce":"149"}}
 {"pong":{"nonce":"150"}}
-{"pong":{"nonce":"151"}}
 {"tick_frame":{"base_seq":"31","events":[{"game_time_ms":"2600","text":"Your companion arrives at your side","companion":{"owner":"hale","companion":"comp-hale","reason":"summoned","text":"melee"}},{"game_time_ms":"2600","text":"Watch Skirmisher comes into view","entity_appeared":{"entity":{"id":"comp-hale","kind":"ENTITY_KIND_CHARACTER","name":"Watch Skirmisher","pos":{"x":"104500","y":"20000"},"hp":"128","max_hp":"128","level":"6","owner":"hale","class":"rogue","visible_gear":{},"body_type":"BODY_TYPE_MALE"}}},{"game_time_ms":"2600","npc_moved":{"id":"guard-gate","pos":{"x":"81900","y":"45000"}}}],"deltas":[{"companion":{"companion":{"stage":"2","unlocked":true,"role":"melee","stance":"follow","summoned":true,"present":true,"id":"comp-hale"}}}],"results":[{"intent_id":"tui-5","accepted":true}]}}
+{"pong":{"nonce":"151"}}
 {"pong":{"nonce":"152"}}
 {"pong":{"nonce":"153"}}
 {"pong":{"nonce":"154"}}
 {"pong":{"nonce":"155"}}
-{"pong":{"nonce":"156"}}
 {"tick_frame":{"base_seq":"34","events":[{"game_time_ms":"2700","npc_moved":{"id":"guard-gate","pos":{"x":"82050","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"35","events":[{"game_time_ms":"2800","npc_moved":{"id":"guard-gate","pos":{"x":"82200","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"36","events":[{"game_time_ms":"2900","npc_moved":{"id":"guard-gate","pos":{"x":"82350","y":"45000"}}}]}}
@@ -103,6 +102,6 @@
 {"tick_frame":{"base_seq":"41","events":[{"game_time_ms":"3400","npc_moved":{"id":"guard-gate","pos":{"x":"83100","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"42","events":[{"game_time_ms":"3500","npc_moved":{"id":"guard-gate","pos":{"x":"83250","y":"45000"}}}]}}
 {"tick_frame":{"base_seq":"43","events":[{"game_time_ms":"3600","npc_moved":{"id":"guard-gate","pos":{"x":"83400","y":"45000"}}}]}}
+{"pong":{"nonce":"156"}}
 {"pong":{"nonce":"157"}}
-{"pong":{"nonce":"158"}}
 # mark companion_called

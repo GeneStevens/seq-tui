@@ -189,10 +189,13 @@ func TestOwedPayArrivesAtTheNextJoin(t *testing.T) {
 	walk(w, p, "left", 9)
 	p.Press("e")
 	p.Eventually("Thornwick", inSpace("Thornwick"))
+	walk(w, p, "right", 2) // the East Gate stands at x 117.5 m now, 6.5 m from where the Downs hand a player in
 
 	// The raid ends in the Downs while the character is in town.
 	w.Advance(60 * time.Second)
+	var before int64 // the crowns the raider's kill dropped (5 on today's world; the pay is on top of them)
 	p.Model(func(m *model.Model) {
+		before = int64(m.Self.Crowns)
 		if hasLog(m, "reward", "owed pay") || hasLog(m, "reward", "paid for") {
 			t.Fatalf("paid before the character came back: %v", m.Log)
 		}
@@ -203,8 +206,9 @@ func TestOwedPayArrivesAtTheNextJoin(t *testing.T) {
 	p.Model(func(m *model.Model) {
 		// Half of the 120 XP and 60 crowns: the raid was lost, and an account's pay
 		// owed to an absent character is the XP and crowns only. The character is
-		// at the level cap (SEQ-094), which earns no XP, so the pay is the crowns.
-		if m.Self.Crowns != 30 || !hasLog(m, "reward", "owed pay arrived with the join: 30 crowns") {
+		// at the level cap (SEQ-094), which earns no XP, so the pay is the crowns, over the
+		// crowns the raider's kill dropped.
+		if int64(m.Self.Crowns) != before+30 || !hasLog(m, "reward", "owed pay arrived with the join: 30 crowns") {
 			t.Fatalf("crowns %d; the log: %v", m.Self.Crowns, m.Log)
 		}
 	})

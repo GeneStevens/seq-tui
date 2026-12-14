@@ -4,7 +4,7 @@
 {"chat_settings":{"character":"ann1","ooc_on":true}}
 {"pong":{"nonce":"101"}}
 {"tick_frame":{"base_seq":"1","events":[{"game_time_ms":"200","text":"bob1 comes into view","entity_appeared":{"entity":{"id":"bob1","kind":"ENTITY_KIND_CHARACTER","name":"bob1","pos":{"x":"101000","y":"89000"},"hp":"100","max_hp":"100","level":"1","visible_gear":{},"body_type":"BODY_TYPE_MALE"}}}],"results":[{"intent_id":"attend-1-ann-here","accepted":true}]}}
-{"social_result":{"request_id":"s13","ok":true}}
+{"social_result":{"request_id":"s103","ok":true}}
 {"pong":{"nonce":"102"}}
 {"pong":{"nonce":"103"}}
 {"notice":{"kind":"party_joined","from":"bob1"}}
@@ -14,8 +14,8 @@
 {"pong":{"nonce":"106"}}
 {"pong":{"nonce":"107"}}
 {"tick_frame":{"doors":{"doors":[{"id":"line-east","why":"Line East is closed to you right now"},{"id":"gate-north","why":"Gate North is still opening: the expedition beyond it isn't ready. Try again in a moment."}]}}}
-{"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100},{"name":"bob1","online":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100}]}}
 {"tick_frame":{"doors":{"doors":[{"id":"line-east","why":"Line East is closed to you right now"},{"id":"gate-north","why":"Gate North is shut: no expedition is open beyond it. Start one first."}]}}}
+{"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100},{"name":"bob1","online":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100}]}}
 {"pong":{"nonce":"108"}}
 {"pong":{"nonce":"109"}}
 {"pong":{"nonce":"110"}}
@@ -34,8 +34,8 @@
 {"pong":{"nonce":"120"}}
 {"pong":{"nonce":"121"}}
 {"tick_frame":{"base_seq":"3","events":[{"game_time_ms":"2500","text":"bob1 is out of view","entity_left":{"id":"bob1"}}]}}
-{"pong":{"nonce":"122"}}
 {"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100},{"name":"bob1","online":true,"zone":"Testgrounds (Duo Turns)","level":1,"hp":100,"max_hp":100}]}}
+{"pong":{"nonce":"122"}}
 {"pong":{"nonce":"123"}}
 {"pong":{"nonce":"124"}}
 {"pong":{"nonce":"125"}}
@@ -44,7 +44,6 @@
 {"pong":{"nonce":"128"}}
 {"pong":{"nonce":"129"}}
 {"pong":{"nonce":"130"}}
-{"pong":{"nonce":"131"}}
 {"tick_frame":{"results":[{"intent_id":"tui-1","accepted":true}]}}
 {"event":{"seq":"1","space_changed":{"space":"Testgrounds (Duo Turns)"}}}
 {"snapshot":{"seq":"1","space":"Testgrounds (Duo Turns)","self":{"entity":{"id":"ann1","kind":"ENTITY_KIND_CHARACTER","name":"ann1","pos":{"x":"100000","y":"90000"},"hp":"100","max_hp":"100","level":"1","visible_gear":{},"body_type":"BODY_TYPE_MALE"},"stats":{"level":"1","max_hp":"100","regen":"2","armor":"10","strength":"20","weapon_min":"3","weapon_max":"7","weapon_delay_ms":"2000","speed_mm_s":"4000","melee_range_mm":"2500"},"gcd_ms":"1500","inventory_size":"20","ground":"open","speed_pct":"100","effective_speed_mm_s":"4000","sheet":{"level":"1","max_hp":"100","regen":"2","armor":"10","armor_cut_pct":"10","hit_pct":"75","swing_min":"5","swing_max":"9","delay_ms":"2000","dps_tenths":"35","attributes":[{"name":"strength","base":"20"},{"name":"agility"},{"name":"stamina"},{"name":"intellect"},{"name":"wisdom"}],"resource":"none"},"bank_size":"40","auto_retaliate":true},"entities":[{"id":"bob1","kind":"ENTITY_KIND_CHARACTER","name":"bob1","pos":{"x":"100000","y":"90000"},"hp":"100","max_hp":"100","level":"1","visible_gear":{},"body_type":"BODY_TYPE_MALE"},{"id":"mob-pair-1","kind":"ENTITY_KIND_MOB","name":"Plain Scuttler","pos":{"x":"100000","y":"76000"},"hp":"40","max_hp":"40","level":"1","con":"even","appearance":"a chitinous shell and snapping claws","mob_kind":"scuttler"}],"instance":{"preset":"duo-turns","party_cap":"2","time_mode":"turn_based","difficulty":"normal","sleep_limit_ms":"604800000","slots":"2","players":"2","holders":[{"slot":"1","player":"Player 1","character":"bob1","name":"bob1","state":"held"},{"slot":"2","player":"Player 2","character":"ann1","name":"ann1","state":"held"}]}}}
@@ -53,25 +52,25 @@
 {"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds","level":1,"hp":100,"max_hp":100},{"name":"bob1","online":true,"zone":"Testgrounds (Duo Turns)","level":1,"hp":100,"max_hp":100}]}}
 {"chat_settings":{"character":"ann1","ooc_on":true}}
 {"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds (Duo Turns)","level":1,"hp":100,"max_hp":100},{"name":"bob1","online":true,"zone":"Testgrounds (Duo Turns)","level":1,"hp":100,"max_hp":100}]}}
+{"pong":{"nonce":"131"}}
 {"pong":{"nonce":"132"}}
 {"pong":{"nonce":"133"}}
 {"pong":{"nonce":"134"}}
 {"pong":{"nonce":"135"}}
 {"pong":{"nonce":"136"}}
-{"pong":{"nonce":"137"}}
 {"tick_frame":{"base_seq":"3","events":[{"text":"Round 1 begins","round_started":{"round":"1","deadline_ms":"1735689609200","submitted":["bob1"],"participants":"2"}}]}}
+{"pong":{"nonce":"137"}}
 {"pong":{"nonce":"138"}}
 {"pong":{"nonce":"139"}}
 {"pong":{"nonce":"140"}}
-{"pong":{"nonce":"141"}}
 # mark party_round_bob_sent
-{"pong":{"nonce":"142"}}
+{"pong":{"nonce":"141"}}
 {"tick_frame":{"results":[{"intent_id":"tui-2","accepted":true}]}}
 {"tick_frame":{"base_seq":"4","events":[{"text":"Round 1 begins","round_started":{"round":"1","deadline_ms":"1735689609200","submitted":["ann1","bob1"],"participants":"2"}}]}}
+{"pong":{"nonce":"142"}}
 {"pong":{"nonce":"143"}}
 {"pong":{"nonce":"144"}}
 {"pong":{"nonce":"145"}}
-{"pong":{"nonce":"146"}}
 {"tick_frame":{"base_seq":"5","events":[{"game_time_ms":"100","entity_moved":{"id":"mob-pair-1","pos":{"x":"99792","y":"75785"},"heading_deg":226}}],"deltas":[{"group":{}}],"doors":{"doors":[{"id":"gate-north","usable":true}]}}}
 {"tick_frame":{"base_seq":"6","events":[{"game_time_ms":"200","entity_moved":{"id":"mob-pair-1","pos":{"x":"99584","y":"75570"}}}]}}
 {"tick_frame":{"base_seq":"7","events":[{"game_time_ms":"300","entity_moved":{"id":"mob-pair-1","pos":{"x":"99376","y":"75355"}}}]}}
@@ -93,6 +92,6 @@
 {"tick_frame":{"base_seq":"23","events":[{"game_time_ms":"1900","entity_moved":{"id":"mob-pair-1","pos":{"x":"96241","y":"72113"}}}]}}
 {"tick_frame":{"base_seq":"24","events":[{"game_time_ms":"2000","text":"Round 1 is resolved","round_resolved":{"round":"1","reason":"all_submitted","submitted":["ann1","bob1"],"deadline_ms":"1735689609200","plays":[{"character":"ann1","source":"own_plan"},{"character":"bob1","source":"own_plan"}],"participants":"2"}}]}}
 {"tick_frame":{"base_seq":"25","events":[{"game_time_ms":"2000","text":"Round 2 begins","round_started":{"round":"2","deadline_ms":"1735689609300","participants":"2"}}]}}
+{"pong":{"nonce":"146"}}
 {"pong":{"nonce":"147"}}
-{"pong":{"nonce":"148"}}
 {"party":{"id":"party-2","leader":"ann1","members":[{"name":"ann1","online":true,"leader":true,"zone":"Testgrounds (Duo Turns)","level":1,"hp":100,"max_hp":100},{"name":"bob1"}]}}

@@ -1,13 +1,13 @@
-┌─ Hollow Warren, at 10,70 m, north up ────────────┐┌─ You ────────────────────┐
-│                   #░#####................#       ││ bram  Lv 12 (max) … | 0cr│
-│                   #░...............##############││ HP 810/810 ############# │
-│                   #░...............#   #.........││ MP 213/213 ############# │
-│                   #░...............#####.........││ XP ############# 1772 max│
-│                   #░D...@......................c.││ Atk off Ret ON | none    │
-│                   #░....p........#...............│└──────────────────────────┘
-│                   #░...............#####.........│┌─ Instance ───────────────┐
-│                   #░...............#####.........││ Warren Venture Delve     │
-│                   #░.....................########││ Venture together         │
+┌─ Hollow Warren — Warren Mouth, at 16,64 m, nor… ─┐┌─ You ────────────────────┐
+│                 #░.#......##....########.........││ bram  Lv 12 (max) … | 0cr│
+│                 #░.##.............##.............││ HP 810/810 ############# │
+│                 #░D...D...........##.##........c.││ MP 213/213 ############# │
+│                 #░....p........#..c..##..........││ XP ############# 2238 max│
+│                 #░####..@..##........##..........││ Atk off Ret ON | none    │
+│                 #░.#...#...##....#######.c......#│└──────────────────────────┘
+│                 #░......m.........#  #.#########.│┌─ Instance ───────────────┐
+│                 #░#####...........####.#       #.││ Warren Venture Delve     │
+│                  ░    #................#       #.││ Venture together         │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Minor Heal ready  2 Smite tgt?       3 -                4 -                │
@@ -20,5 +20,5 @@
 │   16:04:03.2 instance not opened: your group already has an instance open    │
 │                (instance_exists), inst-1                                     │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- Delve Gate is shut to you: every place in the expedition beyond it is taken, a…
+ Tab: target · F: attack                                                        
  ONLINE | heard N.Ns ago | instance requested; the log says when it is open     

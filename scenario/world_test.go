@@ -60,7 +60,7 @@ func TestThornwickWalkTheStreetsFromTheSquareToTheGate(t *testing.T) {
 	// back. The server streams its moves (D56); the zone map tells no path.
 	p.Eventually("the gate guard in view", func(m *model.Model) bool { return m.NPC("guard-gate") != nil })
 
-	walkVia(t, w, p, [2]int64{114000, 45000})
+	walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 	p.Golden("thornwick_gate")
 	p.Press("e")
 	notice(t, p, "use door ok", false)

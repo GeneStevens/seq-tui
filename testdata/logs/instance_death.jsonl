@@ -142,33 +142,32 @@
 {"pong":{"nonce":"178"}}
 {"pong":{"nonce":"179"}}
 {"pong":{"nonce":"180"}}
-{"pong":{"nonce":"181"}}
 {"tick_frame":{"base_seq":"62","events":[{"game_time_ms":"14300","text":"Plain Scuttler hits you for 1","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-lone-1","target":"aria","amount":"1"}}]}}
+{"pong":{"nonce":"181"}}
 {"pong":{"nonce":"182"}}
 {"pong":{"nonce":"183"}}
-{"pong":{"nonce":"184"}}
 {"tick_frame":{"base_seq":"63","events":[{"game_time_ms":"15200","text":"You hit Plain Scuttler for 8","combat":{"kind":"COMBAT_KIND_HIT","attacker":"aria","target":"mob-lone-1","amount":"8"}}]}}
+{"pong":{"nonce":"184"}}
 {"pong":{"nonce":"185"}}
 {"pong":{"nonce":"186"}}
 {"pong":{"nonce":"187"}}
 {"pong":{"nonce":"188"}}
 {"pong":{"nonce":"189"}}
-{"pong":{"nonce":"190"}}
 {"tick_frame":{"base_seq":"64","events":[{"game_time_ms":"17200","text":"You miss Plain Scuttler","combat":{"kind":"COMBAT_KIND_MISS","attacker":"aria","target":"mob-lone-1"}}]}}
 {"tick_frame":{"base_seq":"65","events":[{"game_time_ms":"17300","text":"Plain Scuttler hits you for 3","combat":{"kind":"COMBAT_KIND_HIT","attacker":"mob-lone-1","target":"aria","amount":"3"}},{"game_time_ms":"17300","text":"Plain Scuttler killed you","combat":{"kind":"COMBAT_KIND_DEATH","attacker":"mob-lone-1","target":"aria"}},{"game_time_ms":"17300","text":"Your target is gone","target_cleared":{"actor":"mob-lone-1","target":"aria","reason":"target_dead"}},{"game_time_ms":"17300","text":"Your target Plain Scuttler is gone","target_cleared":{"actor":"aria","target":"mob-lone-1","reason":"dead"}},{"game_time_ms":"17300","text":"You stop attacking","auto_attack_changed":{"actor":"aria","target":"mob-lone-1"}},{"game_time_ms":"17300","text":"Everyone in the fight with Plain Scuttler has fallen","encounter_closed":{"id":"inst-1.enc-1","owner":"aria","mob":"mob-lone-1","reason":"participants_dead"}},{"game_time_ms":"17300","text":"You are out of combat","combat_state":{"actor":"aria"}}]}}
+{"pong":{"nonce":"190"}}
 {"pong":{"nonce":"191"}}
-{"pong":{"nonce":"192"}}
 # mark instance_death_dead
+{"pong":{"nonce":"192"}}
 {"pong":{"nonce":"193"}}
 {"pong":{"nonce":"194"}}
 {"pong":{"nonce":"195"}}
-{"pong":{"nonce":"196"}}
 {"tick_frame":{"base_seq":"72","events":[{"game_time_ms":"17400","text":"You release your body and will return in 5 seconds","released":{"actor":"aria","respawn_in_ms":"5000"}},{"game_time_ms":"17400","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"85173"},"heading_deg":270}}],"results":[{"intent_id":"tui-5","accepted":true}]}}
+{"pong":{"nonce":"196"}}
 {"pong":{"nonce":"197"}}
 {"pong":{"nonce":"198"}}
 {"pong":{"nonce":"199"}}
 {"pong":{"nonce":"200"}}
-{"pong":{"nonce":"201"}}
 {"tick_frame":{"base_seq":"74","events":[{"game_time_ms":"17500","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"84873"}}}]}}
 {"tick_frame":{"base_seq":"75","events":[{"game_time_ms":"17600","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"84573"}}}]}}
 {"tick_frame":{"base_seq":"76","events":[{"game_time_ms":"17700","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"84273"}}}]}}
@@ -179,9 +178,9 @@
 {"tick_frame":{"base_seq":"83","events":[{"game_time_ms":"18200","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"82773"}}}]}}
 {"tick_frame":{"base_seq":"84","events":[{"game_time_ms":"18300","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"82473"}}}]}}
 {"tick_frame":{"base_seq":"85","events":[{"game_time_ms":"18400","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"82173"}}}]}}
+{"pong":{"nonce":"201"}}
 {"pong":{"nonce":"202"}}
 {"pong":{"nonce":"203"}}
-{"pong":{"nonce":"204"}}
 {"tick_frame":{"base_seq":"86","events":[{"game_time_ms":"18500","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"81873"}}}]}}
 {"tick_frame":{"base_seq":"87","events":[{"game_time_ms":"18600","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"81573"}}}]}}
 {"tick_frame":{"base_seq":"88","events":[{"game_time_ms":"18700","entity_moved":{"id":"mob-lone-1","pos":{"x":"99982","y":"81273"}}}]}}
@@ -192,9 +191,9 @@
 {"tick_frame":{"base_seq":"93","events":[{"game_time_ms":"19200","entity_moved":{"id":"mob-lone-1","pos":{"x":"99987","y":"79773"}}}]}}
 {"tick_frame":{"base_seq":"94","events":[{"game_time_ms":"19300","entity_moved":{"id":"mob-lone-1","pos":{"x":"99988","y":"79473"}}}]}}
 {"tick_frame":{"base_seq":"95","events":[{"game_time_ms":"19400","entity_moved":{"id":"mob-lone-1","pos":{"x":"99989","y":"79173"}}}]}}
+{"pong":{"nonce":"204"}}
 {"pong":{"nonce":"205"}}
 {"pong":{"nonce":"206"}}
-{"pong":{"nonce":"207"}}
 {"tick_frame":{"base_seq":"96","events":[{"game_time_ms":"19500","entity_moved":{"id":"mob-lone-1","pos":{"x":"99990","y":"78873"}}}]}}
 {"tick_frame":{"base_seq":"97","events":[{"game_time_ms":"19600","entity_moved":{"id":"mob-lone-1","pos":{"x":"99991","y":"78573"}}}]}}
 {"tick_frame":{"base_seq":"98","events":[{"game_time_ms":"19700","entity_moved":{"id":"mob-lone-1","pos":{"x":"99992","y":"78273"}}}]}}
@@ -205,9 +204,9 @@
 {"tick_frame":{"base_seq":"103","events":[{"game_time_ms":"20200","entity_moved":{"id":"mob-lone-1","pos":{"x":"99997","y":"76773"}}}]}}
 {"tick_frame":{"base_seq":"104","events":[{"game_time_ms":"20300","entity_moved":{"id":"mob-lone-1","pos":{"x":"99998","y":"76473"}}}]}}
 {"tick_frame":{"base_seq":"105","events":[{"game_time_ms":"20400","entity_moved":{"id":"mob-lone-1","pos":{"x":"99999","y":"76173"}}}]}}
+{"pong":{"nonce":"207"}}
 {"pong":{"nonce":"208"}}
 {"pong":{"nonce":"209"}}
-{"pong":{"nonce":"210"}}
 {"tick_frame":{"base_seq":"106","events":[{"game_time_ms":"20500","entity_moved":{"id":"mob-lone-1","pos":{"x":"100000","y":"76000"}}},{"game_time_ms":"20500","mob_reset":{"id":"mob-lone-1","hp":"40"}}]}}
 {"tick_frame":{"base_seq":"108","events":[{"game_time_ms":"20600","entity_moved":{"id":"mob-lone-1","pos":{"x":"100188","y":"76233"},"heading_deg":51}}]}}
 {"tick_frame":{"base_seq":"109","events":[{"game_time_ms":"20700","entity_moved":{"id":"mob-lone-1","pos":{"x":"100377","y":"76466"}}}]}}
@@ -218,12 +217,12 @@
 {"tick_frame":{"base_seq":"114","events":[{"game_time_ms":"21200","entity_moved":{"id":"mob-lone-1","pos":{"x":"101322","y":"77631"}}}]}}
 {"tick_frame":{"base_seq":"115","events":[{"game_time_ms":"21300","entity_moved":{"id":"mob-lone-1","pos":{"x":"101511","y":"77864"}}}]}}
 {"tick_frame":{"base_seq":"116","events":[{"game_time_ms":"21400","entity_moved":{"id":"mob-lone-1","pos":{"x":"101700","y":"78097"}}}]}}
+{"pong":{"nonce":"210"}}
 {"pong":{"nonce":"211"}}
 {"pong":{"nonce":"212"}}
-{"pong":{"nonce":"213"}}
 {"tick_frame":{"base_seq":"117","events":[{"game_time_ms":"21500","entity_moved":{"id":"mob-lone-1","pos":{"x":"101735","y":"78139"}}}]}}
 {"tick_frame":{"base_seq":"118","events":[{"game_time_ms":"22400","text":"You return to life in Testgrounds (Solo Trial)","respawned":{"actor":"aria","pos":{"x":"100000","y":"90000"},"hp":"6"}},{"game_time_ms":"22400","target_changed":{"actor":"mob-lone-1","target":"aria"}},{"game_time_ms":"22400","text":"You begin fighting Plain Scuttler","encounter_opened":{"id":"inst-1.enc-2","owner":"aria","mob":"mob-lone-1"}},{"game_time_ms":"22400","text":"You target Plain Scuttler","target_changed":{"actor":"aria","target":"mob-lone-1"}},{"game_time_ms":"22400","text":"You start attacking Plain Scuttler","auto_attack_changed":{"actor":"aria","target":"mob-lone-1","on":true}},{"game_time_ms":"22400","text":"Plain Scuttler (level 1, even) is attacking you","attack_began":{"actor":"aria","mob":"mob-lone-1","name":"Plain Scuttler","level":"1","con":"even"}},{"game_time_ms":"22400","entity_turned":{"id":"aria","heading_deg":278}},{"game_time_ms":"22400","text":"You are in combat with Plain Scuttler","combat_state":{"actor":"aria","in_combat":true,"attackers":["mob-lone-1"]}}],"snapshot":{"seq":"125","game_time_ms":"22400","tick":"224","space":"Testgrounds (Solo Trial)","self":{"entity":{"id":"aria","kind":"ENTITY_KIND_CHARACTER","name":"aria","pos":{"x":"100000","y":"90000"},"hp":"6","max_hp":"6","level":"1","heading_deg":278,"visible_gear":{},"body_type":"BODY_TYPE_MALE"},"stats":{"level":"1","max_hp":"6","regen":"2","armor":"10","strength":"20","weapon_min":"3","weapon_max":"7","weapon_delay_ms":"2000","speed_mm_s":"4000","melee_range_mm":"2500"},"target":"mob-lone-1","auto_attack":true,"gcd_ms":"1500","inventory_size":"20","ground":"open","speed_pct":"100","effective_speed_mm_s":"4000","in_combat":true,"attackers":["mob-lone-1"],"sheet":{"level":"1","max_hp":"6","regen":"2","armor":"10","armor_cut_pct":"10","hit_pct":"75","swing_min":"5","swing_max":"9","delay_ms":"2000","dps_tenths":"35","attributes":[{"name":"strength","base":"20"},{"name":"agility"},{"name":"stamina"},{"name":"intellect"},{"name":"wisdom"}],"resource":"none"},"bank_size":"40","auto_retaliate":true},"entities":[{"id":"mob-lone-1","kind":"ENTITY_KIND_MOB","name":"Plain Scuttler","pos":{"x":"101735","y":"78139"},"hp":"40","max_hp":"40","level":"1","target":"aria","con":"even","heading_deg":51,"appearance":"a chitinous shell and snapping claws","mob_kind":"scuttler"}],"encounters":[{"id":"inst-1.enc-2","mob":"mob-lone-1","owner":"aria"}],"instance":{"preset":"solo-trial","party_cap":"1","time_mode":"realtime","difficulty":"normal","slots":"1","players":"1","holders":[{"slot":"1","player":"Player 1","character":"aria","name":"aria","state":"held"}]}}}}
+{"pong":{"nonce":"213"}}
 {"pong":{"nonce":"214"}}
 {"pong":{"nonce":"215"}}
-{"pong":{"nonce":"216"}}
 # mark instance_death_entrance
