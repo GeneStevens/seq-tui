@@ -17,7 +17,7 @@ const (
 	boonUsage = "usage: /boon (your embers and boons), /boon ID (what an ember would buy), then /boon confirm ID (spends it, for good)"
 	echoUsage = "usage: /echo (your Echo, or the ones you may choose), /echo CLASS:ABILITY (see one), then /echo confirm CLASS:ABILITY"
 	rollUsage = "usage: /roll [all|season|recent|vows] at the Roll of the Hearth's board"
-	setUsage  = "usage: /set public on|off (off keeps you off the Roll of the Hearth and out of its news)"
+	setUsage  = "usage: /set public on|off (off keeps you off the Roll of the Hearth and out of its news), /set headgear on|off (off hides your headgear from everyone's sight of you; it still counts)"
 )
 
 // openPage opens a page of the Rekindling screen once the command has run.
@@ -200,12 +200,20 @@ func (a *App) rollCommand(ctx context.Context, arg string) resultMsg {
 	return resultMsg{after: openPage(npc, screen.PageRoll, filter)}
 }
 
-// setCommand runs /set: today only `public on|off`, the character's setting that
-// keeps it on or off the Roll of the Hearth and its news.
+// setCommand runs /set: `public on|off`, the character's setting that keeps it on
+// or off the Roll of the Hearth and its news, and `headgear on|off`, whether the
+// look of its head slot is drawn for others (D237).
 func (a *App) setCommand(ctx context.Context, arg string) resultMsg {
 	what, value := firstWord(arg)
 	on := strings.ToLower(value)
-	if !strings.EqualFold(what, "public") || (on != "on" && on != "off") {
+	if on != "on" && on != "off" {
+		return resultMsg{note: setUsage, bad: true}
+	}
+	switch {
+	case strings.EqualFold(what, "headgear"):
+		return a.setHeadgear(ctx, on == "on")
+	case strings.EqualFold(what, "public"):
+	default:
 		return resultMsg{note: setUsage, bad: true}
 	}
 	a.sess.View(func(m *model.Model) { m.ForgetRekindleLine() })
@@ -225,4 +233,36 @@ func (a *App) setCommand(ctx context.Context, arg string) resultMsg {
 		}
 	})
 	return resultMsg{note: line}
+}
+
+// headgearNotSupported is what /set headgear says when the server does not know
+// the setting: an older server answers the intent unknown_intent.
+const headgearNotSupported = "this server does not support /set headgear (hiding headgear)"
+
+// setHeadgear runs /set headgear on|off: the show_headgear setting (D237). The
+// server answers with show_headgear_changed, which the sheet reads; an older
+// server refuses the intent as unknown, and that is said as not supported.
+func (a *App) setHeadgear(ctx context.Context, on bool) resultMsg {
+	id, err := a.sess.SetShowHeadgear(ctx, on)
+	if err != nil {
+		return resultMsg{note: "set headgear not sent: " + err.Error(), bad: true}
+	}
+	st, err := a.sess.Result(ctx, id)
+	if err != nil {
+		return resultMsg{note: "set headgear: " + err.Error(), bad: true}
+	}
+	return headgearResult(st, on)
+}
+
+// headgearResult is what /set headgear says of the server's answer.
+func headgearResult(st model.IntentStatus, on bool) resultMsg {
+	switch {
+	case st.State == model.IntentDenied && st.Reason == "unknown_intent":
+		return resultMsg{note: headgearNotSupported, bad: true}
+	case st.State == model.IntentDenied:
+		return resultMsg{note: deniedWords(st), bad: true}
+	case on:
+		return resultMsg{note: "headgear is on: others see what is on your head"}
+	}
+	return resultMsg{note: "headgear is off: others no longer see what is on your head (it is still worn, with its stats)"}
 }

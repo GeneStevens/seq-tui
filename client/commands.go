@@ -49,6 +49,16 @@ func (s *Session) AutoRetaliate(ctx context.Context, on bool) (string, error) {
 	})
 }
 
+// SetShowHeadgear sets the character's show_headgear setting (D237, SEQ-430), on
+// by default: off, the look of its head slot is left out of how it is drawn for
+// every viewer, while the item stays worn with its stats. Answered by a
+// show_headgear_changed event.
+func (s *Session) SetShowHeadgear(ctx context.Context, on bool) (string, error) {
+	return s.intent(ctx, "show_headgear", func(i *pb.Intent) {
+		i.Body = &pb.Intent_ShowHeadgear{ShowHeadgear: &pb.ShowHeadgear{On: on}}
+	})
+}
+
 // Afk flags the character AFK at once (D208, /afk); any other action clears it.
 func (s *Session) Afk(ctx context.Context) (string, error) {
 	return s.intent(ctx, "afk", func(i *pb.Intent) { i.Body = &pb.Intent_Afk{Afk: &pb.Afk{}} })

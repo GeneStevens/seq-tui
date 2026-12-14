@@ -205,3 +205,14 @@ func TestNewsLineInTheLog(t *testing.T) {
 	out := render(m, screen.View{})
 	mustHave(t, out, "~", "News: Aria the Rekindled has Rekindled (2).")
 }
+
+// The sheet shows the show_headgear setting (SEQ-430): shown by default, hidden
+// when the server says so, with the command that flips it.
+func TestSheetShowsTheHeadgearSetting(t *testing.T) {
+	m := fixtureWorld(t, "snapshot_rekindled_rewards")
+	mustHave(t, render(m, statsView()), "Headgear: shown", "/set headgear off")
+	m.Self.HideHeadgear = true
+	out := render(m, statsView())
+	mustHave(t, out, "Headgear: hidden", "/set headgear on")
+	mustLack(t, out, "Headgear: shown")
+}

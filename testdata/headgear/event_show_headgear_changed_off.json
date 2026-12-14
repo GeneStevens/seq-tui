@@ -1,0 +1,9 @@
+{
+  "event": {
+    "seq": "90",
+    "game_time_ms": "13812",
+    "show_headgear_changed": {
+      "actor": "char-aria"
+    }
+  }
+}

@@ -8,16 +8,16 @@
 │  x Ashwood Staff Common          55, short 25 │                                                │┌─ Your character (C: tab) ──────────────┐
 │> ▲ Flanged Mace Common          110, short 80 │                                                ││  Gear   Bags  [Stats]                  │
 │  ▲ Long Sword Common            110, short 80 │                                                ││ Level 3 Warrior                        │
-│  ▲ Stiletto Common              110, short 80 │                                                ││ Health   164  (regen 4 a tick)         │
-│  x Yew Staff Common             110, short 80 │                                                ││ Armour   20  (cuts 17% of a hit)       │
-│  ▲ Spiked Mace Common           120, short 90 │                                                ││ Accuracy 0  (75% to hit)               │
-│  ▲ Broad Sword Common           120, short 90 │                                                ││ Fists: 7–13 / N.Ns  (5.0 damage/s)     │
-│  ▲ Poniard Common               120, short 90 │                                                ││ Strength  28                           │
-│  x Elder Staff Common           120, short 90 │                                                ││ Agility   0                            │
-│  x Tempered Mace Fine          195, short 165 │                                                ││ Stamina   0                            │
-│  x Tempered Sword Fine         250, short 220 │                                                ││ Intellect 0                            │
-│  x Tempered Stiletto Fine      288, short 258 │                                                ││ Wisdom    0                            │
-│  x Tempered Staff Fine         307, short 277 │                                                ││                                        │
+│  ▲ Stiletto Common              110, short 80 │                                                ││ Headgear: shown (/set headgear off hid…│
+│  x Yew Staff Common             110, short 80 │                                                ││ Health   164  (regen 4 a tick)         │
+│  ▲ Spiked Mace Common           120, short 90 │                                                ││ Armour   20  (cuts 17% of a hit)       │
+│  ▲ Broad Sword Common           120, short 90 │                                                ││ Accuracy 0  (75% to hit)               │
+│  ▲ Poniard Common               120, short 90 │                                                ││ Fists: 7–13 / N.Ns  (5.0 damage/s)     │
+│  x Elder Staff Common           120, short 90 │                                                ││ Strength  28                           │
+│  x Tempered Mace Fine          195, short 165 │                                                ││ Agility   0                            │
+│  x Tempered Sword Fine         250, short 220 │                                                ││ Stamina   0                            │
+│  x Tempered Stiletto Fine      288, short 258 │                                                ││ Intellect 0                            │
+│  x Tempered Staff Fine         307, short 277 │                                                ││ Wisdom    0                            │
 │  x Heavy Mace Fine             461, short 431 │                                                ││                                        │
 │  x Heavy Sword Fine            538, short 508 │                                                ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
