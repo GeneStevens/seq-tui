@@ -234,6 +234,7 @@ func TestTheGroupTierStirSlotsStatusAndEntitlements(t *testing.T) {
 		// to a fixed spot, whose walk ends where it is told to, so the golden is steady.
 		travel(t, w, [2]int64{56000, 70000}, ann, cass)
 		w.Advance(time.Second)
+		rested(t, w, ann)
 		ann.Golden("d79_entitlement")
 	})
 }

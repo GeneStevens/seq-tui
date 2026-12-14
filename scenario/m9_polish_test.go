@@ -370,6 +370,7 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		}
 		w.Advance(time.Second)
 		notYetCleared(t, ann, bob)
+		rested(t, w, ann)
 		ann.Golden("warren_full_diggings")
 	})
 	w.Step("the den", func() {
@@ -379,6 +380,7 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		}
 		w.Advance(time.Second)
 		notYetCleared(t, ann, bob)
+		rested(t, w, ann)
 		ann.Golden("warren_full_den")
 	})
 	w.Step("the deep and the Warren Chief", func() {
@@ -388,6 +390,7 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		}
 		notYetCleared(t, ann, bob)
 		walkCamp(t, w, &from, camps[20], ann, bob)
+		rested(t, w, ann)
 		ann.Golden("warren_full_chief")
 		killCamp(t, w, "chief", ann, bob)
 		// The delve is cleared: the server ends it and hands both back.
@@ -402,6 +405,30 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		}
 		overviewGolden(ann, "warren_full_cleared")
 	})
+}
+
+// rested lets game time pass, ten seconds at a time, until every member of the
+// party is at full health and mana by what ann's model has of them, and ann too.
+// The Party panel shows each one's figures, and how much the last fight left them
+// short of full when a golden is taken differs by a regeneration tick from run to
+// run (the model takes a step in a little later or earlier); full is the same
+// every time. A mob that came for them would show: the limit fails the scenario.
+func rested(t *testing.T, w *scenario.World, ann *scenario.Player) {
+	t.Helper()
+	for range 40 {
+		full := false
+		ann.Model(func(m *model.Model) {
+			full = m.Self.HP >= m.Self.MaxHP && (m.Self.MaxMana == 0 || m.Self.Mana >= m.Self.MaxMana)
+			for _, g := range m.PartyMembers() {
+				full = full && g.GetHp() >= g.GetMaxHp() && g.GetMana() >= g.GetMaxMana()
+			}
+		})
+		if full {
+			return
+		}
+		w.Advance(10 * time.Second)
+	}
+	t.Fatal("the party did not come to full health and mana at rest")
 }
 
 // notYetCleared fails the scenario if the delve has ended: the server ends it

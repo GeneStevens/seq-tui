@@ -1,6 +1,6 @@
 ┌─ Hollow Warren (Warren Venture Delve) — Chief's Hall, at 335,68 m, north up ───────────────────┐┌─ You ──────────────────────────────────┐
 │........#       ####....###  #...................................# #.......#░                   ││ hale  Lv 12 (max) Warrior  | 468 crowns│
-│........#  ######.##......####...............###.................# #.....###░                   ││ HP 916/917 ##########################- │
+│........#  ######.##......####...............###.................# #.....###░                   ││ HP 917/917 ########################### │
 │........####.................................###.................###.....#  ░                   ││ MP 84/84 ############################# │
 │..........##.............................................................#  ░                   ││ XP ########################### 2238 max│
 │..........##.............................................................###░                   ││ Atk off Ret ON | none                  │
@@ -17,7 +17,7 @@
 │           #...............................................................#░                   ││  2  hale (you)  Player 2, you          │
 │           #...............................................................#░                   ││ replacement open; no slot is empty     │
 │           #...............................................................#░                   ││ F2  bram  Lv 12                        │
-│           #...............................................................#░                   ││   HP 795/810 #######- MP 213/213       │
+│           #...............................................................#░                   ││   HP 810/810 ######## MP 213/213       │
 │           ######..............#############################################░                   │└────────────────────────────────────────┘
 │### #####       #..............#                                            ░                   │┌─ Target ───────────────────────────────┐
 │..# #...#       #..............#                                            ░                   ││ no target (Tab to choose)              │
@@ -29,17 +29,17 @@
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Warren Chief dropped Deepdweller Hauberk [Rare, bound on pickup]                                                            │
-│   16:04:03.2 Warren Chief dropped Bonestitch Coat [Fine]                                                                                 │
-│   16:04:03.2 Warren Chief dropped 267 crowns                                                                                             │
 │   16:04:03.2 Warren Chief is dead: the fight is over                                                                                     │
 │   16:04:03.2 You are out of combat                                                                                                       │
 │   16:04:03.2 Warren Chief is out of view                                                                                                 │
-│ ~ 16:04:03.2 News: Word comes up from the Warren. hale has brought down the Chief (1 in all).                                            │
 │ ~ 16:04:03.2 News: Word comes up from the Warren. bram has brought down the Chief (1 in all).                                            │
+│ ~ 16:04:03.2 News: Word comes up from the Warren. hale has brought down the Chief (1 in all).                                            │
 │   16:04:03.2 267 crowns crumbles away                                                                                                    │
 │ + 16:04:03.2 bram took 134 crowns                                                                                                        │
 │ + 16:04:03.2 You find 133 crowns (your share of 267)                                                                                     │
+│   16:04:03.2 Something hits bram with Gnaw for 1 physical damage over time                                                               │
+│   16:04:03.2 Something hits bram with Gnaw for 1 physical damage over time                                                               │
+│   16:04:03.2 Gnaw fades from bram                                                                                                        │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  L: loot all 2 drops                                                                                                                        
  ONLINE | Chief's Hall, Hollow Warren (Warren Venture Delve) | heard N.Ns ago | loot ok                                       ? help  q quit

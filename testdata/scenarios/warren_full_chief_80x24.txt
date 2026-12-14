@@ -1,6 +1,6 @@
 ┌─ Hollow Warren (Warren Venture Delve) — Chief'… ─┐┌─ You ────────────────────┐
 │..........#..#..........##......#..#░             ││ hale  Lv 12 (max… | 468cr│
-│...................................#░             ││ HP 916/917 ############- │
+│...................................#░             ││ HP 917/917 ############# │
 │##..................................░             ││ MP 84/84 ############### │
 │#........................p.......##.░             ││ XP ############# 2238 max│
 │....##........#..........@..........░             ││ Atk off Ret ON | none    │
@@ -15,10 +15,10 @@
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│                Chief (1 in all).                                             │
-│   16:04:03.2 267 crowns crumbles away                                        │
-│ + 16:04:03.2 bram took 134 crowns                                            │
 │ + 16:04:03.2 You find 133 crowns (your share of 267)                         │
+│   16:04:03.2 Something hits bram with Gnaw for 1 physical damage over time   │
+│   16:04:03.2 Something hits bram with Gnaw for 1 physical damage over time   │
+│   16:04:03.2 Gnaw fades from bram                                            │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  L: loot all 2 drops                                                            
  ONLINE | heard N.Ns ago | loot ok                                ? help  q quit
