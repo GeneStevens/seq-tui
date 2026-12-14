@@ -61,8 +61,7 @@ type Self struct {
 	Target         string
 	AutoAttack     bool
 	AutoRetaliate  bool // the auto-retaliate setting (D85), on by default
-	HideHeadgear   bool // the show-headgear setting (D237) is off: the head slot is left out of the look
-	HeadgearKnown  bool // the server has shown it knows the setting (a hide_headgear or a show_headgear_changed)
+	HideHeadgear   bool // the show_headgear setting (D237) is off: its head look is left out of how it is drawn; false, the default, shows it
 	AFK            bool // the server's flag that nobody is deciding for the character (D208)
 	Hidden         bool // a game master hidden from the players (D211)
 	HasDestination bool
@@ -481,7 +480,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	}
 	m.Self = Self{
 		ID: e.GetId(), Name: e.GetName(), Level: e.GetLevel(), HP: e.GetHp(), MaxHP: e.GetMaxHp(), Dead: e.GetDead(),
-		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), HideHeadgear: self.GetHideHeadgear(), HeadgearKnown: self.GetHideHeadgear() || m.Self.HeadgearKnown, AFK: e.GetAfk(), Hidden: e.GetHidden(),
+		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), HideHeadgear: self.GetHideHeadgear(), AFK: e.GetAfk(), Hidden: e.GetHidden(),
 		HasDestination: self.GetHasDestination(), Destination: clonePos(self.GetDestination()),
 		Stats: self.GetStats(), Inventory: slices.Clone(self.GetInventory()),
 		Ground: self.GetGround(), SpeedPct: self.GetSpeedPct(), EffectiveSpeedMmS: self.GetEffectiveSpeedMmS(),
@@ -697,7 +696,7 @@ func (m *Model) apply(e *pb.Event) {
 		}
 	case *pb.Event_ShowHeadgearChanged:
 		if a := b.ShowHeadgearChanged; a.GetActor() == m.Self.ID {
-			m.Self.HideHeadgear, m.Self.HeadgearKnown = !a.GetOn(), true
+			m.Self.HideHeadgear = !a.GetOn()
 		}
 	case *pb.Event_AfkChanged:
 		a := b.AfkChanged
@@ -833,7 +832,8 @@ func clonePos(p *pb.Pos) *pb.Pos { return &pb.Pos{X: p.GetX(), Y: p.GetY(), Z: p
 func cloneEntity(e *pb.EntityState) *pb.EntityState {
 	return &pb.EntityState{Id: e.GetId(), Kind: e.GetKind(), Name: e.GetName(), Pos: clonePos(e.GetPos()),
 		Hp: e.GetHp(), MaxHp: e.GetMaxHp(), Level: e.GetLevel(), Dead: e.GetDead(), Rare: e.GetRare(), Owner: e.GetOwner(), Target: e.GetTarget(), Con: e.GetCon(),
-		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden(), Title: e.GetTitle()}
+		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden(), Title: e.GetTitle(),
+		BodyType: e.GetBodyType(), HairStyle: e.GetHairStyle(), HairColour: e.GetHairColour()}
 }
 
 // cloneHeld and cloneGear copy what a figure holds and wears. A nil stays nil: an

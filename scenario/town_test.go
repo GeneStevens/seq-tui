@@ -60,6 +60,18 @@ func walk(w *scenario.World, p *scenario.Player, key string, n int) {
 	}
 }
 
+// walkSteps is walk with each step of n pressed again when a mob that engaged the
+// character stopped it (D66), as walkVia does: a step that moves nowhere twice
+// fails the scenario.
+func walkSteps(t *testing.T, p *scenario.Player, key string, n int) {
+	t.Helper()
+	for range n {
+		if !p.TryStepBy(key, 3000) && !p.TryStepBy(key, 3000) {
+			t.Fatalf("a step %s moves nowhere", key)
+		}
+	}
+}
+
 // walkVia walks the character leg by leg to each point (in mm), pressing the
 // arrows a second of game time apart: along x first, then along y, so a leg
 // follows the street a reader of the map would. It stops within a step of the
@@ -232,7 +244,7 @@ func TestThornwickHuntOutTheGateAndBack(t *testing.T) {
 	})
 
 	// East along the square and Gatehouse Way to the gate, 54 m.
-	walkVia(t, w, p, [2]int64{114000, 45000})
+	walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 	p.Golden("gate_before")
 	p.Press("e")
 	notice(t, p, "use door ok", false)
@@ -375,7 +387,7 @@ func TestThornwickScoutToAMarker(t *testing.T) {
 	w.Advance(time.Second)
 	p.Press("esc", "esc")
 
-	walkVia(t, w, p, [2]int64{114000, 45000})
+	walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 	p.Press("e")
 	p.Eventually("the Downs", inSpace("Thornwick Downs"))
 	p.Model(func(m *model.Model) {
@@ -411,8 +423,11 @@ func TestThornwickScoutToAMarker(t *testing.T) {
 	p.Press("esc")
 
 	// Home and hand it in.
-	walk(w, p, "left", 13)
-	walk(w, p, "down", 5)
+	// The Downs hand a player in at x 13 m now (12 m before): back to within 3 m of
+	// the Town Gate (at x 6 m), by the way it came, a step that a mob stops being
+	// pressed again.
+	walkSteps(t, p, "left", 14)
+	walkSteps(t, p, "down", 5)
 	p.Press("e")
 	p.Eventually("Thornwick", inSpace("Thornwick"))
 	walkVia(t, w, p, [2]int64{57000, 45000}, [2]int64{57000, 39000}) // by the board, off the greeter
@@ -434,6 +449,7 @@ func TestThornwickHarvestRaidAnnouncedAndJoined(t *testing.T) {
 		Zones:    scenario.Town,
 		Accounts: []testserver.Account{{Name: "ann", Home: scenario.Downs, Classed: map[string]string{"hale": "warrior"}}},
 		Zone: func(space string, z *core.Zone) {
+			z.Spawns = nil // only the raiders: a Downs wolf by the raiders' road drew the character into a fight of its own (found on the world of 2026-12-14)
 			for i := range z.WorldEvents {
 				z.WorldEvents[i].EveryMs, z.WorldEvents[i].OffsetMs = 20_000, 0 // the raid begins 20 s in, not an hour and a half
 			}
@@ -457,7 +473,7 @@ func TestThornwickHarvestRaidAnnouncedAndJoined(t *testing.T) {
 	w.Advance(21 * time.Second)
 	p.Model(func(m *model.Model) {
 		e := m.WorldEvents["harvest-raid"]
-		if e == nil || !e.Active || e.Kind != "started" || e.Name != "Harvest Raid" || !strings.Contains(e.Text, "Defend the farms") || !hasLog(m, "world_event", "Goblins pour out of the east") {
+		if e == nil || !e.Active || e.Kind != "started" || e.Name != "Harvest Raid" || !strings.Contains(e.Text, "Defend the farms") || !hasLog(m, "world_event", "Goblins are coming out of the east") {
 			t.Fatalf("the announcement: %+v", e)
 		}
 	})
@@ -519,17 +535,17 @@ func TestThornwickARareComesIntoView(t *testing.T) {
 	}
 }
 
-// A trainer is not in view from 25 m; walking up to it, it appears by event
+// A trainer is not in view from 36 m (Thornwick's view radius is 35 m); walking up to it, it appears by event
 // (npc_appeared) in Nearby and the log, and the traders' list greys it out as too
 // far until the character stands within its reach, which is the NPC's own.
 func TestThornwickATrainerAppearsAsYouWalkUp(t *testing.T) {
 	w := scenario.New(t, testserver.Options{Zones: scenario.Town, Accounts: []testserver.Account{{Name: "ann", Classed: map[string]string{"hale": "warrior"}}}})
 	w.Fixture("thornwick_trainer.jsonl")
-	w.Place("ann", "hale", 28000, 50000)
+	w.Place("ann", "hale", 28000, 40000)
 	p := w.Login("ann", "hale")
 	p.Model(func(m *model.Model) {
 		if m.NPC("trainer-warrior") != nil {
-			t.Fatalf("the trainer, 25 m off, is in view already: %v", m.NPCs)
+			t.Fatalf("the trainer, 36 m off, is in view already: %v", m.NPCs)
 		}
 	})
 	p.Golden("trainer_out_of_view")

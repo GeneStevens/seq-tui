@@ -1,15 +1,16 @@
 ┌─ Talking ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Hilda Brasswick <Armourer>, 2m N of you                                                        ││ hale  Lv 3 Warrior         | 200 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ “Hide for the brawlers, linen and wool for the casters. All sewn on Tanner's Row.”             ││ XP ------------------------- 90 to Lv 4│
-│ “Armour is cheaper than a healer's patience.”                                                  ││ Atk off | none                         │
-│ “The banded work is dearer than it was last month. Iron is short, and so is the Watch's purse. ││ Auto-retaliate: ON  (Ctrl+R)           │
-│ Pay or wait.”                                                                                  │└────────────────────────────────────────┘
-│                                                                                                │┌─ Target ───────────────────────────────┐
-│ What they can do for you:                                                                      ││ no target (Tab to choose)              │
+│ “Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for   ││ MP 40/48 ########################----- │
+│ all that arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your         ││ XP ------------------------- 90 to Lv 4│
+│ fingers on the seams.”                                                                         ││ Atk off | none                         │
+│ “Banded? That's dearer than last month. Iron's short, and so is the Watch's purse, seeing as   ││ Auto-retaliate: ON  (Ctrl+R)           │
+│ they owe me two months already and still come in here wanting more! Pay now or wait, it's all  │└────────────────────────────────────────┘
+│ one to me.”                                                                                    │┌─ Target ───────────────────────────────┐
+│                                                                                                ││ no target (Tab to choose)              │
+│ What they can do for you:                                                                      ││                                        │
 │ > 1  Buy                                                                                       ││                                        │
-│   2  Sell                                                                                      ││                                        │
-│                                                                                                │└────────────────────────────────────────┘
+│   2  Sell                                                                                      │└────────────────────────────────────────┘
 │                                                                                                │┌─ Nearby ───────────────────────────────┐
 │                                                                                                ││ & Thornwick Contract Board 29m E [new] │
 │                                                                                                ││ ! Tamsin Hale <Watch Gree… 34m E [new] │
@@ -19,21 +20,20 @@
 │                                                                                                ││ $ Dunstan Reeve <Weaponsmith>    22m N │
 │                                                                                                ││ Q Ambrose Fenwick <Master of th… 24m E │
 │                                                                                                ││ $ Barnaby Tuck <General Goods>  28m NE │
+│                                                                                                ││ Q The Roll of the Hearth <Kept… 37m NE │
 │                                                                                                ││ H Isolde Fenn <Binder>          40m NE │
 │                                                                                                ││ T Mother Elswyth <Cleric Traine… 42m N │
 │                                                                                                ││ T Gorran Stoutarm <Warrior Trai… 44m N │
-│                                                                                                ││ $ Corwen Pell <Wool Guild Mist… 46m NE │
+│                                                                                                ││ $ Margery Pell <Wool Guild Mis… 46m NE │
 │                                                                                                ││ T Pip Nettle <Rogue Trainer>    47m NE │
-│                                                                                                ││ T Ormond Quill <Wizard Trainer> 55m NE │
-│                                                                                                ││ Q Godric Ashdown <Reeve>         55m E │
-│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ $ Jory Fennick <Marlbridge Cart… 56m E │
-│ talk to Hilda Brasswick ok                                                                     ││ +5 more                                │
+│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ T Ormond Quill <Wizard Trainer> 55m NE │
+│ talk to Hilda Brasswick ok                                                                     ││ +9 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Hilda Brasswick says: Hide for the brawlers, linen and wool for the casters. All sewn on Tanner's Row. Armour is cheaper    │
-│                than a healer's patience. The banded work is dearer than it was last month. Iron is short, and so is the Watch's purse.   │
-│                Pay or wait.                                                                                                              │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Hilda Brasswick: Banded? That's dearer than last month. Iron's short, and so is the … ─┐
+│   16:04:03.2 Hilda Brasswick says: Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for all that  │
+│                arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your fingers on the seams. Banded? That's dearer │
+│                than last month. Iron's short, and so is the Watch's purse, seeing as they owe me two months already and still come in    │
+│                here wanting more! Pay now or wait, it's all one to me.                                                                   │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

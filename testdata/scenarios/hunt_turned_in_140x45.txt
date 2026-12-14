@@ -1,23 +1,23 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Thornwick Contract Board <Jobs for the Downs> | you hold 0 of 3 contracts | 21 crowns          ││ Hale  Lv 1 Warrior          | 21 crowns│
 │ Handed in the contract Wolves at Wickett Mill: 31 XP, 14 crowns                                ││ HP 130/130 ########################### │
-│ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ XP #########################- 1 to Lv 2│
-│> Boars in the Barley             Hunt   L1-3  │  (none)                                        ││ Atk off | none                         │
-│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  Tusks for the Miller            Gather L1-3  │                                                │└────────────────────────────────────────┘
-│  Cutpurses on the Barleycr… opens at level 2  │                                                │┌─ Your character (C: tab) ──────────────┐
-│  Clear the Roadside Bandits opens at level 4  │                                                ││ [Gear]  Bags   Stats                   │
-│  The Greywood Pack          opens at level 4  │                                                ││ Head      -                            │
-│  Tusks for the Carver       opens at level 4  │                                                ││ Chest     -                            │
-│  Report from Millrace Ford  opens at level 4  │                                                ││ Legs      -                            │
+│ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ MP 40/40 ############################# │
+│> Boars in the Barley             Hunt   L1-3  │  (none)                                        ││ XP #########################- 1 to Lv 2│
+│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Atk off | none                         │
+│  Tusks for the Miller            Gather L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Cutpurses on the Barleycr… opens at level 2  │                                                │└────────────────────────────────────────┘
+│  Clear the Roadside Bandits opens at level 4  │                                                │┌─ Your character (C: tab) ──────────────┐
+│  The Greywood Pack          opens at level 4  │                                                ││ [Gear]  Bags   Stats                   │
+│  Tusks for the Carver       opens at level 4  │                                                ││ Head      -                            │
+│  Report from Millrace Ford  opens at level 4  │                                                ││ Chest     -                            │
+│                                                                                                ││ Legs      -                            │
 │                                                                                                ││ Hands     -                            │
 │                                                                                                ││ Feet      -                            │
 │                                                                                                ││ Ring 1    -                            │
 │                                                                                                ││ Ring 2    -                            │
 │                                                                                                ││ Neck      -                            │
-│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Main hand Worn Short Sword             │
 │                                                                                                ││ Off hand  -                            │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
@@ -29,17 +29,17 @@
 │ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││                                        │
 │ hand in Wolves at Wickett Mill ok                                                              ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Thornwick Contract Board: Hunts, hauls and scouting: every job is paid in crowns and… ─┐
-│   16:04:03.2 Meadow Wolf is dead: the fight is over                                                                                      │
-│   16:04:03.2 You are out of combat                                                                                                       │
-│ + 16:04:03.2 You gain 2 experience                                                                                                       │
-│ + 16:04:03.2 Wolves at Wickett Mill: 4 of 4                                                                                              │
+┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
 │   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
-│   16:04:03.2 1 crown crumbles away                                                                                                       │
-│ + 16:04:03.2 You find 1 crown                                                                                                            │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
 │   16:04:03.2 entered Thornwick                                                                                                           │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You hand in Wolves at Wickett Mill: 31 experience, 14 crowns                                                                │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 6m N | road: faster, 125% | heard N.Ns ago | hand in Wolves at Wickett Mill ok     ? help
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 5m N | road: faster, 125% | heard N.Ns ago | hand in Wolves at Wickett Mill ok     ? help

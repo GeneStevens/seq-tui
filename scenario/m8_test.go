@@ -36,7 +36,7 @@ func TestNoCompanionUIWithTheDefaultSetting(t *testing.T) {
 		}
 	})
 	p.Press("g")
-	notice(t, p, "talk to Captain Rhosyn Hartley ok", false)
+	notice(t, p, "talk to Captain Rhoswen Hartley ok", false)
 	p.Model(func(m *model.Model) {
 		if m.QuestShown() || len(m.QuestSteps()) > 0 {
 			t.Fatalf("the Captain offers a quest step: %v", m.QuestSteps())
@@ -352,7 +352,7 @@ func TestADuoByHandClearsAWarrenRoom(t *testing.T) {
 
 	// Up to the diggings, where the room's digger patrols. Bram, on assist, follows
 	// and fights what hale targets.
-	walkVia(t, w, p, [2]int64{52000, 70000})
+	walkWarren(t, w, p, [2]int64{52000, 70000})
 	advanceUntil(t, w, p, "the digger in view", time.Second, 20, func(m *model.Model) bool { return m.Entities["mob-diggers-c-1"] != nil })
 	p.Press("tab")
 	p.Model(func(m *model.Model) {
@@ -374,8 +374,8 @@ func TestADuoByHandClearsAWarrenRoom(t *testing.T) {
 
 	// Back to the gate. Out by direct orders: X, and bram is walked up to the gate
 	// with the arrow keys and sent through it with E, alone.
-	p.Press("f") // auto-attack off: the way out is not a fight
-	walkVia(t, w, p, [2]int64{13000, 70000})
+	p.Press("f")                                // auto-attack off: the way out is not a fight
+	walkWarren(t, w, p, [2]int64{10000, 70000}) // the gate itself: the walk stops within 3 m
 	p.Press("x")
 	notice(t, p, "directing bram", false)
 	for range 20 {

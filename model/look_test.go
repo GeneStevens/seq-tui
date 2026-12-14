@@ -31,3 +31,14 @@ func TestAFiguresLookIsKeptAndItsChangesAreNotLogged(t *testing.T) {
 		t.Errorf("a change of gear is in the log: %+v", m.Log[logged:])
 	}
 }
+
+// A figure that appears keeps its body and hair (SW-056), which the look card
+// names; the model's copy once dropped them.
+func TestAFiguresBodyAndHairAreKept(t *testing.T) {
+	m := model.New()
+	event(m, 1000, &pb.Event{Body: &pb.Event_EntityAppeared{EntityAppeared: &pb.EntityAppeared{Entity: &pb.EntityState{
+		Id: "p1", Name: "Aria", Kind: pb.EntityKind_ENTITY_KIND_CHARACTER, BodyType: pb.BodyType_BODY_TYPE_FEMALE, HairStyle: "f3", HairColour: "auburn"}}}})
+	if e := m.Entities["p1"]; e.GetBodyType() != pb.BodyType_BODY_TYPE_FEMALE || e.GetHairStyle() != "f3" || e.GetHairColour() != "auburn" {
+		t.Errorf("the figure lost its body or hair: %v", e)
+	}
+}

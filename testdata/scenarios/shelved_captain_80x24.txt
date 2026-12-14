@@ -1,12 +1,14 @@
 ┌─ Talking — C: your character ────────────────────────────────────────────────┐
-│ Captain Rhosyn Hartley <Watch Captain>, 1m SE of you                         │
+│ Captain Rhoswen Hartley <Watch Captain>, 1m E of you                         │
 │                                                                              │
-│ “Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are    │
-│ another matter.”                                                             │
-│ “Wolves and bandits on the near roads, goblins farther out. Go carefully     │
-│ until you are seasoned.”                                                     │
-│ “There is a larger task for those the Watch can trust. Prove yourself first, │
-│ and come and see me.”                                                        │
+│ “Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's│
+│ another matter, with wolves and bandits on the near roads and goblins        │
+│ farther out, so go carefully until you're seasoned.”                         │
+│ “There's a larger task for those the Watch can trust. Prove yourself first,  │
+│ then come and see me. I don't need heroes — I need people who come back and  │
+│ tell me what they saw.”                                                      │
+│ “Out at Barleycross they've lost their grain twice this season. Has Goodman  │
+│ Hatch had any use of you yet? When he trusts you, I might.”                  │
 │                                                                              │
 │ What they can do for you:                                                    │
 │ > 1  Take a contract                                                         │
@@ -15,10 +17,8 @@
 │                                                                              │
 │                                                                              │
 │                                                                              │
-│                                                                              │
-│                                                                              │
 │ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again         │
-│ talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level …│
+│ talk to Captain Rhoswen Hartley ok. Marlbridge Iron: not yet, you need level…│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 215/215 | Target: none                                                      
- talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level 7. 
+ ONLINE | talk to Captain Rhoswen Hartley ok. Marlbridge Iron: not yet, you nee…

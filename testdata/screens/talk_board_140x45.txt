@@ -1,9 +1,10 @@
 ┌─ Talking ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Thornwick Contract Board <Jobs for the Downs>, 1m NW of you                                    ││ Hale  Lv 1 Warrior           | 0 crowns│
 │                                                                                                ││ HP 130/130 ########################### │
-│ “Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the     ││ XP ------------------------- 40 to Lv 2│
-│ proof back here.”                                                                              ││ Atk off | none                         │
-│ “Hunts, hauls and scouting: every job is paid in crowns and experience.”                       ││ Auto-retaliate: ON  (Ctrl+R)           │
+│ “JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever   ││ MP 40/40 ############################# │
+│ else wants doing out past the East Gate that the Watch has no spare spears for.”               ││ XP ------------------------- 40 to Lv 2│
+│ “Take what suits you. Bring your proof back to this board. Paid in crowns. You'll come back    ││ Atk off | none                         │
+│ knowing more than you went out with. (Thornwick Watch)”                                        ││ Auto-retaliate: ON  (Ctrl+R)           │
 │                                                                                                │└────────────────────────────────────────┘
 │ What they can do for you:                                                                      │┌─ Quest chain (Ctrl+K) ─────────────────┐
 │ > 1  Take a contract                                                                           ││ First Steps                            │
@@ -23,23 +24,22 @@
 │                                                                                                ││ ! Gorran Stoutarm      54m NW [step 2] │
 │                                                                                                ││ g Tamsin Hale <Watch Greeter>    5m NE │
 │                                                                                                ││ Q Ambrose Fenwick <Master of th… 6m SW │
+│                                                                                                ││ Q The Roll of the Hearth <Kept … 11m N │
 │                                                                                                ││ H Isolde Fenn <Binder>          13m NE │
-│                                                                                                ││ $ Barnaby Tuck <General Goods>  13m NW │
-│                                                                                                ││ $ Corwen Pell <Wool Guild Mist… 19m NE │
-│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ g Town Guard <Thornwick Watch>   22m E │
-│ talk to Thornwick Contract Board ok                                                            ││ +13 more                               │
+│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ $ Barnaby Tuck <General Goods>  13m NW │
+│ talk to Thornwick Contract Board ok                                                            ││ +18 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
-│                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Tamsin Hale says: Welcome to Thornwick, friend. Hawthorn Square is the heart of the town, and the Watch keeps it. The       │
-│                trainers keep their halls along Trainers' Lane, one for every craft. The contract board stands here in the square, and the│
-│                east gate leads out to the Downs. Captain Hartley is in the watch-house, if you want the Watch's work.                    │
+┌─ [Events: short · v: all]  Chat •7  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
+│   16:04:03.2 Tamsin Hale says: Oh, hello! Welcome to Thornwick! This is Hawthorn Square, right at the heart of town, and the Watch keeps │
+│                it — well, I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down     │
+│                there leads out to the Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall│
+│                for every craft along Trainers' Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short│
+│                with everybody, so don't mind it. Oh, and once you've found your feet out on the Downs, will you come back and see me? I  │
+│                might have a favour to ask. It's a family one.                                                                            │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
 │                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
-│                                                                                                                                          │
-│                                                                                                                                          │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 54m NW | road: faster, 125% | heard 0.4s ago | talk to Thornwick Contract Board ok   

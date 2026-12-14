@@ -1,14 +1,15 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Thornwick Contract Board <Jobs for the Downs> | you hold 1 of 3 contracts | 0 crowns           ││ Hale  Lv 1 Warrior           | 0 crowns│
 │ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ HP 130/130 ########################### │
-│> Boars in the Barley             Hunt   L1-3  │> Wolves at Wickett Mill                   0/4  ││ XP ------------------------- 40 to Lv 2│
-│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Atk off | none                         │
-│  Tusks for the Miller            Gather L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  Cutpurses on the Barleycr… opens at level 2  │                                                │└────────────────────────────────────────┘
-│  Clear the Roadside Bandits opens at level 4  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│  The Greywood Pack          opens at level 4  │                                                ││ First Steps                            │
-│  Tusks for the Carver       opens at level 4  │                                                ││ Step 2 of 4                            │
-│  Report from Millrace Ford  opens at level 4  │                                                ││ Speak to your class trainer on         │
+│> Boars in the Barley             Hunt   L1-3  │> Wolves at Wickett Mill                   0/4  ││ MP 40/40 ############################# │
+│  Word from Wickett Mill          Scout  L1-3  │                                                ││ XP ------------------------- 40 to Lv 2│
+│  Tusks for the Miller            Gather L1-3  │                                                ││ Atk off | none                         │
+│  Cutpurses on the Barleycr… opens at level 2  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Clear the Roadside Bandits opens at level 4  │                                                │└────────────────────────────────────────┘
+│  The Greywood Pack          opens at level 4  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│  Tusks for the Carver       opens at level 4  │                                                ││ First Steps                            │
+│  Report from Millrace Ford  opens at level 4  │                                                ││ Step 2 of 4                            │
+│                                                                                                ││ Speak to your class trainer on         │
 │                                                                                                ││ Trainers' Lane, by the north wall      │
 │                                                                                                ││ (warriors at the west end, druids at   │
 │                                                                                                ││ the east), for your first lesson.      │
@@ -19,27 +20,26 @@
 │                                                                                                ││                                        │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Contracts (K) ────────────────────────┐
-│                                                                                                ││ Wolves at Wickett Mill             0/4 │
-│────────────────────────────────────────────────────────────────────────────────────────────────│└────────────────────────────────────────┘
-│ Boars in the Barley: Hunt, L1-3, for 3 kills.                                                  │┌─ Nearby ───────────────────────────────┐
-│ Kill 3 boars in the Thornwick Downs before they ruin the harvest.                              ││ & Thornwick Contract Board 1m NW [new] │
+│────────────────────────────────────────────────────────────────────────────────────────────────││ Wolves at Wickett Mill             0/4 │
+│ Boars in the Barley: Hunt, L1-3, for 3 kills.                                                  │└────────────────────────────────────────┘
+│ 3 boars, killed in the Thornwick Downs before they ruin the harvest. They're rooting up what's │┌─ Nearby ───────────────────────────────┐
+│ left of it! Proof to the board.                                                                ││ & Thornwick Contract Board 1m NW [new] │
 │ Pays 30 XP, 14 crowns and Tin Ring ▲.                                                          ││ ! Gorran Stoutarm      54m NW [step 2] │
 │ Tin Ring: upgrade over an empty ring: +10 health, +1 stamina                                   ││ g Tamsin Hale <Watch Greeter>    5m NE │
-│                                                                                                ││ Q Ambrose Fenwick <Master of th… 6m SW │
-│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ H Isolde Fenn <Binder>          13m NE │
-│ take Thin the Meadow Wolves ok                                                                 ││ +16 more                               │
+│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ Q Ambrose Fenwick <Master of th… 6m SW │
+│ take Thin the Meadow Wolves ok                                                                 ││ +21 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
-│                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Tamsin Hale says: Welcome to Thornwick, friend. Hawthorn Square is the heart of the town, and the Watch keeps it. The       │
-│                trainers keep their halls along Trainers' Lane, one for every craft. The contract board stands here in the square, and the│
-│                east gate leads out to the Downs. Captain Hartley is in the watch-house, if you want the Watch's work.                    │
+┌─ [Events: short · v: all]  Chat •7  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
+│                it — well, I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down     │
+│                there leads out to the Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall│
+│                for every craft along Trainers' Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short│
+│                with everybody, so don't mind it. Oh, and once you've found your feet out on the Downs, will you come back and see me? I  │
+│                might have a favour to ask. It's a family one.                                                                            │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
 │                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
-│                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 54m NW | road: faster, 125% | heard 0.4s ago | take Thin the Meadow Wolves ok  ? help

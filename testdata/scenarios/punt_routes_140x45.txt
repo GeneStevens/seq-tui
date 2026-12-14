@@ -1,8 +1,9 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Nell Rush <Boat-Keeper>, 1m NW away. You have 25 crowns.                                       ││ hale  Lv 1 Warrior          | 25 crowns│
 │                                                                                                ││ HP 65/130 ##############-------------- │
-│ You are level 1. Enter on a route asks to sail; Enter or Y pays the fee.                       ││ XP ------------------------- 40 to Lv 2│
-│> The East Landing                                                                  10 crowns   ││ Atk off | none                         │
+│ You are level 1. Enter on a route asks to sail; Enter or Y pays the fee.                       ││ MP 40/40 ############################# │
+│> The East Landing                                                                  10 crowns   ││ XP ------------------------- 40 to Lv 2│
+│                                                                                                ││ Atk off | none                         │
 │                                                                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Your character (C: tab) ──────────────┐
@@ -15,9 +16,8 @@
 │                                                                                                ││ Ring 1    -                            │
 │                                                                                                ││ Ring 2    -                            │
 │                                                                                                ││ Neck      -                            │
-│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Main hand Worn Short Sword             │
 │                                                                                                ││ Off hand  -                            │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │

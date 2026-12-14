@@ -13,8 +13,8 @@
 │                                                                              │
 │──────────────────────────────────────────────────────────────────────────────│
 │ Tusks for the Miller: Gather, L1-3, for 3 items.                             │
-│ Bring back 3 boar tusks from the boars in the barley fields. The miller at   │
-│ Wickett Mill trades in them.                                                 │
+│ 3 [Boar Tusk]s, off the boars in the barley fields. The miller at Wickett    │
+│ Mill trades in them for his carving.                                         │
 │ Pays 26 XP, 11 crowns and Tin Ring ▲.                                        │
 │ Tin Ring: upgrade over an empty ring: +10 health, +1 stamina                 │
 │ Tab offered / held · Enter take / hand in · X give up · Esc back             │

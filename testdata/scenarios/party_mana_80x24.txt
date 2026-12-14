@@ -1,13 +1,13 @@
 ┌─ Thornwick Downs — North Greywood, at 146,280 … ─┐┌─ You: in combat ─────────┐
-│              """"""""""""""""""   ≈≈≈≈≈≈         ││ hale  Lv 5 Warrior  | 0cr│
-│              """"""""""""""""""    ≈≈≈≈≈≈        ││ HP 198/198 ############# │
-│              """""""""""""""""""   ≈≈≈≈≈≈        ││ XP ---------- 145 to Lv 6│
-│              """""""""""""""""""   ≈≈≈≈≈≈        ││ Atk ON Ret ON | Bramble …│
-│               """""""""p@""Mc"""   ≈≈≈≈≈≈        ││ Attacked by Bramble Tusk…│
-│               """"""""""""""""""   ≈≈≈≈≈≈≈       │└──────────────────────────┘
-│               """"""""""""""""""   ≈≈≈≈≈≈≈       │┌─ Companion, healer ──────┐
-│                """"""""""""""""""  ≈≈≈≈≈≈        ││ Watch Medic  Lv 5        │
-│                """""""""""""""""   ≈≈≈≈≈≈        ││ HP 112/112 ############# │
+│   c    ···       """"c"""""" ≈≈≈≈                ││ hale  Lv 5 Warrior  | 0cr│
+│       ····    c  """"""""""" ≈≈≈≈           c    ││ HP 198/198 ############# │
+│      ····        """""""""""  ≈≈≈≈               ││ MP 40/56 ##########----- │
+│     ····          "m""""""""  ≈≈≈≈               ││ XP ---------- 154 to Lv 6│
+│    ····           "m"""p@Mc"" ≈≈≈≈               ││ Atk ON Ret ON | Bramble …│
+│    ···    c       """"""""""" ≈≈≈≈               ││ Attacked by Bramble Tusk…│
+│    ···            """"""""""" ≈≈≈≈               │└──────────────────────────┘
+│#≈≈##·###      c    ""m""""""  ≈≈≈≈               │┌─ Companion, healer ──────┐
+│#≈≈Q#·#Q#           """""""    ≈≈≈≈               ││ Watch Medic  Lv 5        │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt ready       2 Bash range       3 -                4 -                │
@@ -15,10 +15,10 @@
 │ You: none   |   Bramble Tusker: none                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 You start attacking Bramble Tusker                              │
 │   16:04:03.2 Bramble Tusker (level 5, even) is attacking you                 │
 │   16:04:03.2 You are in combat with Bramble Tusker                           │
 │   16:04:03.2 bram comes into view                                            │
+│   16:04:03.2 Greywood Wolf is out of view                                    │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Too far: 8 m. Option-click the target to close in · F: stop attacking          
  ONLINE | forest: slowed to 75% | heard N.Ns ago | second character in play     

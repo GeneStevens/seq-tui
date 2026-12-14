@@ -1,24 +1,24 @@
 ┌─ Traders — C: your character ────────────────────────────────────────────────┐
 │ Traders in view. Up / Down choose, Enter opens, Esc closes. Walk up to one f…│
 │                                                                              │
-│ > $ Dunstan Reeve <Weaponsmith>: sells and buys                          5m S│
-│   Q Hobb Tanner <Master of the Hides Guild>: talks              15m S too far│
-│   T Mother Elswyth <Cleric Trainer>: teaches                    16m N too far│
-│   g Town Guard <Thornwick Watch>: keeps watch over the town     16m N too far│
-│   T Gorran Stoutarm <Warrior Trainer>: teaches                 19m NW too far│
-│   $ Barnaby Tuck <General Goods>: sells and buys                24m E too far│
-│   T Pip Nettle <Rogue Trainer>: teaches                        25m NE too far│
-│   $ Hilda Brasswick <Armourer>: sells and buys                  25m S too far│
-│   Q Ambrose Fenwick <Master of the Grain Guild>: talks         33m SE too far│
-│   & Thornwick Contract Board <Jobs for the Downs>: posts cont… 34m SE too far│
-│   g Tamsin Hale <Watch Greeter>: keeps watch over the town     36m SE too far│
-│   H Isolde Fenn <Binder>: sets your bind point                  37m E too far│
-│   T Ormond Quill <Wizard Trainer>: teaches                     39m NE too far│
-│   $ Corwen Pell <Wool Guild Mistress>: sells and buys           40m E too far│
-│   T Ser Aldric Vane <Paladin Trainer>: teaches                  54m E too far│
-│   Q Godric Ashdown <Reeve>: talks                               59m E too far│
-│   $ Jory Fennick <Marlbridge Carter>: sells and buys           61m SE too far│
-│   B Odalys Penn <Banker>: keeps your bank                      66m SE too far│
+│ > Q Hobb Tanner <Master of the Hides Guild>: talks                       5m S│
+│   $ Dunstan Reeve <Weaponsmith>: sells and buys                          5m N│
+│   $ Hilda Brasswick <Armourer>: sells and buys                  15m S too far│
+│   $ Barnaby Tuck <General Goods>: sells and buys                22m E too far│
+│   T Mother Elswyth <Cleric Trainer>: teaches                    25m N too far│
+│   g Town Guard <Thornwick Watch>: keeps watch over the town     25m N too far│
+│   Q Ambrose Fenwick <Master of the Grain Guild>: talks         27m SE too far│
+│   T Gorran Stoutarm <Warrior Trainer>: teaches                 28m NW too far│
+│   & Thornwick Contract Board <Jobs for the Downs>: posts contr… 29m E too far│
+│   g Town Guard <Thornwick Watch>: keeps watch over the town     32m S too far│
+│   Q The Roll of the Hearth <Kept by the Light's lay sisters>: … 32m E too far│
+│   T Pip Nettle <Rogue Trainer>: teaches                        32m NE too far│
+│   g Tamsin Hale <Watch Greeter>: keeps watch over the town      33m E too far│
+│   H Isolde Fenn <Binder>: sets your bind point                  36m E too far│
+│   $ Margery Pell <Wool Guild Mistress>: sells and buys          40m E too far│
+│   T Ormond Quill <Wizard Trainer>: teaches                     44m NE too far│
+│   T Ser Aldric Vane <Paladin Trainer>: teaches                 58m NE too far│
+│   $ Jory Fennick <Marlbridge Carter>: sells and buys           68m SE too far│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 36m SE | road: faster, 125%  
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 33m E | road: faster, 125%   

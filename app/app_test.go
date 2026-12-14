@@ -218,7 +218,9 @@ func TestCreationScreenKeys(t *testing.T) {
 	if cmd := press(a, "enter"); cmd != nil || !strings.Contains(screenOf(a), "! a name is 3 to 16 letters") {
 		t.Errorf("a short name was sent or not explained:\n%s", screenOf(a))
 	}
-	typeKeys("d", "tab", "down", "down", "down")
+	// The welcome offers hair and a body now (the server's own words), so Tab goes
+	// through them before the classes.
+	typeKeys("d", "tab", "tab", "tab", "down", "down", "down")
 	if !strings.Contains(screenOf(a), "> 4  Wizard") {
 		t.Errorf("down in the class list:\n%s", screenOf(a))
 	}

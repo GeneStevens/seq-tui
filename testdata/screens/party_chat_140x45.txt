@@ -32,8 +32,8 @@
 │   16:04:03.2 bob1 comes into view                                                                                                        │
 │   16:04:03.2 bob1 declined your party invitation                                                                                         │
 │   16:04:03.2 bob1 joined the party                                                                                                       │
-│                                                                                                                                          │
-│                                                                                                                                          │
+│   16:04:03.2 bob1 targeted ann1                                                                                                          │
+│   16:04:03.2 bob1 targeted bob1                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

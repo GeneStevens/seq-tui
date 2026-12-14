@@ -1,39 +1,39 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Hilda Brasswick <Armourer>, 2m N away. You have 200 crowns.                                    ││ hale  Lv 3 Warrior         | 200 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ XP ------------------------- 90 to Lv 4│
-│> ▲ Tanned Cap Common                       24 │  (nothing)                                     ││ Atk off | none                         │
-│  ▲ Ringed Cap Common                       60 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  ▲ Studded Cap Common                     100 │                                                │└────────────────────────────────────────┘
-│  ▲ Tanned Jerkin Common                    60 │                                                │┌─ Target ───────────────────────────────┐
-│  ▲ Ringed Jerkin Common                   100 │                                                ││ no target (Tab to choose)              │
-│  ▲ Studded Jerkin Common                  120 │                                                ││                                        │
+│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ MP 40/48 ########################----- │
+│> ▲ Tanned Cap Common                       24 │  (nothing)                                     ││ XP ------------------------- 90 to Lv 4│
+│  ▲ Ringed Cap Common                       60 │                                                ││ Atk off | none                         │
+│  ▲ Studded Cap Common                     100 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  ▲ Tanned Jerkin Common                    60 │                                                │└────────────────────────────────────────┘
+│  ▲ Ringed Jerkin Common                   100 │                                                │┌─ Target ───────────────────────────────┐
+│  ▲ Studded Jerkin Common                  120 │                                                ││ no target (Tab to choose)              │
 │  ▲ Tanned Leggings Common                  48 │                                                ││                                        │
-│  ▲ Ringed Leggings Common                 100 │                                                │└────────────────────────────────────────┘
-│  ▲ Studded Leggings Common                110 │                                                │┌─ Nearby ───────────────────────────────┐
-│  ▲ Tanned Gloves Common                    24 │                                                ││ & Thornwick Contract Board 29m E [new] │
-│  ▲ Ringed Gloves Common                    60 │                                                ││ ! Tamsin Hale <Watch Gree… 34m E [new] │
-│  ▲ Studded Gloves Common                  100 │                                                ││ $ Hilda Brasswick <Armourer>      2m N │
-│  ▲ Tanned Boots Common                     30 │                                                ││ Q Hobb Tanner <Master of the Hi… 12m N │
-│  ▲ Ringed Boots Common                     75 │                                                ││ g Town Guard <Thornwick Watch>   16m S │
-│  ▲ Studded Boots Common                   100 │                                                ││ $ Dunstan Reeve <Weaponsmith>    22m N │
-│  ▲ Oak Buckler Common                      42 │                                                ││ Q Ambrose Fenwick <Master of th… 24m E │
-│  ▲ Iron-Rimmed Shield Common              100 │                                                ││ $ Barnaby Tuck <General Goods>  28m NE │
-│  ▲ Bossed Shield Common                   100 │                                                ││ H Isolde Fenn <Binder>          40m NE │
-│  ▲ Linen Hood Common                       24 │                                                ││ T Mother Elswyth <Cleric Traine… 42m N │
-│  ▲ Wool Hood Common                        60 │                                                ││ T Gorran Stoutarm <Warrior Trai… 44m N │
-│────────────────────────────────────────────────────────────────────────────────────────────────││ $ Corwen Pell <Wool Guild Mist… 46m NE │
-│ ▲ Tanned Cap: Common, Head; tradable once                                                      ││ T Pip Nettle <Rogue Trainer>    47m NE │
-│ armor +2; costs 24 crowns                                                                      ││ T Ormond Quill <Wizard Trainer> 55m NE │
-│ upgrade over an empty head: +2 armour                                                          ││ Q Godric Ashdown <Reeve>         55m E │
-│ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││ $ Jory Fennick <Marlbridge Cart… 56m E │
-│ The answer is on the status line; every denial says why.                                       ││ +5 more                                │
+│  ▲ Ringed Leggings Common                 100 │                                                ││                                        │
+│  ▲ Studded Leggings Common                110 │                                                │└────────────────────────────────────────┘
+│  ▲ Tanned Gloves Common                    24 │                                                │┌─ Nearby ───────────────────────────────┐
+│  ▲ Ringed Gloves Common                    60 │                                                ││ & Thornwick Contract Board 29m E [new] │
+│  ▲ Studded Gloves Common                  100 │                                                ││ ! Tamsin Hale <Watch Gree… 34m E [new] │
+│  ▲ Tanned Boots Common                     30 │                                                ││ $ Hilda Brasswick <Armourer>      2m N │
+│  ▲ Ringed Boots Common                     75 │                                                ││ Q Hobb Tanner <Master of the Hi… 12m N │
+│  ▲ Studded Boots Common                   100 │                                                ││ g Town Guard <Thornwick Watch>   16m S │
+│  ▲ Oak Buckler Common                      42 │                                                ││ $ Dunstan Reeve <Weaponsmith>    22m N │
+│  ▲ Iron-Rimmed Shield Common              100 │                                                ││ Q Ambrose Fenwick <Master of th… 24m E │
+│  ▲ Bossed Shield Common                   100 │                                                ││ $ Barnaby Tuck <General Goods>  28m NE │
+│  ▲ Linen Hood Common                       24 │                                                ││ Q The Roll of the Hearth <Kept… 37m NE │
+│  ▲ Wool Hood Common                        60 │                                                ││ H Isolde Fenn <Binder>          40m NE │
+│────────────────────────────────────────────────────────────────────────────────────────────────││ T Mother Elswyth <Cleric Traine… 42m N │
+│ ▲ Tanned Cap: Common, Head; tradable once                                                      ││ T Gorran Stoutarm <Warrior Trai… 44m N │
+│ armor +2; costs 24 crowns                                                                      ││ $ Margery Pell <Wool Guild Mis… 46m NE │
+│ upgrade over an empty head: +2 armour                                                          ││ T Pip Nettle <Rogue Trainer>    47m NE │
+│ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││ T Ormond Quill <Wizard Trainer> 55m NE │
+│ The answer is on the status line; every denial says why.                                       ││ +9 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Hilda Brasswick says: Hide for the brawlers, linen and wool for the casters. All sewn on Tanner's Row. Armour is cheaper    │
-│                than a healer's patience. The banded work is dearer than it was last month. Iron is short, and so is the Watch's purse.   │
-│                Pay or wait.                                                                                                              │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Hilda Brasswick: Banded? That's dearer than last month. Iron's short, and so is the … ─┐
+│   16:04:03.2 Hilda Brasswick says: Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for all that  │
+│                arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your fingers on the seams. Banded? That's dearer │
+│                than last month. Iron's short, and so is the Watch's purse, seeing as they owe me two months already and still come in    │
+│                here wanting more! Pay now or wait, it's all one to me.                                                                   │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

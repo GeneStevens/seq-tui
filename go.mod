@@ -4,7 +4,7 @@ go 1.27.2
 
 require (
 	charm.land/bubbletea/v2 v2.1.0
-	github.com/GeneStevens/seq v0.0.0-20261214175340-ab4dabe2be3e
+	github.com/GeneStevens/seq v0.0.0-20261214063122-e022e6673cd1
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/coder/websocket v1.8.15
 	google.golang.org/protobuf v1.36.12
@@ -14,7 +14,7 @@ require (
 	ergo.services/application/observer v0.3.1 // indirect
 	ergo.services/ergo v1.999.330 // indirect
 	ergo.services/meta/sse v0.3.1 // indirect
-	github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd // indirect
+	github.com/GeneStevens/seq-world v0.0.0-20261214063149-4d1caa1ea1bc // indirect
 	github.com/charmbracelet/ultraviolet v0.0.0-20261008173134-6b8d4baf91b4 // indirect
 	github.com/charmbracelet/x/ansi v0.11.9 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect

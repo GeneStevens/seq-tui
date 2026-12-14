@@ -1,19 +1,19 @@
 ┌─ Zone overview ──────────────────────────────────────────────────────────────┐
 │                                                                              │
 │                              ░░░░░░░░░░░░░░░░░░░░                            │
-│                Highfold Green░   ;#·==··;^      ░                            │
-│            Highfold Sheepfold░ " ·;;v≈  ;       ░                            │
-│              Barleycross Hall░"  ·"^"≈Highfold  ░                            │
+│                Highfold Green░   ;Q·==··;^      ░                            │
+│              Barleycross Barn░ " ·;;v≈  ;       ░                            │
+│           Barleycross Granary░"  ·"^"≈Highfold  ░                            │
 │                  Wickett Mill░ ##  " ≈Goblin Hut░Goblin Stockade             │
-│            Thornwick Gate +29D·@◆#·;·=·;·^^···;D░                            │
+│            Thornwick Gate +27D·@◆#·;·=·;·^^···;D░                            │
 │           Fordwatch Watch Hut░   " ";;Fordwatch^░                            │
 │             South Greywood +5░"   # ·≈$Far Road ░                            │
 │                   Ford Shrine░ "   ··≈Eelmere   ░                            │
 │           Eelmere Stilt House░    ;;≈≈≈≈≈≈·     ░                            │
 │                              ░░░░░░░░░;░░░░░░░░░░                            │
-│ Thornwick Downs, 420m by 450m, north up. You: 42m E, 239m N of the SW corner.│
+│ Thornwick Downs, 420m by 450m, north up. You: 50m E, 239m N of the SW corner.│
 │ You       @ you                                                              │
-│ People    $ vendor  D door                                                   │
+│ People    $ vendor  Q quest person  D door                                   │
 │ Quest     D next door                                                        │
 │ Events    ; scout point  v raiders appear  ◆ raiders head for                │
 │ Ground    # building  ^ rock  ≈ water  = bridge  " forest  · road            │
@@ -21,4 +21,4 @@
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all ·…│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      
- ONLINE | First Steps 1/4 | → Go to Thornwick (Thornwick), 39m W  ? help  q quit
+ ONLINE | First Steps 1/4 | → Go to Thornwick (Thornwick), 46m W  ? help  q quit

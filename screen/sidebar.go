@@ -191,9 +191,7 @@ func statLines(m *model.Model, w int, st Styler) []string {
 		rows = append(rows, fit(line, w))
 	}
 	rows = append(rows, rewardLines(m, w)...)
-	if m.Self.HeadgearKnown { // hidden on a server that does not know the setting (D237)
-		rows = append(rows, fit(" Headgear "+shownHidden(m.Self.HideHeadgear)+"  (/set headgear on|off)", w))
-	}
+	rows = append(rows, headgearLine(m, w))
 	rows = append(rows,
 		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
 	)
@@ -215,6 +213,16 @@ func statLines(m *model.Model, w int, st Styler) []string {
 	return rows
 }
 
+// headgearLine is the show_headgear setting (D237) on the character sheet: shown,
+// the default, or hidden from every viewer's sight of the character (the item
+// stays worn, with its stats), and the command that flips it.
+func headgearLine(m *model.Model, w int) string {
+	if m.Self.HideHeadgear {
+		return fit(" Headgear: hidden from others (/set headgear on)", w)
+	}
+	return fit(" Headgear: shown (/set headgear off hides it)", w)
+}
+
 // sidebarColumn is the right column of a service screen (D78): the You panel, so
 // that health and what attacks stay in view (D75), and the character sidebar in
 // the rest. x0, y0 is where the column starts on the screen.
@@ -231,11 +239,4 @@ func sidebarColumn(m *model.Model, v View, rw, th, x0, y0 int, st Styler) []stri
 		rows = append(rows, strings.Repeat(" ", rw))
 	}
 	return rows[:th]
-}
-
-func shownHidden(hidden bool) string {
-	if hidden {
-		return "hidden"
-	}
-	return "shown"
 }
