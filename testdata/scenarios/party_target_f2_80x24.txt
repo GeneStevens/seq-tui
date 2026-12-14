@@ -12,7 +12,7 @@
 │                                              c   ││ P ann1  Lv 1             │
 │                                                  ││ HP 100/100 ####### 1m S  │
 │                                                  ││ not in a fight           │
-│                                                  ││ Wears: male; plain cloth…│
+│                                                  ││ Wears: plain clothes; em…│
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
 │   16:04:03.2 ann1 invites you to a party                                     │

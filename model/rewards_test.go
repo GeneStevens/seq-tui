@@ -121,10 +121,6 @@ func TestFirstRankOfABoonJoinsTheRecord(t *testing.T) {
 	if len(bs) != 1 || bs[0].GetId() != "vigor" || bs[0].GetName() != "Vigor" || bs[0].GetRanks() != 1 {
 		t.Errorf("boons = %v", bs)
 	}
-	// What the new rank adds is the preview's, not 0% until the next sheet.
-	if got := model.BoonEffect(bs[0]); got != "+5% max hp" {
-		t.Errorf("a new boon reads %q", got)
-	}
 }
 
 // A vow broken, kept or taken updates the run's vows; a vow not held is added.

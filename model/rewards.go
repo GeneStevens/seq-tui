@@ -190,9 +190,9 @@ func (m *Model) applyRewards(r *pb.RekindleEvent) {
 	case "boon_cancel", "boon_expired":
 		m.BoonPrev = nil
 	case "ember_spent":
-		name, stat, pct := "", "", uint32(0)
+		name := ""
 		if o := m.BoonPrev; o != nil && o.Info.GetBoonId() == r.GetBoon() {
-			name, stat, pct = o.Info.GetName(), o.Info.GetStat(), o.Info.GetPct()
+			name = o.Info.GetName()
 		}
 		m.BoonPrev = nil
 		k := m.rekindleRecord()
@@ -203,13 +203,10 @@ func (m *Model) applyRewards(r *pb.RekindleEvent) {
 		for _, b := range k.Boons {
 			if b.GetId() == r.GetBoon() {
 				b.Ranks = r.GetRanks()
-				if stat != "" { // the preview told what the new rank adds: no "+0%" until the next sheet
-					b.Stat, b.Pct = stat, pct
-				}
 				return
 			}
 		}
-		k.Boons = append(k.Boons, &pb.BoonInfo{Id: r.GetBoon(), Name: firstText(name, r.GetBoon()), Stat: stat, Ranks: r.GetRanks(), Pct: pct})
+		k.Boons = append(k.Boons, &pb.BoonInfo{Id: r.GetBoon(), Name: firstText(name, r.GetBoon()), Ranks: r.GetRanks()})
 	case "echo_preview":
 		m.EchoPrev = &EchoOffer{NPC: r.GetNpc(), Info: proto.Clone(r.GetEchoPreview()).(*pb.EchoPreviewInfo), Text: r.GetText()}
 	case "echo_cancel", "echo_expired":
