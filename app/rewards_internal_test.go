@@ -225,3 +225,33 @@ func TestRollWithAMarkedBoardAsksIt(t *testing.T) {
 		t.Errorf("usage: %+v", r)
 	}
 }
+
+// /set headgear is a /set word: a wrong word or value is the usage; an older server
+// refuses the intent as unknown and the command says it is not supported.
+func TestSetHeadgearWords(t *testing.T) {
+	a, _ := rewardsApp(t, "snapshot_rekindled_rewards")
+	for _, arg := range []string{"", "headgear", "headgear maybe", "hair on"} {
+		if r := a.setCommand(context.Background(), arg); !r.bad || r.note != setUsage {
+			t.Errorf("/set %q: %+v", arg, r)
+		}
+	}
+	// Not connected: the intent is not sent, and that is said.
+	if r := a.setCommand(context.Background(), "headgear off"); !r.bad || r.note != "set headgear not sent: not connected" {
+		t.Errorf("/set headgear off, no connection: %+v", r)
+	}
+	for _, c := range []struct {
+		st   model.IntentStatus
+		on   bool
+		note string
+		bad  bool
+	}{
+		{model.IntentStatus{State: model.IntentDenied, Reason: "unknown_intent"}, true, headgearNotSupported, true},
+		{model.IntentStatus{State: model.IntentDenied, Reason: "rate_limited"}, false, "too many commands too fast (rate_limited)", true},
+		{model.IntentStatus{State: model.IntentAccepted}, true, "headgear is on: others see what is on your head", false},
+		{model.IntentStatus{State: model.IntentAccepted}, false, "headgear is off: others no longer see what is on your head (it is still worn, with its stats)", false},
+	} {
+		if r := headgearResult(c.st, c.on); r.note != c.note || r.bad != c.bad {
+			t.Errorf("%+v on=%v: %+v", c.st, c.on, r)
+		}
+	}
+}

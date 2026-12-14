@@ -238,6 +238,11 @@ func describe(e *pb.Event, label, ability func(string) string) (kind, text, reas
 			return "auto_retaliate_changed", "Auto-retaliate on: you fight back when attacked", ""
 		}
 		return "auto_retaliate_changed", "Auto-retaliate off: you will not fight back on your own", ""
+	case *pb.Event_ShowHeadgearChanged:
+		if b.ShowHeadgearChanged.GetOn() {
+			return "show_headgear_changed", "Headgear shown: others see what is on your head", ""
+		}
+		return "show_headgear_changed", "Headgear hidden: others no longer see what is on your head (it still counts)", ""
 	case *pb.Event_LootDropped:
 		d := b.LootDropped
 		return "loot_dropped", fmt.Sprintf("%s dropped %s", label(d.GetMob()), d.GetItem()), ""
