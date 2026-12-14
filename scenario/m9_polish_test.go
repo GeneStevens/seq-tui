@@ -391,7 +391,11 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		notYetCleared(t, ann, bob)
 		walkCamp(t, w, &from, camps[20], ann, bob)
 		rested(t, w, ann)
-		ann.Golden("warren_full_chief")
+		// The server's news ("Word comes up from the Warren. ... has brought down the
+		// Chief") is told to every account at once, and which scenario's kill came first,
+		// in a run of the scenarios side by side, is a race: the line is set quiet, as
+		// the arrival lines are (T7); this screen is about the Chief's Hall.
+		ann.GoldenWithout("warren_full_chief", "Word comes up from the Warren")
 		killCamp(t, w, "chief", ann, bob)
 		// The delve is cleared: the server ends it and hands both back.
 		for _, p := range []*scenario.Player{ann, bob} {

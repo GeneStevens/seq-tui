@@ -29,11 +29,11 @@
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 Warren Chief dropped Bonestitch Coat [Fine]                                                                                 │
+│   16:04:03.2 Warren Chief dropped 267 crowns                                                                                             │
 │   16:04:03.2 Warren Chief is dead: the fight is over                                                                                     │
 │   16:04:03.2 You are out of combat                                                                                                       │
 │   16:04:03.2 Warren Chief is out of view                                                                                                 │
-│ ~ 16:04:03.2 News: Word comes up from the Warren. bram has brought down the Chief (1 in all).                                            │
-│ ~ 16:04:03.2 News: Word comes up from the Warren. hale has brought down the Chief (1 in all).                                            │
 │   16:04:03.2 267 crowns crumbles away                                                                                                    │
 │ + 16:04:03.2 bram took 134 crowns                                                                                                        │
 │ + 16:04:03.2 You find 133 crowns (your share of 267)                                                                                     │
