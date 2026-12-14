@@ -229,6 +229,11 @@ func TestTheGroupTierStirSlotsStatusAndEntitlements(t *testing.T) {
 			}
 			return false
 		})
+		// Where the fight left them differs from run to run by a little (the chase of a
+		// mob that was not held), and the map is drawn about the character: they are sent
+		// to a fixed spot, whose walk ends where it is told to, so the golden is steady.
+		travel(t, w, [2]int64{56000, 70000}, ann, cass)
+		w.Advance(time.Second)
 		ann.Golden("d79_entitlement")
 	})
 }
