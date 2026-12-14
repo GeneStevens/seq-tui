@@ -191,6 +191,9 @@ func statLines(m *model.Model, w int, st Styler) []string {
 		rows = append(rows, fit(line, w))
 	}
 	rows = append(rows, rewardLines(m, w)...)
+	if m.Self.HeadgearKnown { // hidden on a server that does not know the setting (D237)
+		rows = append(rows, fit(" Headgear "+shownHidden(m.Self.HideHeadgear)+"  (/set headgear on|off)", w))
+	}
 	rows = append(rows,
 		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
 	)
@@ -228,4 +231,11 @@ func sidebarColumn(m *model.Model, v View, rw, th, x0, y0 int, st Styler) []stri
 		rows = append(rows, strings.Repeat(" ", rw))
 	}
 	return rows[:th]
+}
+
+func shownHidden(hidden bool) string {
+	if hidden {
+		return "hidden"
+	}
+	return "shown"
 }

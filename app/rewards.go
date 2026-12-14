@@ -17,7 +17,7 @@ const (
 	boonUsage = "usage: /boon (your embers and boons), /boon ID (what an ember would buy), then /boon confirm ID (spends it, for good)"
 	echoUsage = "usage: /echo (your Echo, or the ones you may choose), /echo CLASS:ABILITY (see one), then /echo confirm CLASS:ABILITY"
 	rollUsage = "usage: /roll [all|season|recent|vows] at the Roll of the Hearth's board"
-	setUsage  = "usage: /set public on|off (off keeps you off the Roll of the Hearth and out of its news)"
+	setUsage  = "usage: /set public on|off (off keeps you off the Roll of the Hearth and out of its news); /set headgear on|off (off hides what you wear on your head, for everyone)"
 )
 
 // openPage opens a page of the Rekindling screen once the command has run.
@@ -205,6 +205,9 @@ func (a *App) rollCommand(ctx context.Context, arg string) resultMsg {
 func (a *App) setCommand(ctx context.Context, arg string) resultMsg {
 	what, value := firstWord(arg)
 	on := strings.ToLower(value)
+	if strings.EqualFold(what, "headgear") && (on == "on" || on == "off") {
+		return a.setHeadgear(ctx, on == "on")
+	}
 	if !strings.EqualFold(what, "public") || (on != "on" && on != "off") {
 		return resultMsg{note: setUsage, bad: true}
 	}
@@ -225,4 +228,27 @@ func (a *App) setCommand(ctx context.Context, arg string) resultMsg {
 		}
 	})
 	return resultMsg{note: line}
+}
+
+// setHeadgear sends /set headgear (D237). A server that does not know the
+// setting refuses the intent; that is said plainly as "not supported".
+func (a *App) setHeadgear(ctx context.Context, on bool) resultMsg {
+	id, err := a.sess.ShowHeadgear(ctx, on)
+	if err != nil {
+		return resultMsg{note: "set headgear not sent: " + err.Error(), bad: true}
+	}
+	st, err := a.sess.Result(ctx, id)
+	switch {
+	case err != nil:
+		return resultMsg{note: "set headgear: " + err.Error(), bad: true}
+	case st.State == model.IntentDenied:
+		if st.Reason == "unknown_intent" || st.Reason == "unsupported" {
+			return resultMsg{note: "this server does not support the show-headgear setting", bad: true}
+		}
+		return resultMsg{note: deniedWords(st), bad: true}
+	}
+	if on {
+		return resultMsg{note: "headgear is on: others see what you wear on your head"}
+	}
+	return resultMsg{note: "headgear is off: you look bare-headed to everyone; the item stays worn with its stats"}
 }

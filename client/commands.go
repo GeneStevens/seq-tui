@@ -49,6 +49,12 @@ func (s *Session) AutoRetaliate(ctx context.Context, on bool) (string, error) {
 	})
 }
 
+// ShowHeadgear sets the character's show-headgear setting (D237, SEQ-430): off
+// leaves the head slot out of its look for every viewer; the item stays worn.
+func (s *Session) ShowHeadgear(ctx context.Context, on bool) (string, error) {
+	return s.intent(ctx, "show_headgear", agentkit.ShowHeadgear(on))
+}
+
 // Afk flags the character AFK at once (D208, /afk); any other action clears it.
 func (s *Session) Afk(ctx context.Context) (string, error) {
 	return s.intent(ctx, "afk", func(i *pb.Intent) { i.Body = &pb.Intent_Afk{Afk: &pb.Afk{}} })

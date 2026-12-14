@@ -61,6 +61,8 @@ type Self struct {
 	Target         string
 	AutoAttack     bool
 	AutoRetaliate  bool // the auto-retaliate setting (D85), on by default
+	HideHeadgear   bool // the show-headgear setting (D237) is off: the head slot is left out of the look
+	HeadgearKnown  bool // the server has shown it knows the setting (a hide_headgear or a show_headgear_changed)
 	AFK            bool // the server's flag that nobody is deciding for the character (D208)
 	Hidden         bool // a game master hidden from the players (D211)
 	HasDestination bool
@@ -479,7 +481,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	}
 	m.Self = Self{
 		ID: e.GetId(), Name: e.GetName(), Level: e.GetLevel(), HP: e.GetHp(), MaxHP: e.GetMaxHp(), Dead: e.GetDead(),
-		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), AFK: e.GetAfk(), Hidden: e.GetHidden(),
+		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), HideHeadgear: self.GetHideHeadgear(), HeadgearKnown: self.GetHideHeadgear() || m.Self.HeadgearKnown, AFK: e.GetAfk(), Hidden: e.GetHidden(),
 		HasDestination: self.GetHasDestination(), Destination: clonePos(self.GetDestination()),
 		Stats: self.GetStats(), Inventory: slices.Clone(self.GetInventory()),
 		Ground: self.GetGround(), SpeedPct: self.GetSpeedPct(), EffectiveSpeedMmS: self.GetEffectiveSpeedMmS(),
@@ -692,6 +694,10 @@ func (m *Model) apply(e *pb.Event) {
 	case *pb.Event_AutoRetaliateChanged:
 		if a := b.AutoRetaliateChanged; a.GetActor() == m.Self.ID {
 			m.Self.AutoRetaliate = a.GetOn()
+		}
+	case *pb.Event_ShowHeadgearChanged:
+		if a := b.ShowHeadgearChanged; a.GetActor() == m.Self.ID {
+			m.Self.HideHeadgear, m.Self.HeadgearKnown = !a.GetOn(), true
 		}
 	case *pb.Event_AfkChanged:
 		a := b.AfkChanged
