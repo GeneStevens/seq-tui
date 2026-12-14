@@ -1,45 +1,45 @@
-┌─ Thornwick — Watch House Yard, at 103,40 m, north up ──────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│···············                             ###############     ###░                            ││ hale  Lv 6 Warrior          | 40 crowns│
-│···············                             ###############     ###░                            ││ HP 215/215 ########################### │
-│···············                             ###############     ###░                            ││ XP ###############---------- 62 to Lv 7│
-│·······$·······                             ###############     ###░                            ││ Atk off Ret ON | none                  │
-│···············                                                 ###░                            │└────────────────────────────────────────┘
-│···H···········                                                 ###░                            │┌─ Companion, melee ─────────────────────┐
-│································································###░                            ││ Watch Skirmisher  Lv 6                 │
-│···································································░                            ││ HP 128/128 ########################### │
-│····························································D······░                            ││ stance follow                          │
-│···································································░                            ││ following you                          │
-│···································································░                            ││ P call or send away   H stance         │
-│···············                                 @p              ###░                            ││ Y attack my target    U come here      │
-│···············          Q                       Q              ###░                            ││ J stop    Z drop the order             │
-│···············                         ###################     ###░                            │└────────────────────────────────────────┘
-│···············           !             ###################     ###░                            │┌─ Target ───────────────────────────────┐
-│···············                         ###################     ###░                            ││ no target (Tab to choose)              │
-│···············               B         ###################     ###░                            ││                                        │
-│                                        ###################     ###░                            ││                                        │
-│                        ##############  ###################     ###░                            │└────────────────────────────────────────┘
-│                        ##############  ###################     ###░                            │┌─ Nearby ───────────────────────────────┐
-│#    ############       ##############  ###################     ###░                            ││ ! Jory Fennick <Marlbridg… 20m W [new] │
-│#    ############       ##############  ###################     ###░                            ││ ! Tamsin Hale <Watch Gree… 43m W [new] │
-│#    ############       ##############                          ###░                            ││ +19 more                               │
+┌─ Thornwick — Watch House Yard, at 103,20 m, north up ──────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│··        ··············^$^··                 ########   ##░                                    ││ hale  Lv 6 Warrior          | 40 crowns│
+│··        ··^^^^·············                          ^ ##░                                    ││ HP 215/215 ########################### │
+│·············$·····Q··H··································##░                                    ││ MP 40/60 ###################---------- │
+│···································g·····················D·░                                    ││ XP #############------------ 83 to Lv 7│
+│···················!·······································░                                    ││ Atk off Ret ON | none                  │
+│··        ·······&····^^^^^^·                            ##░                                    │└────────────────────────────────────────┘
+│··        ··^^Q·······^^^····              ###########^  ##░                                    │┌─ Companion, melee ─────────────────────┐
+│··        ···················              ###########   ##░                                    ││ Watch Skirmisher  Lv 6                 │
+│·· #######···················              ###########   ##░                                    ││ HP 128/128 ########################### │
+│·· #######                        ####################   ##░                                    ││ stance follow                          │
+│·· #######   #########  #######   ####################   ##░                                    ││ following you                          │
+│·· #######   #########  #######   #########  Q  @p       ##░                                    ││ P call or send away   H stance         │
+│·· #######   #########  #######   #########              ##░                                    ││ Y attack my target    U come here      │
+│··  ^^       #########  #######   ########$  ########    ##░                                    ││ J stop    Z drop the order             │
+│··           #########  #######       B      ########^   ##░                                    │└────────────────────────────────────────┘
+│··           #########  #######    !         ########    ##░                                    │┌─ Target ───────────────────────────────┐
+│                                   Q     ^   ########    ##░                                    ││ no target (Tab to choose)              │
+│###########################################################░                                    ││                                        │
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                                    ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
-│                and bandits on the near roads, goblins farther out. Go carefully until you are seasoned. There is a larger task for those │
-│                the Watch can trust. Prove yourself first, and come and see me.                                                           │
+┌─ [Events: short · v: all]  Chat •6  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
+│                any use of you yet? When he trusts you, I might.                                                                          │
 │   16:04:03.2 You have earned a house companion                                                                                           │
 │ + 16:04:03.2 You hand in Break the Raiding Party: 100 experience, 40 crowns                                                              │
-│   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
-│                and bandits on the near roads, goblins farther out. Go carefully until you are seasoned. There is a larger task for those │
-│                the Watch can trust. Prove yourself first, and come and see me.                                                           │
+│   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
+│                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
+│                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │
+│                come back and tell me what they saw. Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had │
+│                any use of you yet? When he trusts you, I might.                                                                          │
 │   16:04:03.2 Your companion takes the role of melee                                                                                      │
 │   16:04:03.2 Your companion arrives at your side                                                                                         │
 │   16:04:03.2 Watch Skirmisher comes into view                                                                                            │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- G: talk to Captain Rhosyn Hartley <Watch Captain>                                                                                          
+ G: talk to Captain Rhoswen Hartley <Watch Captain>                                                                                         
  ONLINE | Watch House Yard, Thornwick | heard 0.4s ago | call the companion ok                                                ? help  q quit

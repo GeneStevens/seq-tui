@@ -117,7 +117,7 @@ func TestPlanLootAndDoorAreChosenFromWhereThePlanEnds(t *testing.T) {
 	m := load(t, "quick_turns.jsonl@round_drop", 0) // the drop has appeared
 	var d app.Draft
 	a := app.TurnKey("l", m, &d)
-	if a.Kind != app.PlanAdd || a.Step.Kind != app.Loot || a.Step.ID != "drop-inst-1.enc-1-shell-fragment" {
+	if a.Kind != app.PlanAdd || a.Step.Kind != app.Loot || a.Step.ID != "drop-inst-1.enc-1-shell-fragment@aria" {
 		t.Errorf("%+v", a.Step)
 	}
 	if a := app.TurnKey("e", m, &d); a.Kind != app.PlanAdd || a.Step.Kind != app.UseDoor || a.Step.ID != "gate-north" {

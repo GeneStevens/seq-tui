@@ -1,24 +1,24 @@
-┌─ Thornwick Downs — Thornwick Gate, at 6,225 m,… ─┐┌─ You ────────────────────┐
-│                      ░     Boars in the Ba… 91m ◥││ Hale  Lv 1 Warrior | 15cr│
-│                      ░                   ;       ││ HP 130/130 ############# │
-│                      ░     """""""""             ││ XP #####------ 20 to Lv 2│
-│                      ░·····                      ││ Atk off Ret ON | none    │
-│                      ░··@························│└──────────────────────────┘
-│                      ░···························│┌─ Target ─────────────────┐
-│                      ░         ··················││ no target (Tab to choose)│
-│                      ░     """"""""""""""""""""""││                          │
-│                      ░                           ││                          │
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m… ─┐┌─ You ────────────────────┐
+│                      ░  c  ▲ Boars in the Ba… 92m││ Hale  Lv 1 Warrior | 15cr│
+│                      ░  m      ####≈≈Q#·#Q#      ││ HP 130/130 ############# │
+│                      ░          Q;    ·◆·##      ││ MP 40/40 ############### │
+│                      ░^^              ·;·    ····││ XP #####------ 20 to Lv 2│
+│                      ░·D@························││ Atk off Ret ON | none    │
+│                      ░^^·····················    │└──────────────────────────┘
+│                      ░   """"""""""""            │┌─ Target ─────────────────┐
+│                      ░  m            c        c  ││ no target (Tab to choose)│
+│                      ░ mc                        ││                          │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •10  Party ─ [say] Thornwick Contract Boar… ─┐
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Boar… ─┐
 │                Thornwick Downs.                                              │
 │ + 16:04:03.2 You take the contract Boars in the Barley                       │
 │ + 16:04:03.2 Quest complete: First Steps: 20 experience                      │
 │   16:04:03.2 entered Thornwick Downs                                         │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- E: go through the Town Gate to the Thornwick                                   
- ONLINE | → Boars in the Barley, 92m NE | road: faster, 125% | use door ok      
+ Tab: target · F: attack                                                        
+ ONLINE | → Boars in the Barley, 93m NE | road: faster, 125% | use door ok      

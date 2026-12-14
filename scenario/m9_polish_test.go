@@ -97,22 +97,21 @@ func TestLogoutWithTheOKey(t *testing.T) {
 }
 
 // The Hollow Warren's camps, in the order the two walk them: the camp's id (its
-// mob is "mob-<id>-1") and where its mob stands, in millimetres. Every camp but
-// three is off the long gallery (y 70000) up a shaft, so the way to it is the
-// gallery to the shaft's x, then along the shaft.
+// mob is "mob-<id>-1") and where its mob stands, in millimetres, as the pack has
+// it (walkCamp finds the way over the Warren's ground).
 var warrenCamps = []struct {
 	id   string
 	x, y int64
 }{
-	{"diggers-c", 62000, 70000}, {"diggers-a", 30000, 105000}, {"diggers-b", 28000, 40000},
+	{"diggers-c", 66000, 70000}, {"diggers-a", 30000, 105000}, {"diggers-b", 28000, 40000},
 	{"scouts-a", 72000, 112000}, {"slingers-a", 72000, 124000}, {"scouts-b", 72000, 28000},
 	{"slingers-b", 96000, 50000},
 	{"cutthroats-a", 142000, 105000}, {"cutthroats-b", 142000, 35000},
-	{"shamans-a", 172000, 90000}, {"shamans-b", 180000, 45000},
-	{"brutes-a", 204000, 108000}, {"brutes-c", 224000, 70000}, {"brutes-b", 214000, 34000},
-	{"stalkers-a", 262000, 102000}, {"stalkers-b", 262000, 38000},
-	{"deep-shamans-a", 288000, 85000}, {"deep-shamans-b", 288000, 32000},
-	{"wardens-a", 312000, 104000}, {"wardens-b", 312000, 36000},
+	{"shamans-a", 172000, 90000}, {"shamans-b", 212000, 9000},
+	{"brutes-a", 204000, 108000}, {"brutes-c", 224000, 70000}, {"brutes-b", 212000, 44000},
+	{"stalkers-a", 260000, 112000}, {"stalkers-b", 256000, 26000},
+	{"deep-shamans-a", 274000, 108000}, {"deep-shamans-b", 284000, 26000},
+	{"wardens-a", 310000, 71000}, {"wardens-b", 316000, 69000},
 	{"chief", 340000, 70000},
 }
 
@@ -310,22 +309,18 @@ func killCamp(t *testing.T, w *scenario.World, id string, ann, bob *scenario.Pla
 	}
 }
 
-// walkCamp takes both to the camp: along the gallery to the shaft that leads to
-// it, then along the shaft to six metres short of the mob.
+// walkCamp takes both to the camp: along the Warren's ground, by the way the
+// pack's own floor allows (the mouth has a dog-leg, and the shafts and rooms
+// have rock in them), to within about six metres of the mob and in sight of it.
 func walkCamp(t *testing.T, w *scenario.World, from *[2]int64, camp struct {
 	id   string
 	x, y int64
 }, ann, bob *scenario.Player) {
 	t.Helper()
-	if from[1] != 70000 {
-		travel(t, w, [2]int64{from[0], 70000}, ann, bob) // back to the gallery
+	stop, legs := warrenStop(t, *from, [2]int64{camp.x, camp.y})
+	for _, leg := range legs {
+		travel(t, w, leg, ann, bob)
 	}
-	stop := [2]int64{camp.x - 6000, 70000}
-	if camp.y != 70000 {
-		travel(t, w, [2]int64{camp.x, 70000}, ann, bob)
-		stop = [2]int64{camp.x, camp.y + 6000*sign(70000-camp.y)}
-	}
-	travel(t, w, stop, ann, bob)
 	*from = stop
 }
 
@@ -407,13 +402,6 @@ func TestTwoAccountsClearTheWholeWarren(t *testing.T) {
 		}
 		overviewGolden(ann, "warren_full_cleared")
 	})
-}
-
-func sign(n int64) int64 {
-	if n < 0 {
-		return -1
-	}
-	return 1
 }
 
 // notYetCleared fails the scenario if the delve has ended: the server ends it

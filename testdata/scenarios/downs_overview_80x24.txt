@@ -1,16 +1,16 @@
 ┌─ Zone overview ──────────────────────────────────────────────────────────────┐
 │                            ░░░░░░░░░░░░░░░░░░░░░░░                           │
-│              Highfold Green░    ;#  ≈ · ;^^      ░                           │
-│          Highfold Sheepfold░ "  ·  "≈≈  ^;       ░                           │
-│          Highfold Wool Shed░" " ·;;v≈Highfold +3 ░                           │
-│            Barleycross Hall░   ··  "≈≈Goblin Hut ░Goblin Stockade +1         │
+│              Highfold Green░    ;Q  ≈ · ;^^      ░                           │
+│          Highfold Sheepfold░ "  ·  "≈≈   ;       ░                           │
+│            Barleycross Hall░" " ·;;v≈Highfold +4 ░                           │
+│         Barleycross Granary░   ··  "≈≈Goblin Hut ░Goblin Stockade +1         │
 │                Wickett Mill░ #Q◆  " ≈≈Ford Shrine░                           │
-│              Thornwick GateD·;·;···;==·;··^·····;░                           │
+│            Barleycross BarnD·;·;···;==·;··^·····;░                           │
 │          Fordwatch Stockade░    " ";;@Fordwatch ^░                           │
-│          South Greywood +27░     " ·≈ $Far Road" ░                           │
-│             South Farmstead░Eelmere·≈≈    "   "  ░                           │
-│           Eelmere Boat Shed░      ··≈≈≈          ░                           │
-│         Eelmere Stilt House░     ;";≈≈≈≈≈≈≈·     ░                           │
+│          South Greywood +24░     " ·≈ $Far Road" ░                           │
+│              Thornwick Gate░Eelmere·≈≈    "   "  ░                           │
+│             South Farmstead░      ··≈≈≈          ░                           │
+│         Eelmere Stilt House░     ;$;≈≈≈≈≈≈≈·     ░                           │
 │                            ░░░░░░░░░░░;░░░░░░░░░░░                           │
 │ Thornwick Downs, 420m by 450m, north up. You: 184m E, 200m N of the SW corne…│
 │ You       @ you                                                              │

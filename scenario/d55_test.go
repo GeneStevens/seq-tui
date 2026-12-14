@@ -229,8 +229,14 @@ func TestCompanionAndPartyManaAreShown(t *testing.T) {
 		if g := m.CompanionMember(); g == nil || most <= 0 || cur <= 0 || cur > most || g.MaxMana != most {
 			t.Fatalf("the healer recruit's mana is %d of %d (member %+v)", cur, most, g)
 		}
-		if m.Self.MaxMana != 0 {
-			t.Fatalf("a warrior has no mana: %d", m.Self.MaxMana)
+		// A warrior draws on endurance, a pool of its own (the class's resource since
+		// seq-world's endurance change), which the server sends as the same figure:
+		// the character's own pool is the pack's for the class at its level, not the
+		// companion's.
+		z, _ := content.Zone(scenario.Thornwick)
+		st, _, _, _ := core.ClassCharacter(z.Class("warrior"), *z.CharacterTemplate("warrior"), 5)
+		if st.MaxMana <= 0 || m.Self.MaxMana != int64(st.MaxMana) {
+			t.Fatalf("a level 5 warrior's endurance pool is %d; the pack gives %d", m.Self.MaxMana, st.MaxMana)
 		}
 	})
 	if s := p.Screen(140, 45); !strings.Contains(s, "MP ") {
@@ -253,7 +259,7 @@ func TestCompanionAndPartyManaAreShown(t *testing.T) {
 			t.Fatalf("the cleric's own mana: %d of %d", m.Self.Mana, m.Self.MaxMana)
 		}
 	})
-	if s := p.Screen(140, 45); strings.Count(s, "MP ") != 2 { // the warrior has none: the companion's and the party's
+	if s := p.Screen(140, 45); strings.Count(s, "MP ") != 3 { // the warrior's own endurance (shown as MP), the companion's and the party's
 		t.Fatalf("the panels show no mana for both helpers:\n%s", s)
 	}
 	p.Golden("party_mana")
@@ -295,8 +301,10 @@ func TestAllTheZonesMarkersAreOnTheMap(t *testing.T) {
 	s := p.Screen(140, 45)
 	// The Lookout is too small a place to be named at the widest zoom (D120);
 	// naming everything (Ctrl+A, as Alt) does.
+	// The Downs hold more people and places than they did, and at 140 columns the
+	// Lookout's label gives way to its neighbours'; a wider terminal has the room.
 	p.Press("ctrl+a")
-	if all := p.Screen(140, 45); !strings.Contains(all, "Goblin Lookout") {
+	if all := p.Screen(200, 50); !strings.Contains(all, "Goblin Lookout") {
 		t.Errorf("the overview does not name the Goblin Lookout:\n%s", all)
 	}
 	p.Press("ctrl+a")

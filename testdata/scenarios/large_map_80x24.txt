@@ -3,21 +3,21 @@
 │         Warriors' Hall░The Tannery#North Wall#####   #░Druids' Hall          │
 │         Trainers' Lane░# ·!····T···T···T···T····T····#░                      │
 │                       ░######··      ··· The Gatehouse░                      │
-│                       ░######··   ·········      #####░                      │
-│                       ░######$·   ·$···H$··  East Gate░Gatehouse Way         │
-│              West Wall░######Q········@····g········D·░East Wall             │
-│           Tanner's Row░######$·   ··Q&····· $   ##Q###░Watch House Yard      │
-│                       ░######··####········ #B########░                      │
-│            The Armoury░######··#Thornwick +10#########░                      │
-│                       ░######··    ####The Watch House░The Chandlery         │
-│             South Wall░#     ··    #The Counting House░                      │
+│                       ░######··   ·····^···      #####░                      │
+│                       ░######$·   ·$^·QH$^·  East Gate░Gatehouse Way         │
+│              West Wall░######Q········@····g·········D░East Wall             │
+│           Tanner's Row░######$·   ·^Q&·^^^·     ######░                      │
+│                       ░######··####········ ##########░                      │
+│            The Armoury░######··#Thornwick +11###Q#Q###░Watch House Yard      │
+│                       ░######·· The Watch House$#### #░                      │
+│                       ░#     ··  South Wall $B ^#### #░The Chandlery         │
 │                       ░░░░░░░░░░░░░░░░░░░░░░░░░░ Thornwick · South Wall      │
 │ Thornwick, 120m by 90m, north up. You: 60m E, 45m N of the SW corner.        │
 │ You       @ you                                                              │
 │ People    T trainer  $ vendor  B banker  H binder  g guard  Q quest person   │
 │           & board  D door                                                    │
 │ Quest     ! new                                                              │
-│ Ground    # building  · road  ░ zone edge                                    │
+│ Ground    # building  ^ rock  · road  ░ zone edge                            │
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all ·…│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      

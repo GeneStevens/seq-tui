@@ -14,7 +14,7 @@ require (
 	ergo.services/application/observer v0.3.1 // indirect
 	ergo.services/ergo v1.999.330 // indirect
 	ergo.services/meta/sse v0.3.1 // indirect
-	github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd // indirect
+	github.com/GeneStevens/seq-world v0.0.0-20261214063149-4d1caa1ea1bc // indirect
 	github.com/charmbracelet/ultraviolet v0.0.0-20261008173134-6b8d4baf91b4 // indirect
 	github.com/charmbracelet/x/ansi v0.11.9 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect

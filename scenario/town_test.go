@@ -434,6 +434,7 @@ func TestThornwickHarvestRaidAnnouncedAndJoined(t *testing.T) {
 		Zones:    scenario.Town,
 		Accounts: []testserver.Account{{Name: "ann", Home: scenario.Downs, Classed: map[string]string{"hale": "warrior"}}},
 		Zone: func(space string, z *core.Zone) {
+			z.Spawns = nil // only the raiders: a Downs wolf by the raiders' road drew the character into a fight of its own (found on the world of 2026-12-14)
 			for i := range z.WorldEvents {
 				z.WorldEvents[i].EveryMs, z.WorldEvents[i].OffsetMs = 20_000, 0 // the raid begins 20 s in, not an hour and a half
 			}
@@ -457,7 +458,7 @@ func TestThornwickHarvestRaidAnnouncedAndJoined(t *testing.T) {
 	w.Advance(21 * time.Second)
 	p.Model(func(m *model.Model) {
 		e := m.WorldEvents["harvest-raid"]
-		if e == nil || !e.Active || e.Kind != "started" || e.Name != "Harvest Raid" || !strings.Contains(e.Text, "Defend the farms") || !hasLog(m, "world_event", "Goblins pour out of the east") {
+		if e == nil || !e.Active || e.Kind != "started" || e.Name != "Harvest Raid" || !strings.Contains(e.Text, "Defend the farms") || !hasLog(m, "world_event", "Goblins are coming out of the east") {
 			t.Fatalf("the announcement: %+v", e)
 		}
 	})
@@ -519,17 +520,17 @@ func TestThornwickARareComesIntoView(t *testing.T) {
 	}
 }
 
-// A trainer is not in view from 25 m; walking up to it, it appears by event
+// A trainer is not in view from 36 m (Thornwick's view radius is 35 m); walking up to it, it appears by event
 // (npc_appeared) in Nearby and the log, and the traders' list greys it out as too
 // far until the character stands within its reach, which is the NPC's own.
 func TestThornwickATrainerAppearsAsYouWalkUp(t *testing.T) {
 	w := scenario.New(t, testserver.Options{Zones: scenario.Town, Accounts: []testserver.Account{{Name: "ann", Classed: map[string]string{"hale": "warrior"}}}})
 	w.Fixture("thornwick_trainer.jsonl")
-	w.Place("ann", "hale", 28000, 50000)
+	w.Place("ann", "hale", 28000, 40000)
 	p := w.Login("ann", "hale")
 	p.Model(func(m *model.Model) {
 		if m.NPC("trainer-warrior") != nil {
-			t.Fatalf("the trainer, 25 m off, is in view already: %v", m.NPCs)
+			t.Fatalf("the trainer, 36 m off, is in view already: %v", m.NPCs)
 		}
 	})
 	p.Golden("trainer_out_of_view")

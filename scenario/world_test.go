@@ -167,7 +167,9 @@ func TestWarrenWalkTheTunnelsToTheDen(t *testing.T) {
 	p := w.Login("ann", "hale")
 	onGround(t, p, model.Floor)
 	p.Golden("warren_mouth")
-	walkVia(t, w, p, [2]int64{60000, 70000})
+	// The mouth has a dog-leg now (the Midden's two rock spurs): the way to the
+	// gallery is the one the pack's ground allows.
+	walkWarren(t, w, p, [2]int64{60000, 70000})
 	p.Golden("warren_tunnels")
 
 	// Rock is not walked into: the gallery is 8 m wide.
@@ -180,7 +182,7 @@ func TestWarrenWalkTheTunnelsToTheDen(t *testing.T) {
 			t.Fatalf("the character walked into the rock: %v", m.Self.Pos)
 		}
 	})
-	walkVia(t, w, p, [2]int64{60000, 70000}, [2]int64{120000, 70000}, [2]int64{130000, 70000})
+	walkWarren(t, w, p, [2]int64{132000, 70000}) // the walk stops within 3 m of the point: past x 129 m
 	p.Model(func(m *model.Model) {
 		if m.Self.Pos.GetX() < 128000 {
 			t.Fatalf("the den was not reached: %v", m.Self.Pos)

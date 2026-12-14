@@ -1,14 +1,14 @@
-┌─ Thornwick Downs, at 43,242 m, north up ─────────┐┌─ You: in combat ─────────┐
-│      ░                             ····          ││ hale  Lv 1 Warrior  | 0cr│
-│      ░                 #####       ····          ││ HP 126/130 ############- │
-│      ░                 ##### ≈≈≈####··#####      ││ XP ----------- 40 to Lv 2│
-│      ░                 ##### ≈≈≈####··#####      ││ Atk ON Ret ON | Meadow W…│
-│      ░                 M@Q       Q ··◆·#####     ││ Attacked by Meadow Wolf  │
-│      ░                   ;         ····#####     │└──────────────────────────┘
-│      ░     """""""""               ··;·""""""""""│┌─ Target ─────────────────┐
-│      ░·····                        ····  ········││ M Meadow Wolf  Lv 1      │
-│      ░··D········································││ HP 26/45 #####---- 2m W  │
-└──────────────────────────────────────────────────┘└──────────────────────────┘
+┌─ Thornwick Downs — Mill Field, at 43,242 m, no… ─┐┌─ You: in combat ─────────┐
+│              ░                ···    c       """"││ hale  Lv 1 Warrior  | 0cr│
+│              ░                ···            """"││ HP 126/130 ############- │
+│              ░  c      ####≈≈##·###      c    ""c││ MP 40/40 ############### │
+│              ░         ####≈≈Q#·#Q#           """││ XP ----------- 40 to Lv 2│
+│              ░         M@;    ·◆·##            " ││ Atk ON Ret ON | Meadow W…│
+│              ░^^              ·;·    ············││ Attacked by Meadow Wolf  │
+│              ░·D······························c··│└──────────────────────────┘
+│              ░^^·····················            │                            
+│              ░   """"""""""""                   c│                            
+└──────────────────────────────────────────────────┘                            
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt ready       2 Bash ready       3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
@@ -18,7 +18,7 @@
 │ < 16:04:03.2 Meadow Wolf hits you for 1                                      │
 │   16:04:03.2 You hit Meadow Wolf for 10                                      │
 │ < 16:04:03.2 Meadow Wolf hits you for 4                                      │
-│   16:04:03.2 You hit Meadow Wolf for 9                                       │
+│   16:04:03.2 You hit Meadow Wolf for 14                                      │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  G: talk to Hew Wickett <Miller>  ·  F: stop attacking · Esc: clear the target  
- ONLINE | Thornwick Downs | heard N.Ns ago                        ? help  q quit
+ ONLINE | Mill Field, Thornwick Downs | heard N.Ns ago            ? help  q quit

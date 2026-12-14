@@ -1,40 +1,40 @@
 ┌─ Thornwick — East Gate, at 113,45 m, north up ─────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│                                ###############     ###░                                        ││ Hale  Lv 1 Warrior           | 0 crowns│
-│                                ###############     ###░                                        ││ HP 130/130 ########################### │
-│                                ###############     ###░                                        ││ XP ------------------------- 40 to Lv 2│
-│···                             ###############     ###░                                        ││ Atk off Ret ON | none                  │
-│···                             ###############     ###░                                        │└────────────────────────────────────────┘
-│···                             ###############     ###░                                        │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│···                             ###############     ###░                                        ││ First Steps                            │
-│···                                                 ###░                                        ││ Step 1 of 4                            │
-│···                                                 ###░                                        ││ Speak to Tamsin Hale, the Watch        │
-│····················································###░                                        ││ Greeter, here in Hawthorn Square.      │
-│·······················································░                                        │└────────────────────────────────────────┘
-│··········································g·····@······░                                        │┌─ Target ───────────────────────────────┐
-│◄ Tamsin 53m···········································░                                        ││ no target (Tab to choose)              │
-│·······················································░                                        ││                                        │
-│···                                                 ###░                                        ││                                        │
-│···          Q                       Q              ###░                                        │└────────────────────────────────────────┘
-│···                         ###################     ###░                                        │┌─ Contracts (K) ────────────────────────┐
-│···           $             ###################     ###░                                        ││ Wolves at Wickett Mill             0/4 │
-│···                         ###################     ###░                                        │└────────────────────────────────────────┘
-│···               B         ###################     ###░                                        │┌─ Nearby ───────────────────────────────┐
-│                            ###################     ###░                                        ││ ! Tamsin Hale <Watch G… 54m W [step 1] │
-│            ##############  ###################     ###░                                        ││ & Thornwick Contract Board 58m W [new] │
-│            ##############  ###################     ###░                                        ││ +19 more                               │
+│ ########  #########  ########  #########         ##░                                           ││ Hale  Lv 1 Warrior           | 0 crowns│
+│···············································   ##░                                           ││ HP 130/130 ########################### │
+│·····T·········T··········T·········T··········   ##░                                           ││ MP 40/40 ############################# │
+│···············································   ##░                                           ││ XP ------------------------- 40 to Lv 2│
+│           ····                        ########   ##░                                           ││ Atk off Ret ON | none                  │
+│           ····                        ########   ##░                                           │└────────────────────────────────────────┘
+│           ····                        ########   ##░                                           │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│   ·············^^^^··                 ########   ##░                                           ││ First Steps                            │
+│   ··············^$^··                 ########   ##░                                           ││ Step 1 of 4                            │
+│   ··^^^^·············                          ^ ##░                                           ││ Speak to Tamsin Hale, the Watch        │
+│······$·····Q··H··································##░                                           ││ Greeter, here in Hawthorn Square.      │
+│············································g···@·D·░                                           │└────────────────────────────────────────┘
+│············!·······································░                                           │┌─ Target ───────────────────────────────┐
+│   ·······&····^^^^^^·                            ##░                                           ││ no target (Tab to choose)              │
+│   ··^^Q·······^^^····              ###########^  ##░                                           ││                                        │
+│   ···················              ###########   ##░                                           ││                                        │
+│###···················              ###########   ##░                                           │└────────────────────────────────────────┘
+│###                        ####################   ##░                                           │┌─ Nearby ───────────────────────────────┐
+│###   #########  #######   ####################   ##░                                           ││ ! Tamsin Hale <Watch G… 54m W [step 1] │
+│###   #########  #######   #########  Q  Q        ##░                                           ││ & Thornwick Contract Board 58m W [new] │
+│###   #########  #######   #########              ##░                                           ││ D East Gate                       4m E │
+│      #########  #######   ########$  ########    ##░                                           ││ g Town Guard <Thornwick Watch>    5m W │
+│      #########  #######       B      ########^   ##░                                           ││ +21 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Hunts, hauls and scouting: every job is paid in crowns and… ─┐
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
 │ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
 │                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

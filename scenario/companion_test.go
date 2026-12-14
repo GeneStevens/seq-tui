@@ -16,8 +16,8 @@ import (
 // The scenarios of the house companion and a second character on a stance
 // (SEQ-049, D35, D42, D46): each presses its own keys.
 
-// captainAt is a metre west of Captain Rhosyn Hartley, who stands at (104, 50) m.
-const captainX, captainY = 103000, 40000
+// captainAt is a metre west of Captain Rhoswen Hartley, who stands at (104, 20) m.
+const captainX, captainY = 103000, 20000
 
 // levelUp makes the character a warrior of the level, knowing what the class
 // knows at level 1 (as the other scenarios do), with a full set of hit points.
@@ -57,7 +57,7 @@ func TestCompanionQuestFirstStepFromTheCaptain(t *testing.T) {
 	w.Srv.Give("hale", levelUp(6, nil))
 	p := w.Login("ann", "hale")
 	p.Press("g")
-	notice(t, p, "talk to Captain Rhosyn Hartley ok", false)
+	notice(t, p, "talk to Captain Rhoswen Hartley ok", false)
 	p.Model(func(m *model.Model) {
 		d := m.Said("captain")
 		if d == nil || len(d.Options) != 3 || d.Options[0].GetAction() != "companion_role" || d.Options[1].GetAction() != "contract_accept" {
@@ -186,6 +186,22 @@ func companionActs(m *model.Model) int {
 	return n
 }
 
+// tabTo presses Tab until the mob is the target. The Downs have more camps than
+// they did, so the nearest mob to a character beside the tuskers' camp is not
+// always that camp's.
+func tabTo(t *testing.T, p *scenario.Player, mob string) {
+	t.Helper()
+	for range 8 {
+		p.Press("tab")
+		got := ""
+		p.Model(func(m *model.Model) { got = m.Self.Target })
+		if got == mob {
+			return
+		}
+	}
+	t.Fatalf("Tab did not reach %s", mob)
+}
+
 // advanceUntil runs the game clock in steps of step, up to limit of them, until
 // done holds.
 func advanceUntil(t *testing.T, w *scenario.World, p *scenario.Player, what string, step time.Duration, limit int, done func(*model.Model) bool) {
@@ -226,7 +242,7 @@ func TestCompanionAssistsThenIsOverridden(t *testing.T) {
 			t.Fatalf("after H: %v", m.Companion())
 		}
 	})
-	p.Press("tab")
+	tabTo(t, p, "mob-bramble-tuskers-a-1")
 	walk(w, p, "right", 2)
 	p.Press("f")
 	advanceUntil(t, w, p, "the companion to join the fight", 2*time.Second, 40, func(m *model.Model) bool { return companionActs(m) > 0 })
@@ -419,7 +435,7 @@ func TestSecondCharacterOnGuard(t *testing.T) {
 	notice(t, p, "second character: stance guard", false)
 
 	// Hale walks up to a tusker and swings; Bram, on guard, fights what strikes Hale.
-	p.Press("tab")
+	tabTo(t, p, "mob-bramble-tuskers-a-1")
 	walk(w, p, "right", 2)
 	p.Press("f")
 	advanceUntil(t, w, p, "the second character to fight", time.Second, 60, func(m *model.Model) bool {

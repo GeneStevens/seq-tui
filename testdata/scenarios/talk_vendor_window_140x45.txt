@@ -1,23 +1,23 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Hilda Brasswick <Armourer>, 2m N away. You have 200 crowns.                                    ││ hale  Lv 3 Warrior         | 200 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ XP ------------------------- 90 to Lv 4│
-│> ▲ Tanned Cap Common                       24 │  (nothing)                                     ││ Atk off | none                         │
-│  ▲ Ringed Cap Common                       60 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  ▲ Studded Cap Common                     100 │                                                │└────────────────────────────────────────┘
-│  ▲ Tanned Jerkin Common                    60 │                                                │┌─ Your character (C: tab) ──────────────┐
-│  ▲ Ringed Jerkin Common                   100 │                                                ││ [Gear]  Bags   Stats                   │
-│  ▲ Studded Jerkin Common                  120 │                                                ││ Head      -                            │
-│  ▲ Tanned Leggings Common                  48 │                                                ││ Chest     -                            │
-│  ▲ Ringed Leggings Common                 100 │                                                ││ Legs      -                            │
-│  ▲ Studded Leggings Common                110 │                                                ││ Hands     -                            │
-│  ▲ Tanned Gloves Common                    24 │                                                ││ Feet      -                            │
-│  ▲ Ringed Gloves Common                    60 │                                                ││ Ring 1    -                            │
-│  ▲ Studded Gloves Common                  100 │                                                ││ Ring 2    -                            │
-│  ▲ Tanned Boots Common                     30 │                                                ││ Neck      -                            │
-│  ▲ Ringed Boots Common                     75 │                                                ││ Main hand -                            │
-│  ▲ Studded Boots Common                   100 │                                                ││ Off hand  -                            │
-│  ▲ Oak Buckler Common                      42 │                                                ││                                        │
+│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ MP 40/48 ########################----- │
+│> ▲ Tanned Cap Common                       24 │  (nothing)                                     ││ XP ------------------------- 90 to Lv 4│
+│  ▲ Ringed Cap Common                       60 │                                                ││ Atk off | none                         │
+│  ▲ Studded Cap Common                     100 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  ▲ Tanned Jerkin Common                    60 │                                                │└────────────────────────────────────────┘
+│  ▲ Ringed Jerkin Common                   100 │                                                │┌─ Your character (C: tab) ──────────────┐
+│  ▲ Studded Jerkin Common                  120 │                                                ││ [Gear]  Bags   Stats                   │
+│  ▲ Tanned Leggings Common                  48 │                                                ││ Head      -                            │
+│  ▲ Ringed Leggings Common                 100 │                                                ││ Chest     -                            │
+│  ▲ Studded Leggings Common                110 │                                                ││ Legs      -                            │
+│  ▲ Tanned Gloves Common                    24 │                                                ││ Hands     -                            │
+│  ▲ Ringed Gloves Common                    60 │                                                ││ Feet      -                            │
+│  ▲ Studded Gloves Common                  100 │                                                ││ Ring 1    -                            │
+│  ▲ Tanned Boots Common                     30 │                                                ││ Ring 2    -                            │
+│  ▲ Ringed Boots Common                     75 │                                                ││ Neck      -                            │
+│  ▲ Studded Boots Common                   100 │                                                ││ Main hand Worn Short Sword             │
+│  ▲ Oak Buckler Common                      42 │                                                ││ Off hand  -                            │
 │  ▲ Iron-Rimmed Shield Common              100 │                                                ││                                        │
 │  ▲ Bossed Shield Common                   100 │                                                ││                                        │
 │  ▲ Linen Hood Common                       24 │                                                ││                                        │
@@ -29,11 +29,11 @@
 │ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││                                        │
 │ The answer is on the status line; every denial says why.                                       ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Hilda Brasswick: The banded work is dearer than it was last month. Iron is short, an… ─┐
-│   16:04:03.2 Hilda Brasswick says: Hide for the brawlers, linen and wool for the casters. All sewn on Tanner's Row. Armour is cheaper    │
-│                than a healer's patience. The banded work is dearer than it was last month. Iron is short, and so is the Watch's purse.   │
-│                Pay or wait.                                                                                                              │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Hilda Brasswick: Banded? That's dearer than last month. Iron's short, and so is the … ─┐
+│   16:04:03.2 Hilda Brasswick says: Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for all that  │
+│                arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your fingers on the seams. Banded? That's dearer │
+│                than last month. Iron's short, and so is the Watch's purse, seeing as they owe me two months already and still come in    │
+│                here wanting more! Pay now or wait, it's all one to me.                                                                   │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

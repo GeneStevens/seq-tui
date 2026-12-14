@@ -1,44 +1,44 @@
 ┌─ Thornwick — Hawthorn Square, at 60,45 m, north up ────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│◤ Gorran 52m·····                            ·······                                          ##││ Hale  Lv 1 Warrior           | 0 crowns│
-│#####  ··········                            ·······                                          ##││ HP 130/130 ########################### │
-│#####  ··········                            ·······                                          ##││ XP ------------------------- 40 to Lv 2│
-│#####  ··········               ·································                             ##││ Atk off Ret ON | none                  │
-│#####  ··········               ·································                             ##│└────────────────────────────────────────┘
-│#####  ··········               ·································                             ##│┌─ Quest chain (Ctrl+K) ─────────────────┐
-│#####  ····$·····               ·························$·······                             ##││ First Steps                            │
-│#####  ··········               ·································                               ││ Step 2 of 4                            │
-│#####  ··········               ·····$···············H···········                               ││ Speak to your class trainer on         │
-│#####  ··········               ································································││ Trainers' Lane, by the north wall      │
-│#####  ·························································································││ (warriors at the west end, druids at   │
-│#####  ·········································@······················g························││ the east), for your first lesson.      │
-│#####  ····Q····································g···············································│└────────────────────────────────────────┘
-│#####  ·························································································│┌─ Target ───────────────────────────────┐
-│#####  ··········               ···········&·····················                               ││ no target (Tab to choose)              │
-│       ··········               ·································          Q                    ││                                        │
-│#####  ··········               ·······Q·························                         ######││                                        │
-│#####  ····$·····               ·································           $             ######│└────────────────────────────────────────┘
-│#####  ··········               ·································                         ######│┌─ Nearby ───────────────────────────────┐
-│#####  ·········· ############  ·································               B         ######││ & Thornwick Contract Board 6m SW [new] │
-│#####  ·········· ############                                                            ######││ ! Gorran Stoutarm      53m NW [step 2] │
-│#####  ·········· ############                                            ##############  ######││ g Tamsin Hale <Watch Greeter>     2m S │
-│#####  ·········· ############                                            ##############  ######││ +18 more                               │
+│         ░##    ########  #########  ########  #########  ########  #########         ##░       ││ Hale  Lv 1 Warrior           | 0 crowns│
+│         ░##    ···································································   ##░       ││ HP 130/130 ########################### │
+│         ░##    ····!·········T··········T·········T··········T·········T··········   ##░       ││ MP 40/40 ############################# │
+│         ░##    ···································································   ##░       ││ XP ------------------------- 40 to Lv 2│
+│         ░##  ########## ······                ····                        ########   ##░       ││ Atk off Ret ON | none                  │
+│         ░##^^########## ······                ····                        ########   ##░       │└────────────────────────────────────────┘
+│         ░##  ########## ······                ····                        ########   ##░       │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│         ░##^^########## ······        ·············^^^^··                 ########   ##░       ││ First Steps                            │
+│         ░##  ########## ··$···        ··············^$^··                 ########   ##░       ││ Step 2 of 4                            │
+│         ░##^^########## ······        ··^^^^·············                          ^ ##░       ││ Speak to your class trainer on         │
+│         ░##  ########## ·················$·····Q··H··································##░       ││ Trainers' Lane, by the north wall      │
+│         ░##^^########## ·······················@············g························D·░       ││ (warriors at the west end, druids at   │
+│         ░##^^########## ··Q····················g·······································░       ││ the east), for your first lesson.      │
+│         ░##  ########## ······        ·······&····^^^^^^·                            ##░       │└────────────────────────────────────────┘
+│         ░##  ########## ······        ··^^Q·······^^^····              ###########^  ##░       │┌─ Target ───────────────────────────────┐
+│         ░##  ########## ··$···        ···················              ###########   ##░       ││ no target (Tab to choose)              │
+│         ░##  ########## ······ #######···················              ###########   ##░       ││                                        │
+│         ░##  ########## ······ #######                        ####################   ##░       ││                                        │
+│         ░##  ########## ······ #######   #########  #######   ####################   ##░       │└────────────────────────────────────────┘
+│         ░##  ########## ······ #######   #########  #######   #########  Q  Q        ##░       │┌─ Nearby ───────────────────────────────┐
+│         ░##  ########## ······ #######   #########  #######   #########              ##░       ││ & Thornwick Contract Board 6m SW [new] │
+│         ░##  ########## ······  ^^       #########  #######   ########$  ########    ##░       ││ ! Gorran Stoutarm      53m NW [step 2] │
+│         ░##  ########## ······           #########  #######       B      ########^   ##░       ││ +22 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Tamsin Hale: Speak to your class trainer on Trainers' Lane, by the north wall (warri… ─┐
+┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Tamsin Hale: Speak to your class trainer on Trainers' Lane, by the north wall (warri… ─┐
 │ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
 │                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Tamsin Hale says: Welcome to Thornwick, friend. Hawthorn Square is the heart of the town, and the Watch keeps it. The       │
-│                trainers keep their halls along Trainers' Lane, one for every craft. The contract board stands here in the square, and the│
-│                east gate leads out to the Downs. Captain Hartley is in the watch-house, if you want the Watch's work.                    │
+│   16:04:03.2 Tamsin Hale says: Oh, hello! Welcome to Thornwick! This is Hawthorn Square, right at the heart of town, and the Watch keeps │
+│                it — well, I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down     │
+│                there leads out to the Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall│
+│                for every craft along Trainers' Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short│
+│                with everybody, so don't mind it. Oh, and once you've found your feet out on the Downs, will you come back and see me? I  │
+│                might have a favour to ask. It's a family one.                                                                            │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
 │                druids at the east), for your first lesson.                                                                               │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  G: talk to Tamsin Hale <Watch Greeter>                                                                                                     

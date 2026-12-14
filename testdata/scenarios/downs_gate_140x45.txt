@@ -1,45 +1,45 @@
-┌─ Thornwick Downs — Thornwick Gate, at 6,225 m, north up ───────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│                                         ░                                                  Q   ││ Hale  Lv 1 Warrior           | 0 crowns│
-│                                         ░                                                   ;  ││ HP 130/130 ########################### │
-│                                         ░                                                      ││ XP ------------------------- 40 to Lv 2│
-│                                         ░               """"""""""""""""""""""                 ││ Atk off Ret ON | none                  │
-│                                         ░               """"""""""""""""""""""                 │└────────────────────────────────────────┘
-│                                         ░                                                      │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│                                         ░                                                      ││ First Steps                            │
-│                                         ░                                                      ││ Step 1 of 4                            │
-│                                         ░···································                   ││ Speak to Tamsin Hale, the Watch        │
-│                                         ░······················································││ Greeter, here in Hawthorn Square.      │
-│                                         ░······················································││ This step is in another zone:          │
-│                                         ░······@···············································││   Thornwick.                           │
-│                                         ░······················································││ Take the Town Gate: 0m here of you.    │
-│                                         ░······················································│└────────────────────────────────────────┘
-│                                         ░          ············································│┌─ Target ───────────────────────────────┐
-│                                         ░                                                      ││ no target (Tab to choose)              │
-│                                         ░                                                      ││                                        │
-│                                         ░               """""""""""""""""""""""""""""""""""""""││                                        │
-│                                         ░               """""""""""""""""""""""""""""""""""""""│└────────────────────────────────────────┘
-│                                         ░                                                      │┌─ Nearby ───────────────────────────────┐
-│                                         ░                                                      ││ D Town Gate        0m here [next door] │
-│                                         ░                                                      ││ Q Hew Wickett <Miller>          42m NE │
-│                                         ░                                                      ││ +27 more                               │
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m, north up ──────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│                                       ░                                           ······       ││ Hale  Lv 1 Warrior           | 0 crowns│
+│                                       ░      cm                 ########≈≈≈≈≈≈####·····######  ││ HP 130/130 ########################### │
+│                                       ░                         ########≈≈≈≈≈≈####·····######  ││ MP 40/40 ############################# │
+│                                       ░                         ########≈≈≈≈≈≈####·····######  ││ XP ------------------------- 40 to Lv 2│
+│                                       ░                         ########≈≈≈≈≈≈ Q  ·····##Q###  ││ Atk off Ret ON | none                  │
+│                                       ░                            Q              ··◆·· ###### │└────────────────────────────────────────┘
+│                                       ░                             ;             ····· ###### │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│                                       ░        """""""""""""                      ··;·· """""""││ First Steps                            │
+│                                       ░                                           ·····        ││ Step 1 of 4                            │
+│                                       ░  ^^                                       ·····        ││ Speak to Tamsin Hale, the Watch        │
+│                                       ░························································││ Greeter, here in Hawthorn Square.      │
+│                                       ░···D····@···············································││ This step is in another zone:          │
+│                                       ░························································││   Thornwick.                           │
+│                                       ░··^^····················································││ Take the Town Gate: 7m W of you.       │
+│                                       ░  ^^                                                    │└────────────────────────────────────────┘
+│                                       ░        """""""""""""""""""""""""""""""                 │┌─ Target ───────────────────────────────┐
+│                                       ░                                                        ││ no target (Tab to choose)              │
+│                                       ░                                                        ││                                        │
+│                                       ░                                                        ││                                        │
+│                                       ░                                       c                ││                                        │
+│                                       ░      m  m                                              ││                                        │
+│                                       ░                                                        ││                                        │
+│                                       ░                                                        ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Hunts, hauls and scouting: every job is paid in crowns and… ─┐
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
 │ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
 │                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
 │   16:04:03.2 entered Thornwick Downs                                                                                                     │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
-│                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- E: go through the Town Gate to the Thornwick                                                                                               
- ONLINE | First Steps 1/4 | → Go to Thornwick (Thornwick), 0m here | road: faster, 125% | heard N.Ns ago | use door ok        ? help  q quit
+ Tab: target · F: attack                                                                                                                    
+ ONLINE | First Steps 1/4 | → Go to Thornwick (Thornwick), 7m W | road: faster, 125% | heard N.Ns ago | use door ok           ? help  q quit

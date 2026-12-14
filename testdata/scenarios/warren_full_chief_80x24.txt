@@ -1,24 +1,24 @@
-┌─ Hollow Warren (Warren Venture Delve), at 334,… ─┐┌─ You: in combat ─────────┐
-│...........# #.......................░            ││ hale  Lv 12 (max… | 331cr│
-│...........# #.......................░            ││ HP 917/917 ############# │
-│...........# #.......................░            ││ XP ############# 1772 max│
-│###....#######.......................░            ││ Atk ON Ret ON | Warren C…│
-│.........................@M..........░            ││ Attacked by Warren Chief │
-│.....#.........#.....................░            │└──────────────────────────┘
-│###....#######.......................░            │┌─ Instance ───────────────┐
-│  #....#     #.......................░            ││ Warren Venture Delve     │
-│  #....#     #.......................░            ││ 2 players                │
+┌─ Hollow Warren (Warren Venture Delve) — Chief'… ─┐┌─ You ────────────────────┐
+│..........#..#..........##......#..#░             ││ hale  Lv 12 (max… | 468cr│
+│...................................#░             ││ HP 916/917 ############- │
+│##..................................░             ││ MP 84/84 ############### │
+│#........................p.......##.░             ││ XP ############# 2238 max│
+│....##........#..........@..........░             ││ Atk off Ret ON | none    │
+│##...######.........................░             │└──────────────────────────┘
+│ #....#   #.........................░             │┌─ Instance ───────────────┐
+│####..#######......#################░             ││ Warren Venture Delve     │
+│......##..# #......#                ░             ││ 2 players                │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
-│ 1 Taunt ready       2 Bash ready       3 -                4 -                │
+│ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
-│ You: none   |   Warren Chief: chief-pack-cry 17s                             │
+│ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 You hit Warren Chief for 108                                    │
-│   16:04:03.2 Bram hits Warren Chief for 111                                  │
-│   16:04:03.2 Warren Chief began attacking hale                               │
-│ < 16:04:03.2 Warren Chief hits you for 9                                     │
+│                Chief (1 in all).                                             │
+│   16:04:03.2 267 crowns crumbles away                                        │
+│ + 16:04:03.2 bram took 134 crowns                                            │
+│ + 16:04:03.2 You find 133 crowns (your share of 267)                         │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- F: stop attacking · Esc: clear the target                                      
- ONLINE | Hollow Warren (Warren Venture Delve) | heard N.Ns ago | loot ok ? help
+ L: loot all 2 drops                                                            
+ ONLINE | heard N.Ns ago | loot ok                                ? help  q quit

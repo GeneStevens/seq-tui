@@ -1,21 +1,22 @@
 ┌─ Talking ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│ Captain Rhosyn Hartley <Watch Captain>, 1m SE of you                                           ││ hale  Lv 6 Warrior           | 0 crowns│
+│ Captain Rhoswen Hartley <Watch Captain>, 1m E of you                                           ││ hale  Lv 6 Warrior           | 0 crowns│
 │                                                                                                ││ HP 215/215 ########################### │
-│ “Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter.”     ││ XP ------------------------ 162 to Lv 7│
-│ “Wolves and bandits on the near roads, goblins farther out. Go carefully until you are         ││ Atk off | none                         │
-│ seasoned.”                                                                                     ││ Auto-retaliate: ON  (Ctrl+R)           │
-│ “There is a larger task for those the Watch can trust. Prove yourself first, and come and see  │└────────────────────────────────────────┘
-│ me.”                                                                                           │┌─ Your character (C: tab) ──────────────┐
-│                                                                                                ││ [Gear]  Bags   Stats                   │
-│ What they can do for you:                                                                      ││ Head      -                            │
-│ > 1  Choose your recruit's role                                                                ││ Chest     -                            │
-│   2  Take a contract                                                                           ││ Legs      -                            │
-│   3  Turn in a contract                                                                        ││ Hands     -                            │
-│                                                                                                ││ Feet      -                            │
+│ “Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  ││ MP 40/60 ###################---------- │
+│ with wolves and bandits on the near roads and goblins farther out, so go carefully until       ││ XP ------------------------ 183 to Lv 7│
+│ you're seasoned.”                                                                              ││ Atk off | none                         │
+│ “There's a larger task for those the Watch can trust. Prove yourself first, then come and see  ││ Auto-retaliate: ON  (Ctrl+R)           │
+│ me. I don't need heroes — I need people who come back and tell me what they saw.”              │└────────────────────────────────────────┘
+│ “Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had any use  │┌─ Your character (C: tab) ──────────────┐
+│ of you yet? When he trusts you, I might.”                                                      ││ [Gear]  Bags   Stats                   │
+│                                                                                                ││ Head      -                            │
+│ What they can do for you:                                                                      ││ Chest     -                            │
+│ > 1  Choose your recruit's role                                                                ││ Legs      -                            │
+│   2  Take a contract                                                                           ││ Hands     -                            │
+│   3  Turn in a contract                                                                        ││ Feet      -                            │
 │                                                                                                ││ Ring 1    -                            │
 │                                                                                                ││ Ring 2    -                            │
 │                                                                                                ││ Neck      -                            │
-│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Main hand Worn Short Sword             │
 │                                                                                                ││ Off hand  -                            │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -25,16 +26,15 @@
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
-│                                                                                                ││                                        │
 │ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││                                        │
-│ talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level 7.                 ││                                        │
+│ talk to Captain Rhoswen Hartley ok. Marlbridge Iron: not yet, you need level 7.                ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhosyn Hartley: There is a larger task for those the Watch can trust. Prove … ─┐
-│   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
-│                and bandits on the near roads, goblins farther out. Go carefully until you are seasoned. There is a larger task for those │
-│                the Watch can trust. Prove yourself first, and come and see me.                                                           │
-│                                                                                                                                          │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
+│   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
+│                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
+│                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │
+│                come back and tell me what they saw. Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had │
+│                any use of you yet? When he trusts you, I might.                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Watch House Yard, Thornwick | heard N.Ns ago | talk to Captain Rhosyn Hartley ok. Marlbridge Iron: not yet, you need level 7.     
+ ONLINE | Watch House Yard, Thornwick | heard N.Ns ago | talk to Captain Rhoswen Hartley ok. Marlbridge Iron: not yet, you need level 7.    

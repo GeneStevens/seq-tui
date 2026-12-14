@@ -1,27 +1,27 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Barnaby Tuck <General Goods>, 1m E away. You have 5 crowns.                                    ││ hale  Lv 3 Warrior           | 5 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ XP ------------------------- 90 to Lv 4│
-│> ▲ Tin Ring Common               36, short 31 │  (nothing)                                     ││ Atk off | none                         │
-│  ▲ Brass Ring Common             90, short 85 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  ▲ Silver Ring Common           100, short 95 │                                                │└────────────────────────────────────────┘
-│  ▲ Cord Pendant Common           36, short 31 │                                                │┌─ Your character (C: tab) ──────────────┐
-│  ▲ Bone Pendant Common           90, short 85 │                                                ││ [Gear]  Bags   Stats                   │
-│  ▲ Horn Pendant Common          100, short 95 │                                                ││ Head      -                            │
-│  x Carved Orb Common             42, short 37 │                                                ││ Chest     -                            │
-│  x Etched Orb Common            100, short 95 │                                                ││ Legs      -                            │
-│  x Rune Orb Common              100, short 95 │                                                ││ Hands     -                            │
-│    Barley Loaf Common                       2 │                                                ││ Feet      -                            │
-│    Smoked Eel Common               8, short 3 │                                                ││ Ring 1    -                            │
-│    Small Ale Common                         3 │                                                ││ Ring 2    -                            │
-│    Barleycross Ale Common          6, short 1 │                                                ││ Neck      -                            │
-│────────────────────────────────────────────────────────────────────────────────────────────────││ Main hand -                            │
-│ ▲ Tin Ring: Common, Ring; tradable once                                                        ││ Off hand  -                            │
+│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ MP 40/48 ########################----- │
+│> ▲ Tin Ring Common               36, short 31 │  (nothing)                                     ││ XP ------------------------- 90 to Lv 4│
+│  ▲ Brass Ring Common             90, short 85 │                                                ││ Atk off | none                         │
+│  ▲ Silver Ring Common           100, short 95 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  ▲ Cord Pendant Common           36, short 31 │                                                │└────────────────────────────────────────┘
+│  ▲ Bone Pendant Common           90, short 85 │                                                │┌─ Your character (C: tab) ──────────────┐
+│  ▲ Horn Pendant Common          100, short 95 │                                                ││ [Gear]  Bags   Stats                   │
+│  x Carved Orb Common             42, short 37 │                                                ││ Head      -                            │
+│  x Etched Orb Common            100, short 95 │                                                ││ Chest     -                            │
+│  x Rune Orb Common              100, short 95 │                                                ││ Legs      -                            │
+│  = Pitch Torch Common              8, short 3 │                                                ││ Hands     -                            │
+│  = Hooded Lantern Common         40, short 35 │                                                ││ Feet      -                            │
+│  x Glimstone Charm Common        45, short 40 │                                                ││ Ring 1    -                            │
+│    Barley Loaf Common                       2 │                                                ││ Ring 2    -                            │
+│    Smoked Eel Common               8, short 3 │                                                ││ Neck      -                            │
+│    Small Ale Common                         3 │                                                ││ Main hand Worn Short Sword             │
+│    Barleycross Ale Common          6, short 1 │                                                ││ Off hand  -                            │
+│────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
+│ ▲ Tin Ring: Common, Ring; tradable once                                                        ││                                        │
 │ sta +1; costs 36 crowns, short 31 crowns                                                       ││                                        │
 │ upgrade over an empty ring: +10 health, +1 stamina                                             ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -29,15 +29,15 @@
 │ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││                                        │
 │ The answer is on the status line; every denial says why.                                       ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Barnaby Tuck: I buy what you carry for a tenth or so of what I'd sell it at. Bound o… ─┐
-│   16:04:03.2 Barnaby Tuck says: Rings, pendants and a little something for the casters. Fair prices, friend. Bread, smoked eel and a mug │
-│                of ale. Sit a moment before you go back out. A rested man lives longer. I buy what you carry for a tenth or so of what I'd│
-│                sell it at. Bound or not.                                                                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Barnaby Tuck: Odd trinkets? I buy them, I sell them, I don't ask about them. And nob… ─┐
+│   16:04:03.2 Barnaby Tuck says: Come in, friend, come in! Heading down into the Warren? Then you'll be wanting one of my [pitch torches],│
+│                eight crowns apiece, because it's as dark as a cellar down there, or so they tell me. Not that I have ever been down      │
+│                myself... not likely! I've rings and pendants too, with an orb or two for the clever sort who would sooner wave their     │
+│                hands about than swing anything. Hungry? There's [bread], [smoked eel] off the Eelmere racks and a drop of [ale] to wash  │
+│                it down. Nobody leaves my counter hungry — well, nobody who pays. Selling? I'll take whatever you're carrying off your    │
+│                hands, bound or not, for a tenth or so of what I'd ask for it myself, so don't look at me like that. I've a counter to    │
+│                keep! Odd trinkets? I buy them, I sell them, I don't ask about them. And nobody asks me about them either, friend. Not    │
+│                unless the Captain sends them.                                                                                            │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

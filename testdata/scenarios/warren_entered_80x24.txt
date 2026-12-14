@@ -1,13 +1,13 @@
-┌─ Hollow Warren (Warren Venture Delve), at 10,7… ─┐┌─ You ────────────────────┐
-│                   #░#####................#       ││ hale  Lv 7 Warrior  | 0cr│
-│                   #░...............##############││ HP 232/232 ############# │
-│                   #░...............#   #.........││ XP ---------- 181 to Lv 8│
-│                   #░...............#####.........││ Atk off Ret ON | none    │
-│                   #░....@........................│└──────────────────────────┘
-│                   #░.............#...............│┌─ Instance ───────────────┐
-│                   #░...............#####.........││ Warren Venture Delve     │
-│                   #░...............#####.........││ real-time | inside       │
-│                   #░.....................########││ party up to 3 | normal   │
+┌─ Hollow Warren (Warren Venture Delve) — Warren… ─┐┌─ You ────────────────────┐
+│                 #░.#......##....########.........││ hale  Lv 7 Warrior  | 0cr│
+│                 #░.##.............##.............││ HP 232/232 ############# │
+│                 #░....D...........##.##..........││ MP 58/64 #############-- │
+│                 #░.............#.....##..........││ XP ---------- 217 to Lv 8│
+│                 #░####..@..##........##..........││ Atk off Ret ON | none    │
+│                 #░.#...#...##....#######........#│└──────────────────────────┘
+│                 #░................#  #.#########.│┌─ Instance ───────────────┐
+│                 #░#####...........####.#       #.││ Warren Venture Delve     │
+│                  ░    #................#       #.││ real-time | inside       │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -20,5 +20,5 @@
 │   16:04:03.2 entered Hollow Warren (Warren Venture Delve)                    │
 │   16:04:03.2 bram comes into view                                            │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- E: enter Delve Gate                                                            
+ Walk: Option-click or arrows · M: large map · C: chat · ?: help                
  ONLINE | use door ok; second character: you are too far from the door; walk to…

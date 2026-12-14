@@ -27,6 +27,8 @@ func atTheWeaponStall(t *testing.T, crowns int, edit func(*core.CharacterSave)) 
 		cs.Stats, cs.Known, cs.Slots, cs.XP = core.ClassCharacter(cl, *z.CharacterTemplate("warrior"), 3)
 		cs.Known, cs.Slots = cl.KnownAt(1), core.DefaultSlots(cl.KnownAt(1))
 		cs.Crowns = crowns
+		// Classes now start with a worn weapon; this scenario is about bare hands.
+		cs.Equipped, cs.Gear = nil, nil
 		if edit != nil {
 			edit(cs)
 		}

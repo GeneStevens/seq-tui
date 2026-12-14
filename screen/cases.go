@@ -183,7 +183,7 @@ var Cases = []Case{
 	// SEQ-049 (TUI-013): the Watch Captain's quest, choosing a role, the house
 	// companion and its panel, a turn-based plan with companion steps, and a
 	// second character on a stance.
-	{Name: "companion_talk", Log: "companion_quest.jsonl", Mark: "companion_talk", Notice: "talk to Captain Rhosyn Hartley ok", Talk: &Talk{NPC: "captain"}},
+	{Name: "companion_talk", Log: "companion_quest.jsonl", Mark: "companion_talk", Notice: "talk to Captain Rhoswen Hartley ok", Talk: &Talk{NPC: "captain"}},
 	{Name: "quest_step_taken", Log: "companion_quest.jsonl", Mark: "quest_step_taken"},
 	{Name: "quest_lookout_far", Log: "companion_lookout.jsonl", Mark: "quest_lookout_far"},
 	{Name: "quest_lookout_reached", Log: "companion_lookout.jsonl", Mark: "quest_lookout_reached", Notice: "move ok"},
@@ -204,7 +204,7 @@ var Cases = []Case{
 	{Name: "duo_guard_fight", Log: "duo_guard.jsonl", Mark: "duo_guard_fight", Notice: "attack ok", Duo: &DuoView{ID: "bram", Active: true, Stance: "guard", Target: "mob-bramble-tuskers-a-1"}},
 	// SEQ-055 and WLD-004 (TUI-017): no companion panel with the default setting,
 	// owed pay listed at login, and a duo in the Hollow Warren.
-	{Name: "shelved_captain", Log: "shelved.jsonl", Mark: "shelved_captain", Notice: "talk to Captain Rhosyn Hartley ok", Talk: &Talk{NPC: "captain"}},
+	{Name: "shelved_captain", Log: "shelved.jsonl", Mark: "shelved_captain", Notice: "talk to Captain Rhoswen Hartley ok", Talk: &Talk{NPC: "captain"}},
 	{Name: "shelved_help", Log: "shelved.jsonl", Mark: "shelved_help", Help: true, HelpPage: 4},
 	{Name: "owed_pay_login", Log: "owed_login.jsonl", Mark: "owed_pay_login"},
 	{Name: "warren_duo", Log: "duo_warren.jsonl", Mark: "warren_duo", Notice: "second character: stance assist", Duo: &DuoView{ID: "bram", Active: true, Stance: "assist"}},

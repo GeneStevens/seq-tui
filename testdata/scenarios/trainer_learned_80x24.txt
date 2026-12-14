@@ -6,14 +6,14 @@
 │  Bash                   level 1   known                                      │
 │> Second Wind            level 3   known                                      │
 │  Bulwark Stance         level 5   75 crowns                                  │
+│  Defensive Stance       level 5   75 crowns                                  │
 │  Cleave                 level 7   105 crowns                                 │
 │  Rallying Shout         level 9   135 crowns                                 │
 │  Sunder                 level 11  165 crowns                                 │
 │──────────────────────────────────────────────────────────────────────────────│
 │ Second Wind: For a short while, a share of the damage you deal comes back to │
-│ you as health. Use it in the thick of a long fight.                          │
-│                                                                              │
-│                                                                              │
+│ you as health, and your Endurance comes back quickly. Use it in the thick    │
+│ of a long fight.                                                             │
 │                                                                              │
 │                                                                              │
 │                                                                              │

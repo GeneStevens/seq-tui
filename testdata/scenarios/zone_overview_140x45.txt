@@ -2,10 +2,10 @@
 │               ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   You                                             │
 │               ░         Highfold Green Highfold Sheepfold                            ░    @ you                                          │
 │               ░            Highfold +5     ≈≈    The Hoarstones                      ░   People                                          │
-│               ░                Q           ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
-│               ░                ; ###······====········   ^^                          ░   Quest                                           │
-│               ░               ··           ≈≈Hill Track +1^^                         ░    D next door                                    │
-│               ░               ··           ≈≈≈          ^;^                          ░   Events                                          │
+│               ░                QQ          ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
+│               ░                ; ###······====········                               ░   Quest                                           │
+│               ░               ··           ≈≈Hill Track                              ░    D next door                                    │
+│               ░               ··           ≈≈≈           ;                           ░   Events                                          │
 │               ░              ···           ≈≈≈                                       ░    ; scout point  v raiders appear                │
 │               ░   " " "      ··    ^^^^^^  ≈≈                                        ░    ◆ raiders head for                             │
 │               ░  " " " "     ··   ;^;";v^"≈≈≈                                        ░   Ground                                          │
@@ -14,15 +14,15 @@
 │               ░             ··    " " " " ≈≈≈        North Goblin Copse^^            ░    · road  ░ zone edge                            │
 │               ░            ···     " " " " ≈≈≈             " " " "                   ░                                                   │
 │               ░           ···North Greywood≈≈≈           Goblin Stockade +1          ░                                                   │
-│               ░          ···   The Millrace≈≈≈                                       ░                                                   │
-│               ░      ##  ··Barleycross Hall≈≈≈      Goblin Hut                       ░                                                   │
-│               ░      Q#≈#Q◆Wickett Mill"   ≈≈≈     ^^                         ^^^^^^^░                                                   │
-│               ░   "  @;  ·;## "       ;    ≈≈    ··^^;·····Far Road            ^^^^^^░                                                   │
+│               ░          ···Barley Hedgerow≈≈≈                                       ░                                                   │
+│               ░      ##  ··Wickett Mill "  ≈≈≈      Goblin Hut                       ░                                                   │
+│               ░      Q#≈#Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
+│               ░^  "   @  ·;## "       ;    ≈≈    ····;·····Far Road            ^^^^^^░                                                   │
 │               ░D··························====··································;·D  ░                                                   │
-│               ░Thornwick Gate +4          ≈≈≈Brigands' Road ^^^                ^^^^^^░                                                   │
-│               ░Thornwick Road Fordwatch +2:;::               ^^^              ^^^^^^^░                                                   │
+│               ░Thornwick Gate +5          ≈≈≈Brigands' Road ^^^                ^^^^^^░                                                   │
+│               ░Thornwick Road Fordwatch +1:;::               ^^^              ^^^^^^^░                                                   │
 │               ░             Ford Shrine;QQ::::          ##                           ░                                                   │
-│               ░      Fordwatch Watch Hut·;≈≈≈                       ##               ░                                                   │
+│               ░       Fordwatch Watch Hut;≈≈≈                       ##               ░                                                   │
 │               ░       Fordwatch Stockade··≈≈≈               " " " "                  ░                                                   │
 │               ░        South Greywood +1··≈≈≈              " " " "                   ░                                                   │
 │               ░               " " " " "···≈≈≈   $    South Goblin Copse " " "        ░                                                   │
@@ -34,12 +34,12 @@
 │               ░                     ···   ≈≈≈Eel Mere                                ░                                                   │
 │               ░                    ··· ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈Eel Mere Shore             ░                                                   │
 │               ░                Eelmere≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
-│               ░                 ##;# "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
+│               ░                 ##;$ "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
 │               ░    Eelmere Stilt House;≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ ·····                    ░                                                   │
 │               ░     Eelmere Boat Shed·············;············                      ░                                                   │
 │               ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                                                   │
-│ Thornwick Downs, 420m by 450m, north up. You: 42m E, 239m N of the SW corner.                                                            │
+│ Thornwick Downs, 420m by 450m, north up. You: 50m E, 239m N of the SW corner.                                                            │
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all · M or Esc closes                                             │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                                                                                  
- ONLINE | Thornwick Downs | First Steps 1/4 | → Go to Thornwick (Thornwick), 39m W | heard N.Ns ago                           ? help  q quit
+ ONLINE | Barleycross Fields, Thornwick Downs | First Steps 1/4 | → Go to Thornwick (Thornwick), 46m W | heard N.Ns ago       ? help  q quit

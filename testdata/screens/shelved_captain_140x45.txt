@@ -27,7 +27,7 @@
 │                                                                                                ││ $ Barnaby Tuck <General Goods>   54m W │
 │                                                                                                ││ T Pip Nettle <Rogue Trainer>    65m NW │
 │ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ Q Hobb Tanner <Master of the Hi… 75m W │
-│ talk to Captain Rhosyn Hartley ok                                                              ││ +4 more                                │
+│ talk to Captain Rhoswen Hartley ok                                                             ││ +4 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Watch House Yard, Thornwick | heard 0.4s ago | talk to Captain Rhosyn Hartley ok                                    ? help  q quit
+ ONLINE | Watch House Yard, Thornwick | heard 0.4s ago | talk to Captain Rhoswen Hartley ok                                   ? help  q quit

@@ -1,7 +1,8 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│ Captain Rhosyn Hartley <Watch Captain> | you hold 1 of 3 contracts | 0 crowns                  ││ hale  Lv 6 Warrior           | 0 crowns│
+│ Captain Rhoswen Hartley <Watch Captain> | you hold 1 of 3 contracts | 0 crowns                 ││ hale  Lv 6 Warrior           | 0 crowns│
 │ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ HP 215/215 ########################### │
-│  (nothing for your level)                     │> Break the Raiding Party                READY  ││ XP ------------------------ 162 to Lv 7│
+│  (nothing for your level)                     │> Break the Raiding Party                READY  ││ MP 40/60 ###################---------- │
+│                                                                                                ││ XP ------------------------ 183 to Lv 7│
 │                                                                                                ││ Atk off | none                         │
 │                                                                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
 │                                                                                                │└────────────────────────────────────────┘
@@ -15,26 +16,25 @@
 │                                                                                                ││ Ring 1    -                            │
 │                                                                                                ││ Ring 2    -                            │
 │                                                                                                ││ Neck      -                            │
-│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Main hand Worn Short Sword             │
 │                                                                                                ││ Off hand  -                            │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
 │ Break the Raiding Party: Hunt, 5 of 5 killed.                                                  ││                                        │
 │                                                                                                ││                                        │
 │ Pays nothing.                                                                                  ││                                        │
-│ Finished: hand it in at Captain Rhosyn Hartley <Watch Captain>, 1m SE.                         ││                                        │
+│ Finished: hand it in at Captain Rhoswen Hartley <Watch Captain>, 1m E.                         ││                                        │
 │                                                                                                ││                                        │
 │ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││                                        │
 │ Up / Down choose. The answer is on the status line; every refusal says why.                    ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhosyn Hartley: There is a larger task for those the Watch can trust. Prove … ─┐
-│   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
-│                and bandits on the near roads, goblins farther out. Go carefully until you are seasoned. There is a larger task for those │
-│                the Watch can trust. Prove yourself first, and come and see me.                                                           │
-│                                                                                                                                          │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
+│   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
+│                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
+│                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │
+│                come back and tell me what they saw. Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had │
+│                any use of you yet? When he trusts you, I might.                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Watch House Yard, Thornwick | → Hand in: Break the Raiding Party, 1m SE | heard N.Ns ago                            ? help  q quit
+ ONLINE | Watch House Yard, Thornwick | → Hand in: Break the Raiding Party, 1m E | heard N.Ns ago                             ? help  q quit

@@ -20,6 +20,8 @@ github.com/GeneStevens/seq v0.0.0-20261214063122-e022e6673cd1 h1:DTCSdfbkK/QdntO
 github.com/GeneStevens/seq v0.0.0-20261214063122-e022e6673cd1/go.mod h1:ej3HLpstuWqO5Al5if9dcyeGRTX6E4E4VovMm+/bQKw=
 github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd h1:XhFJpp4DHlr3UvFdcbJhIHAljbdH/Az/EUGxEiX7+s4=
 github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd/go.mod h1:BUwEO/Dtl3DCobDFA2OwO36JrUcivRJrLmGsTR+zV1Y=
+github.com/GeneStevens/seq-world v0.0.0-20261214063149-4d1caa1ea1bc h1:9TAZ7+dJzX/6Mo4OJ49zMYeAN4EjwFNwxhgsLPYcNcQ=
+github.com/GeneStevens/seq-world v0.0.0-20261214063149-4d1caa1ea1bc/go.mod h1:9ep4k7FyA+2qvkh2JrlrEy8YOqlQhLAkhZ0Fune4Oko=
 github.com/aymanbagabas/go-udiff v0.2.0 h1:TK0fH4MteXUDspT88n8CKzvK0X9O2xu9yQjWpi6yML8=
 github.com/aymanbagabas/go-udiff v0.2.0/go.mod h1:RE4Ex0qsGkTAJoQdQQCA0uG+nAzJO/pI/QwceO5fgrA=
 github.com/charmbracelet/colorprofile v0.4.3 h1:QPa1IWkYI+AOB+fE+mg/5/4HRMZcaXex9t5KX76i20Q=

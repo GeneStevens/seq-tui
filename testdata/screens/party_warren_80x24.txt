@@ -1,13 +1,13 @@
-┌─ Hollow Warren, at 11,70 m, north up ────────────┐┌─ You ────────────────────┐
-│                   #░#####................#       ││ hale  Lv 7 Warrior  | 0cr│
-│                   #░...............##############││ HP 232/232 ############# │
-│                   #░...............#   #.........││ XP ---------- 181 to Lv 8│
-│                   #░...............#####.........││ Atk off Ret ON | none    │
-│                   #░D...@......................c.│└──────────────────────────┘
-│                   #░.............#...............│┌─ Instance ───────────────┐
-│                   #░...............#####.........││ Warren Venture Delve     │
-│                   #░...............#####.........││ 2 players                │
-│                   #░.....................########││ real-time | open         │
+┌─ Hollow Warren — Warren Mouth, at 11,70 m, nor… ─┐┌─ You ────────────────────┐
+│                    ░    #.m.......#....c.#       ││ hale  Lv 7 Warrior  | 0cr│
+│                   #░######........###############││ HP 232/232 ############# │
+│                   #░.#......##....########.......││ MP 40/64 #########------ │
+│                   #░.##.............##...........││ XP ---------- 217 to Lv 8│
+│                   #░D...@...........##.##........││ Atk off Ret ON | none    │
+│                   #░.............#..c..##........│└──────────────────────────┘
+│                   #░####.....##........##........│┌─ Instance ───────────────┐
+│                   #░.#...#...##....#######.c.....││ Warren Venture Delve     │
+│                   #░......m.........#  #.########││ 2 players                │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -20,5 +20,5 @@
 │   16:04:03.2 instance opened for your party: Warren Venture Delve (up to 3 in│
 │                it); enter at delve-gate with E                               │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- E: enter Delve Gate                                                            
- ONLINE | Hollow Warren | heard 0.4s ago                          ? help  q quit
+ E: enter Delve Gate  ·  Tab: target · F: attack                                
+ ONLINE | Warren Mouth, Hollow Warren | heard 0.4s ago            ? help  q quit

@@ -1,13 +1,13 @@
-┌─ Thornwick — Tanner's Row, at 28,59 m, north up ─┐┌─ You ────────────────────┐
-│            ░#   ··T··g···T·······T······T······T·││ hale  Lv 1 Warrior  | 0cr│
-│            ░#   ·································││ HP 130/130 ############# │
-│            ░#  #######····           ···         ││ XP ----------- 40 to Lv 2│
-│            ░#  #######····           ···         ││ Atk off Ret ON | none    │
-│            ░#  #######··@·      ·············    │└──────────────────────────┘
-│            ░#  #######··$·      ··········$··    │┌─ Quest chain (Ctrl+K) ───┐
-│            ░#  #######············$·····H········││ First Steps              │
-│            ░#  #######··Q·············!··········││ Step 1 of 4              │
-│            ░#  #######····      ····&···········Q││ Speak to Tamsin Hale,    │
+┌─ Thornwick — Tanner's Row, at 28,49 m, north up ─┐┌─ You ────────────────────┐
+│                  ░# #T#g#T###T###T####T###T#···#░││ hale  Lv 1 Warrior  | 0cr│
+│                  ░#####························#░││ HP 130/130 ############# │
+│                  ░#####···      ··         #####░││ MP 40/40 ############### │
+│                  ░#####·$·   ·····$··      #####░││ XP ----------- 40 to Lv 2│
+│                  ░#####·@·····$·!H·············D░││ Atk off Ret ON | none    │
+│                  ░#####···   ·Q&··^·······######░│└──────────────────────────┘
+│                  ░#####·$·###········     ######░│┌─ Quest chain (Ctrl+K) ───┐
+│                  ░#####···### ####### ####Q#Q###░││ First Steps              │
+│                  ░#####··g### ####### ###$#### #░││ Step 1 of 4              │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -20,5 +20,5 @@
 │                /dismiss gives it up for good.                                │
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- G: talk to Dunstan Reeve <Weaponsmith>                                         
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 36m SE | road: faster, 125%  
+ G: talk to Hobb Tanner <Master of the Hides Guild>                             
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 33m E | road: faster, 125%   

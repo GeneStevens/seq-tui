@@ -1,13 +1,13 @@
-┌─ Thornwick Downs — North Greywood, at 152,280 … ─┐┌─ You: in combat ─────────┐
-│            """"""""""""""""""   ≈≈≈≈≈≈           ││ hale  Lv 5 Warrior  | 0cr│
-│            """"""""""""""""""    ≈≈≈≈≈≈          ││ HP 198/198 ############# │
-│            """""""""""""""""""   ≈≈≈≈≈≈          ││ XP ---------- 145 to Lv 6│
-│            """""""""""""""""""   ≈≈≈≈≈≈          ││ Atk off Ret ON | Bramble…│
-│             """"""""""""@Mc"""   ≈≈≈≈≈≈          ││ Attacked by Bramble Tusk…│
-│             """"""""""""""""""   ≈≈≈≈≈≈≈         │└──────────────────────────┘
-│             """"""""""""""""""   ≈≈≈≈≈≈≈         │┌─ Companion, tank ────────┐
-│              """"""""""""""""""  ≈≈≈≈≈≈          ││ Watch Shieldman  Lv 5    │
-│              """""""""""""""""   ≈≈≈≈≈≈          ││ HP 153/158 ############- │
+┌─ Thornwick Downs — North Greywood, at 151,280 … ─┐┌─ You: in combat ─────────┐
+│  c    ···       """"c"""""m ≈≈≈≈                 ││ hale  Lv 5 Warrior  | 0cr│
+│      ····    c  """"""""""" ≈≈≈≈           c     ││ HP 198/198 ############# │
+│     ····        """""""""""  ≈≈≈≈                ││ MP 40/56 ##########----- │
+│    ····          "m""""""""  ≈≈≈≈                ││ XP ---------- 154 to Lv 6│
+│   ····           "m"""""@c"" ≈≈≈≈                ││ Atk off Ret ON | Bramble…│
+│   ···    c       """"""""""" ≈≈≈≈               c││ Attacked by Bramble Tusk…│
+│   ···            """"""""""" ≈≈≈≈                │└──────────────────────────┘
+│≈≈##·###      c    ""m""""""  ≈≈≈≈                │┌─ Companion, tank ────────┐
+│≈≈Q#·#Q#           """""""    ≈≈≈≈                ││ Watch Shieldman  Lv 5    │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt ready       2 Bash ready       3 -                4 -                │
@@ -15,10 +15,10 @@
 │ You: none   |   Bramble Tusker: none                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 You stop attacking                                              │
 │   16:04:03.2 Your companion is ordered: stop                                 │
 │   16:04:03.2 Your target Bramble Tusker is gone                              │
 │   16:04:03.2 Watch Shieldman stopped attacking                               │
+│   16:04:03.2 Bramble Tusker misses Watch Shieldman                           │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  F: attack · Tab: next target                                                   
  ONLINE | forest: slowed to 75% | heard 0.4s ago | companion order: stop ok     

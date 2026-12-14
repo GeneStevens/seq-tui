@@ -1,15 +1,16 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│ Thornwick Contract Board <Jobs for the Downs> | you hold 0 of 3 contracts | 14 crowns          ││ Hale  Lv 1 Warrior          | 14 crowns│
+│ Thornwick Contract Board <Jobs for the Downs> | you hold 0 of 3 contracts | 21 crowns          ││ Hale  Lv 1 Warrior          | 21 crowns│
 │ Handed in the contract Wolves at Wickett Mill: 31 XP, 14 crowns                                ││ HP 130/130 ########################### │
-│ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ XP #########################- 1 to Lv 2│
-│> Boars in the Barley             Hunt   L1-3  │  (none)                                        ││ Atk off | none                         │
-│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  Tusks for the Miller            Gather L1-3  │                                                │└────────────────────────────────────────┘
-│  Cutpurses on the Barleycr… opens at level 2  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│  Clear the Roadside Bandits opens at level 4  │                                                ││ First Steps                            │
-│  The Greywood Pack          opens at level 4  │                                                ││ Step 1 of 4                            │
-│  Tusks for the Carver       opens at level 4  │                                                ││ Speak to Tamsin Hale, the Watch        │
-│  Report from Millrace Ford  opens at level 4  │                                                ││ Greeter, here in Hawthorn Square.      │
+│ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ MP 40/40 ############################# │
+│> Boars in the Barley             Hunt   L1-3  │  (none)                                        ││ XP #########################- 1 to Lv 2│
+│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Atk off | none                         │
+│  Tusks for the Miller            Gather L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Cutpurses on the Barleycr… opens at level 2  │                                                │└────────────────────────────────────────┘
+│  Clear the Roadside Bandits opens at level 4  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│  The Greywood Pack          opens at level 4  │                                                ││ First Steps                            │
+│  Tusks for the Carver       opens at level 4  │                                                ││ Step 1 of 4                            │
+│  Report from Millrace Ford  opens at level 4  │                                                ││ Speak to Tamsin Hale, the Watch        │
+│                                                                                                ││ Greeter, here in Hawthorn Square.      │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Target ───────────────────────────────┐
 │                                                                                                ││ no target (Tab to choose)              │
@@ -17,29 +18,28 @@
 │                                                                                                ││                                        │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Nearby ───────────────────────────────┐
-│                                                                                                ││ & Thornwick Contract Board 4m NW [new] │
-│                                                                                                ││ ! Tamsin Hale <Watch Gr… 6m N [step 1] │
-│                                                                                                ││ g Town Guard <Thornwick Watch>   5m SW │
-│────────────────────────────────────────────────────────────────────────────────────────────────││ Q Ambrose Fenwick <Master of the… 7m W │
-│ Boars in the Barley: Hunt, L1-3, for 3 kills.                                                  ││ H Isolde Fenn <Binder>          14m NE │
-│ Kill 3 boars in the Thornwick Downs before they ruin the harvest.                              ││ $ Barnaby Tuck <General Goods>  15m NW │
-│ Pays 30 XP, 14 crowns and Tin Ring ▲.                                                          ││ $ Corwen Pell <Wool Guild Mist… 19m NE │
-│ Tin Ring: upgrade over an empty ring: +10 health, +1 stamina                                   ││ Q Godric Ashdown <Reeve>         25m E │
-│                                                                                                ││ $ Jory Fennick <Marlbridge Cart… 26m E │
-│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ B Odalys Penn <Banker>           30m E │
-│ hand in Thin the Meadow Wolves ok                                                              ││ +12 more                               │
+│                                                                                                ││ & Thornwick Contract Board 3m NW [new] │
+│                                                                                                ││ ! Tamsin Hale <Watch Gr… 5m N [step 1] │
+│────────────────────────────────────────────────────────────────────────────────────────────────││ Q Ambrose Fenwick <Master of the… 6m W │
+│ Boars in the Barley: Hunt, L1-3, for 3 kills.                                                  ││ Q The Roll of the Hearth <Kept … 12m N │
+│ 3 boars, killed in the Thornwick Downs before they ruin the harvest. They're rooting up what's ││ H Isolde Fenn <Binder>          13m NE │
+│ left of it! Proof to the board.                                                                ││ $ Barnaby Tuck <General Goods>  14m NW │
+│ Pays 30 XP, 14 crowns and Tin Ring ▲.                                                          ││ $ Margery Pell <Wool Guild Mis… 19m NE │
+│ Tin Ring: upgrade over an empty ring: +10 health, +1 stamina                                   ││ $ Hilda Brasswick <Armourer>     30m W │
+│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ Q Hobb Tanner <Master of the Hi… 31m W │
+│ hand in Thin the Meadow Wolves ok                                                              ││ +17 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 You stop attacking                                                                                                          │
-│   16:04:03.2 Meadow Wolf dropped 1 crown                                                                                                 │
-│   16:04:03.2 Meadow Wolf is dead: the fight is over                                                                                      │
-│   16:04:03.2 You are out of combat                                                                                                       │
-│ + 16:04:03.2 You gain 2 experience                                                                                                       │
-│ + 16:04:03.2 Wolves at Wickett Mill: 4 of 4                                                                                              │
+┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
 │   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
 │   16:04:03.2 entered Thornwick                                                                                                           │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You hand in Wolves at Wickett Mill: 31 experience, 14 crowns                                                                │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 6m N | road: faster, 125% | heard 0.4s ago | hand in Thin the Meadow Wolves ok     ? help
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 5m N | road: faster, 125% | heard 0.4s ago | hand in Thin the Meadow Wolves ok     ? help

@@ -1,45 +1,45 @@
-┌─ Thornwick Downs — Thornwick Gate, at 6,225 m, north up ───────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│                                         ░                                Boars in the Ba… 91m ◥││ Hale  Lv 1 Warrior          | 15 crowns│
-│                                         ░                                                   ;  ││ HP 130/130 ########################### │
-│                                         ░                                                      ││ XP ############------------- 20 to Lv 2│
-│                                         ░               """"""""""""""""""""""                 ││ Atk off Ret ON | none                  │
-│                                         ░               """"""""""""""""""""""                 │└────────────────────────────────────────┘
-│                                         ░                                                      │┌─ Target ───────────────────────────────┐
-│                                         ░                                                      ││ no target (Tab to choose)              │
-│                                         ░                                                      ││                                        │
-│                                         ░···································                   ││                                        │
-│                                         ░······················································│└────────────────────────────────────────┘
-│                                         ░······················································│┌─ Contracts (K) ────────────────────────┐
-│                                         ░······@···············································││ Boars in the Barley                0/3 │
-│                                         ░······················································│└────────────────────────────────────────┘
-│                                         ░······················································│┌─ Nearby ───────────────────────────────┐
-│                                         ░          ············································││ D Town Gate                    0m here │
-│                                         ░                                                      ││ Q Hew Wickett <Miller>          42m NE │
-│                                         ░                                                      ││ ; Wickett Mill      42m E scout marker │
-│                                         ░               """""""""""""""""""""""""""""""""""""""││ Q Tobias Hatch <Headman of Barl… 60m E │
-│                                         ░               """""""""""""""""""""""""""""""""""""""││ ; Barleycross       65m E scout marker │
-│                                         ░                                                      ││ ◆ Barleycross  67m E raiders head here │
-│                                         ░                                                      ││ ; Brigands' Road … 139m E scout marker │
-│                                         ░                                                      ││ H The Ford Shrine <Wayside Shr… 148m E │
-│                                         ░                                                      ││ +21 more                               │
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m, north up ──────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│                                       ░                                  Boars in the Ba… 92m ◥││ Hale  Lv 1 Warrior          | 15 crowns│
+│                                       ░      c                  ########≈≈≈≈≈≈####·····######  ││ HP 130/130 ########################### │
+│                                       ░       m                 ########≈≈≈≈≈≈####·····######  ││ MP 40/40 ############################# │
+│                                       ░                         ########≈≈≈≈≈≈####·····######  ││ XP ############------------- 20 to Lv 2│
+│                                       ░                         ########≈≈≈≈≈≈ Q  ·····##Q###  ││ Atk off Ret ON | none                  │
+│                                       ░                            Q              ··◆·· ###### │└────────────────────────────────────────┘
+│                                       ░                             ;             ····· ###### │┌─ Target ───────────────────────────────┐
+│                                       ░        """""""""""""                      ··;·· """""""││ no target (Tab to choose)              │
+│                                       ░                                           ·····        ││                                        │
+│                                       ░  ^^                                       ·····        ││                                        │
+│                                       ░························································│└────────────────────────────────────────┘
+│                                       ░···D····@···············································│┌─ Contracts (K) ────────────────────────┐
+│                                       ░························································││ Boars in the Barley                0/3 │
+│                                       ░··^^····················································│└────────────────────────────────────────┘
+│                                       ░  ^^                                                    │┌─ Nearby ───────────────────────────────┐
+│                                       ░        """""""""""""""""""""""""""""""                 ││ D Town Gate                       7m W │
+│                                       ░                                                        ││ m Meadow Wolf         27m S 45/45 even │
+│                                       ░                                                        ││ m Meadow Wolf         28m N 45/45 even │
+│                                       ░                                                        ││ m Meadow Wolf         28m S 45/45 even │
+│                                       ░                                       c                ││ ; Wickett Mill     36m NE scout marker │
+│                                       ░   m  c m                                               ││ Q Hew Wickett <Miller>          36m NE │
+│                                       ░                                                        ││ Q Tobias Hatch <Headman of Barl… 54m E │
+│                                       ░                                                        ││ +29 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Gorran Stoutarm says: Stand your ground and the rest will follow. Show me you can take a hit. Taunt first, then bash.       │
-│                Everything else is patience. Open with Bash, keep Second Wind for long fights, and Taunt pulls a mob off a friend.        │
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board.… ─┐
+│                and let the Downs knock you about a bit more. Then we'll see.                                                             │
 │ + 16:04:03.2 First Steps: step 2 done: 15 crowns. Next: Take a contract from the Thornwick Contract Board, here in Hawthorn Square. Jobs │
 │                pay crowns and experience.                                                                                                │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 First Steps: step 3 done. Next: Walk east along Gatehouse Way to the East Gate and press E at the gate to go out to the     │
 │                Thornwick Downs.                                                                                                          │
 │ + 16:04:03.2 You take the contract Boars in the Barley                                                                                   │
 │ + 16:04:03.2 Quest complete: First Steps: 20 experience                                                                                  │
 │   16:04:03.2 entered Thornwick Downs                                                                                                     │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- E: go through the Town Gate to the Thornwick                                                                                               
- ONLINE | Thornwick Gate, Thornwick Downs | → Boars in the Barley, 92m NE | road: faster, 125% | heard 0.4s ago               ? help  q quit
+ Tab: target · F: attack                                                                                                                    
+ ONLINE | Thornwick Gate, Thornwick Downs | → Boars in the Barley, 93m NE | road: faster, 125% | heard 0.4s ago               ? help  q quit

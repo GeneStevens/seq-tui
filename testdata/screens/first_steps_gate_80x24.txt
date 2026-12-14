@@ -1,24 +1,24 @@
 ┌─ Thornwick — Hawthorn Square, at 57,39 m, nort… ─┐┌─ You ────────────────────┐
-│#  #######····      ·············           ######││ Hale  Lv 1 Warrior | 15cr│
-│#  #######··$·      ··········$··           ######││ HP 130/130 ############# │
-│#  #######············$·····H·····················││ XP ----------- 40 to Lv 2│
-│#  #######··Q·············g········East Gate 57m ►││ Atk off Ret ON | none    │
-│#  #######····      ···g&@··········Q·········Q···│└──────────────────────────┘
-│#  #######··$·      ··Q··········    $    ########│┌─ Quest chain (Ctrl+K) ───┐
-│#  #######····######·············      B  ########││ First Steps              │
-│#  #######····######                ##############││ Step 4 of 4              │
-│#  #######····######  ###### #####  ##############││ Walk east along          │
+│          ░#####························#░        ││ Hale  Lv 1 Warrior | 15cr│
+│          ░#####···      g·         #####░        ││ HP 130/130 ############# │
+│          ░#####·$·   ·····$··      #####░        ││ MP 40/40 ############### │
+│          ░#####·Q·····$·QH······g······D░        ││ XP ----------- 40 to Lv 2│
+│          ░#####···   ·g&@·^·······######░        ││ Atk off Ret ON | none    │
+│          ░#####·$·###········     ######░        │└──────────────────────────┘
+│          ░#####···### ####### ####Q#Q###░        │┌─ Quest chain (Ctrl+K) ───┐
+│          ░#####···### ####### ###$#### #░        ││ First Steps              │
+│          ░#    ···    ####### Q$B^#### #░        ││ Step 4 of 4              │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Boar… ─┐
 │ + 16:04:03.2 First Steps: step 3 done. Next: Walk east along Gatehouse Way to│
 │                the East Gate and press E at the gate to go out to the        │
 │                Thornwick Downs.                                              │
 │ + 16:04:03.2 You take the contract Boars in the Barley                       │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  G: talk to Thornwick Contract Board <Jobs for the Downs>                       
- ONLINE | First Steps 4/4 | → East Gate — to the Thornwick Downs, 57m E   ? help
+ ONLINE | First Steps 4/4 | → East Gate — to the Thornwick Downs, 61m E   ? help
