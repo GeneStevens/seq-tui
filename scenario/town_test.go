@@ -60,6 +60,18 @@ func walk(w *scenario.World, p *scenario.Player, key string, n int) {
 	}
 }
 
+// walkSteps is walk with each step of n pressed again when a mob that engaged the
+// character stopped it (D66), as walkVia does: a step that moves nowhere twice
+// fails the scenario.
+func walkSteps(t *testing.T, p *scenario.Player, key string, n int) {
+	t.Helper()
+	for range n {
+		if !p.TryStepBy(key, 3000) && !p.TryStepBy(key, 3000) {
+			t.Fatalf("a step %s moves nowhere", key)
+		}
+	}
+}
+
 // walkVia walks the character leg by leg to each point (in mm), pressing the
 // arrows a second of game time apart: along x first, then along y, so a leg
 // follows the street a reader of the map would. It stops within a step of the
@@ -411,8 +423,11 @@ func TestThornwickScoutToAMarker(t *testing.T) {
 	p.Press("esc")
 
 	// Home and hand it in.
-	walk(w, p, "left", 14) // the Downs hand a player in at x 13 m now (12 m before), so one step more to the gate at 6 m
-	walk(w, p, "down", 5)
+	// The Downs hand a player in at x 13 m now (12 m before): back to within 3 m of
+	// the Town Gate (at x 6 m), by the way it came, a step that a mob stops being
+	// pressed again.
+	walkSteps(t, p, "left", 14)
+	walkSteps(t, p, "down", 5)
 	p.Press("e")
 	p.Eventually("Thornwick", inSpace("Thornwick"))
 	walkVia(t, w, p, [2]int64{57000, 45000}, [2]int64{57000, 39000}) // by the board, off the greeter
