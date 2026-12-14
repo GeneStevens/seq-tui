@@ -1,0 +1,295 @@
+Hale, a level 12 Warrior credited with a Chief kill, stands in Hawthorn Square between the hearth and the Roll.
+> /rekindle
+    status: 
+--- screen: the Rekindling preview
+┌─ Rekindling ─────────────────────────────────────────────────────────────────────────────────────┐
+│ Rekindling at Isolde Fenn <Binder>                                                               │
+│                                                                                                  │
+│ Rekindling: choose a class and confirm within two minutes to begin again at level 1.             │
+│                                                                                                  │
+│ Starts over                                                                                      │
+│   - Your level goes back to 1 and your experience to 0                                           │
+│   - Your stats, abilities and slots become a new character's of the class you choose             │
+│   - Your quests start over (First Steps counts as done) and your contracts are cleared           │
+│   - Your bind point returns to the town's, and you stand at the town's arrival point             │
+│   - What you wear and carry goes into your bank, which stays open to you; you keep your crowns   │
+│ Stays                                                                                            │
+│   - You keep your name, your looks and your account                                              │
+│   - You keep your Rekindling count, your title and your gate kills                               │
+│   - You keep the bank slots you bought                                                           │
+│                                                                                                  │
+│ The bank and purse                                                                               │
+│   Your bank and purse stay open: nothing is locked.                                              │
+│ You would be: Rekindled once, the Rekindled                                                      │
+│ Embers unspent after it: 1                                                                       │
+│                                                                                                  │
+│ Choose a class                                                                                   │
+│   warrior                                                                                        │
+│   cleric                                                                                         │
+│   rogue                                                                                          │
+│   wizard                                                                                         │
+│   paladin                                                                                        │
+│   druid                                                                                          │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /rekindle confirm warrior unbroken
+    status: you Rekindle as warrior
+--- screen: after the confirm
+┌─ Thornwick — Hawthorn Square, at 60,45 m, north up ────────────────┐┌─ You ──────────────────────┐
+│        ░#  ###### ###### ###### ###### ###### ######     #░        ││ Hale  Lv 1 Warrior    | 0cr│
+│        ░#  ···T······T······T·····T······T······T······· #░        ││ HP 130/130 ############### │
+│        ░#  ············································· #░        ││ MP 40/40 ################# │
+│        ░#^^######·····          ···               ###### #░        ││ XP ------------- 40 to Lv 2│
+│        ░#^^######·····          ···               ###### #░        ││ Atk off Ret ON | none      │
+│        ░#^^######··$··     ········^$^··          ###### #░        │└────────────────────────────┘
+│        ░#^^######·····     ·$^^··QH·····                 #░        │┌─ Target ───────────────────┐
+│        ░#^^######················@·······g···············D░        ││ no target (Tab to choose)  │
+│        ░#^^######··Q···········&·g··^^···················#░        ││                            │
+│        ░#  ######·····     ·^Q·····^^···        ######## #░        ││                            │
+│        ░#  ######··$··#####·············        ######## #░        │└────────────────────────────┘
+│        ░#  ######·····#####               ############## #░        │┌─ Nearby ───────────────────┐
+│        ░#  ######·····#####  ##### #####  ############## #░        ││ & Thornwick C… 6m SW [new] │
+│        ░#  ######·····#####  ##### #####  ###### Q  Q    #░        ││ g Tamsin Hale <Watch… 2m S │
+│        ░#  ######·····       ##### #####  ######$######  #░        ││ +22 more                   │
+└────────────────────────────────────────────────────────────────────┘└────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?             2 Bash tgt?             3 -                     4 -                     │
+│ 5 -                      6 -                     7 -                     8 -                     │
+│ You: none                                                                                        │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •9  Party ─ [say] Isolde Fenn: If you took a vow, the hearth w… ─┐
+│                will know whether you keep it. So will the sisters' board over there.             │
+│   16:04:03.2 You have earned an ember (1 unspent).                                               │
+│   16:04:03.2 You take the vow unbroken.                                                          │
+│ + 16:04:03.2 Hale received 1 rekindle from binder                                                │
+│ ~ 16:04:03.2 News: Hale has begun again at the hearth in Hawthorn Square. Folk call them the     │
+│                Rekindled now (the hearth counts 1).                                              │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────┘
+ G: talk to Tamsin Hale <Watch Greeter>
+ ONLINE | road: faster, 125% | heard 0.4s ago | you Rekindle as warrior               ? help  q quit
+---
+model: level 1, rekindle count:1 title:"the Rekindled" embers:1 ember_cap_left:1 vows:{id:"unbroken"} vow_counts:{id:"unbroken" taken:1}
+The Rekindling stands the character at the town's arrival point; it walks back to the hearth (one step north, one east).
+> /embers
+    status: 
+--- screen: embers and boons
+┌─ Embers and boons ───────────────────────────────────────────────────────────────────────────────┐
+│ Embers and boons                                                                                 │
+│                                                                                                  │
+│ Embers: 1 earned, 0 spent, 1 unspent; 1 may still buy boons.                                     │
+│                                                                                                  │
+│ Boons                                                                                            │
+│   none yet                                                                                       │
+│                                                                                                  │
+│ Vows                                                                                             │
+│   unbroken           holding                                                                     │
+│   unbroken over all your runs: taken 1, broken 0, kept 0                                         │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ /boon ID previews what an ember buys · Esc leaves it                                             │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /boon vigor
+    status: 
+--- screen: boon preview
+┌─ Embers and boons ───────────────────────────────────────────────────────────────────────────────┐
+│ Embers and boons                                                                                 │
+│                                                                                                  │
+│ Embers: 1 earned, 0 spent, 1 unspent; 1 may still buy boons.                                     │
+│                                                                                                  │
+│ Boons                                                                                            │
+│   none yet                                                                                       │
+│                                                                                                  │
+│ Vows                                                                                             │
+│   unbroken           holding                                                                     │
+│   unbroken over all your runs: taken 1, broken 0, kept 0                                         │
+│                                                                                                  │
+│ An ember would buy                                                                               │
+│   An ember would buy rank 1 of vigor: confirm within two minutes. A spent ember is spent for     │
+│   good.                                                                                          │
+│   vigor: rank 1 of 3, 1% of the base max hp; 1 ember(s) unspent, 5 may still buy boons after thi…│
+│   A spent ember is final: it cannot be taken back.                                               │
+│   The offer holds for 120 s.                                                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ Type /boon confirm vigor to spend the ember, for good · Esc leaves it: doing nothing cancels     │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /boon confirm vigor
+    status: You spend an ember: vigor is now rank 1.
+> /embers
+    status: 
+--- screen: embers after the boon
+┌─ Embers and boons ───────────────────────────────────────────────────────────────────────────────┐
+│ Embers and boons                                                                                 │
+│                                                                                                  │
+│ Embers: 1 earned, 1 spent, 0 unspent; 0 may still buy boons.                                     │
+│                                                                                                  │
+│ Boons                                                                                            │
+│   vigor              rank 1  +1% max hp  (vigor)                                                 │
+│                                                                                                  │
+│ Vows                                                                                             │
+│   unbroken           holding                                                                     │
+│   unbroken over all your runs: taken 1, broken 0, kept 0                                         │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ /boon ID previews what an ember buys · Esc leaves it                                             │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /roll
+    status: 
+--- screen: the Roll
+┌─ The Roll of the Hearth ─────────────────────────────────────────────────────────────────────────┐
+│ The Roll of the Hearth                                                                           │
+│                                                                                                  │
+│ This world keeps no seasons.                                                                     │
+│                                                                                                  │
+│ Most Rekindlings, all time                                                                       │
+│    1. Hale <the Rekindled>  1                                                                    │
+│                                                                                                  │
+│ Most Rekindlings this season                                                                     │
+│   no seasons here                                                                                │
+│                                                                                                  │
+│ Most recent Rekindlings                                                                          │
+│   Hale <the Rekindled> (1): Warrior to Warrior, 1 Jan 00:00                                      │
+│                                                                                                  │
+│ Keepers of the vows                                                                              │
+│   nobody yet                                                                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ /roll [all|season|recent|vows] reads it again at its board · Esc leaves it                       │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /set public off
+    status: You are off the Roll of the Hearth and out of its news. Your title still shows by your name.
+> /embers
+    status: 
+--- screen: embers with public off
+┌─ Embers and boons ───────────────────────────────────────────────────────────────────────────────┐
+│ Embers and boons                                                                                 │
+│                                                                                                  │
+│ Embers: 1 earned, 1 spent, 0 unspent; 0 may still buy boons.                                     │
+│                                                                                                  │
+│ Boons                                                                                            │
+│   vigor              rank 1  +1% max hp  (vigor)                                                 │
+│                                                                                                  │
+│ Vows                                                                                             │
+│   unbroken           holding                                                                     │
+│   unbroken over all your runs: taken 1, broken 0, kept 0                                         │
+│                                                                                                  │
+│ You are off the Roll of the Hearth and out of its news (set public on puts you back).            │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ /boon ID previews what an ember buys · Esc leaves it                                             │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---
+> /roll
+    status: 
+--- screen: the Roll with public off
+┌─ The Roll of the Hearth ─────────────────────────────────────────────────────────────────────────┐
+│ The Roll of the Hearth                                                                           │
+│                                                                                                  │
+│ This world keeps no seasons.                                                                     │
+│                                                                                                  │
+│ Most Rekindlings, all time                                                                       │
+│   nobody yet                                                                                     │
+│                                                                                                  │
+│ Most Rekindlings this season                                                                     │
+│   no seasons here                                                                                │
+│                                                                                                  │
+│ Most recent Rekindlings                                                                          │
+│   nobody yet                                                                                     │
+│                                                                                                  │
+│ Keepers of the vows                                                                              │
+│   nobody yet                                                                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ /roll [all|season|recent|vows] reads it again at its board · Esc leaves it                       │
+│                                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard 0.4s ago            ? help  q quit
+---

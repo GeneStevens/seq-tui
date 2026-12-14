@@ -1,0 +1,75 @@
+Hale wears a wool hood. Bram looks at Hale: Hale Lv 1 Warrior | Wears: male; warm grey cloth hood; empty hands
+--- screen: Hale's sheet, headgear shown
+┌─ Your character ─────────────────────────────────────────────────────────────────────────────────┐
+│ Crowns 0 | bags 0 of 20 slots | bank 0 of 40 | bind point none yet                               │
+│  Gear   Bags  [Stats]                                                                            │
+│ Level 1 Warrior                                                                                  │
+│ Headgear: shown (/set headgear off hides it)                                                     │
+│ Health   130  (regen 2 a tick)                                                                   │
+│ Mana     60  (regen 2, resting 18)                                                               │
+│ Armour   16  (cuts 14% of a hit)                                                                 │
+│ Accuracy 0  (75% to hit)                                                                         │
+│ Fists: 7–11 / 2.0s  (4.5 damage/s)                                                               │
+│ Strength  24                                                                                     │
+│ Agility   0                                                                                      │
+│ Stamina   0                                                                                      │
+│ Intellect 2  (0 base +2 gear)                                                                    │
+│ Wisdom    0                                                                                      │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│──────────────────────────────────────────────────────────────────────────────────────────────────│
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ Tab next tab · Up / Down scroll                                                                  │
+│ Esc or C closes · N traders · T trade                                                            │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 2m S | road: faster, 125% | heard 0.4s ago ? help
+---
+> /set headgear off
+    status: headgear is off: others no longer see what is on your head (it is still worn, with its stats)
+Bram looks at Hale: Hale Lv 1 Warrior | Wears: male; plain clothes; empty hands
+--- screen: Hale's sheet, headgear hidden
+┌─ Your character ─────────────────────────────────────────────────────────────────────────────────┐
+│ Crowns 0 | bags 0 of 20 slots | bank 0 of 40 | bind point none yet                               │
+│  Gear   Bags  [Stats]                                                                            │
+│ Level 1 Warrior                                                                                  │
+│ Headgear: hidden from others (/set headgear on)                                                  │
+│ Health   130  (regen 2 a tick)                                                                   │
+│ Mana     60  (regen 2, resting 18)                                                               │
+│ Armour   16  (cuts 14% of a hit)                                                                 │
+│ Accuracy 0  (75% to hit)                                                                         │
+│ Fists: 7–11 / 2.0s  (4.5 damage/s)                                                               │
+│ Strength  24                                                                                     │
+│ Agility   0                                                                                      │
+│ Stamina   0                                                                                      │
+│ Intellect 2  (0 base +2 gear)                                                                    │
+│ Wisdom    0                                                                                      │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│──────────────────────────────────────────────────────────────────────────────────────────────────│
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ Tab next tab · Up / Down scroll                                                                  │
+│ Esc or C closes · N traders · T trade                                                            │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 2m S | road: faster, 125% | heard 0.4s ago ? help
+---
+> /set headgear on
+    status: headgear is on: others see what is on your head
+Bram looks at Hale: Hale Lv 1 Warrior | Wears: male; warm grey cloth hood; empty hands
