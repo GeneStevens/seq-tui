@@ -1,5 +1,5 @@
 ┌─ Your character ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ Crowns 5 | bags 1 of 20 slots | bank 0 of 40 | bind point none yet                                                                       │
+│ Crowns 5 | bags 2 of 20 slots | bank 0 of 40 | bind point none yet                                                                       │
 │ [Gear]  Bags   Stats                                                                                                                     │
 │ Gear worn                                                                                                                                │
 │   Head      -                                                                                                                            │
@@ -35,9 +35,9 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 │──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
-│ Short Sword: Common, Main hand; tradable once                                                                                            │
+│ = Short Sword: Common, Main hand; tradable once                                                                                          │
 │ damage 3-6 / N.Ns                                                                                                                        │
-│                                                                                                                                          │
+│ sidegrade over Short Sword                                                                                                               │
 │ Tab next tab · Up / Down choose · Enter takes it off · out of combat only                                                                │
 │ Esc or C closes · N traders · T trade                                                                                                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

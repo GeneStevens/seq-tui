@@ -1,23 +1,23 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Dunstan Reeve <Weaponsmith>, 3m N away. You have 2 crowns.                                     ││ hale  Lv 3 Warrior           | 2 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ XP ------------------------- 90 to Lv 4│
-│> ▲ Cudgel Common                 45, short 43 │> ▲ Short Sword Common                   pays 4 ││ Atk off | none                         │
-│  ▲ Short Sword Common            60, short 58 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  ▲ Dirk Common                   55, short 53 │                                                │└────────────────────────────────────────┘
-│  x Ashwood Staff Common          55, short 53 │                                                │┌─ Your character (C: tab) ──────────────┐
-│  ▲ Flanged Mace Common         110, short 108 │                                                ││ [Gear]  Bags   Stats                   │
-│  ▲ Long Sword Common           110, short 108 │                                                ││ Head      -                            │
-│  ▲ Stiletto Common             110, short 108 │                                                ││ Chest     -                            │
-│  x Yew Staff Common            110, short 108 │                                                ││ Legs      -                            │
-│  ▲ Spiked Mace Common          120, short 118 │                                                ││ Hands     -                            │
-│  ▲ Broad Sword Common          120, short 118 │                                                ││ Feet      -                            │
-│  ▲ Poniard Common              120, short 118 │                                                ││ Ring 1    -                            │
-│  x Elder Staff Common          120, short 118 │                                                ││ Ring 2    -                            │
-│  x Tempered Mace Fine          195, short 193 │                                                ││ Neck      -                            │
-│  x Tempered Sword Fine         250, short 248 │                                                ││ Main hand -                            │
-│  x Tempered Stiletto Fine      288, short 286 │                                                ││ Off hand  -                            │
-│  x Tempered Staff Fine         307, short 305 │                                                ││                                        │
+│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ MP 40/48 ########################----- │
+│> ▲ Cudgel Common                 45, short 43 │> ▲ Short Sword Common                   pays 4 ││ XP ------------------------- 90 to Lv 4│
+│  ▲ Short Sword Common            60, short 58 │                                                ││ Atk off | none                         │
+│  ▲ Dirk Common                   55, short 53 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  x Ashwood Staff Common          55, short 53 │                                                │└────────────────────────────────────────┘
+│  ▲ Flanged Mace Common         110, short 108 │                                                │┌─ Your character (C: tab) ──────────────┐
+│  ▲ Long Sword Common           110, short 108 │                                                ││ [Gear]  Bags   Stats                   │
+│  ▲ Stiletto Common             110, short 108 │                                                ││ Head      -                            │
+│  x Yew Staff Common            110, short 108 │                                                ││ Chest     -                            │
+│  ▲ Spiked Mace Common          120, short 118 │                                                ││ Legs      -                            │
+│  ▲ Broad Sword Common          120, short 118 │                                                ││ Hands     -                            │
+│  ▲ Poniard Common              120, short 118 │                                                ││ Feet      -                            │
+│  x Elder Staff Common          120, short 118 │                                                ││ Ring 1    -                            │
+│  x Tempered Mace Fine          195, short 193 │                                                ││ Ring 2    -                            │
+│  x Tempered Sword Fine         250, short 248 │                                                ││ Neck      -                            │
+│  x Tempered Stiletto Fine      288, short 286 │                                                ││ Main hand -                            │
+│  x Tempered Staff Fine         307, short 305 │                                                ││ Off hand  -                            │
 │  x Heavy Mace Fine             461, short 459 │                                                ││                                        │
 │  x Heavy Sword Fine            538, short 536 │                                                ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
@@ -29,13 +29,13 @@
 │ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││                                        │
 │ sell all junk ok                                                                               ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Dunstan Reeve: The tempered work takes iron I do not have to spare. The price on the… ─┐
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Dunstan Reeve: Come back at level six and I will have something heavier for you. Tem… ─┐
 │   16:04:03.2 Tip: tradable once means one trade to another player, then it is bound to them.                                             │
-│   16:04:03.2 Dunstan Reeve says: Blades, maces and staves. A good edge earns its keep. Come back at level five and I will have something │
-│                heavier for you. The tempered work takes iron I do not have to spare. The price on the slate is chalked, rubbed out and   │
-│                chalked higher.                                                                                                           │
+│   16:04:03.2 Dunstan Reeve says: Looking for a blade, a mace or a staff? Then you've found the right forge. I make a good edge, and I'm  │
+│                not shy of saying so to anyone who will stand still long enough to hear it. Come back at level six and I will have        │
+│                something heavier for you. Tempered work eats iron I can't spare, so the price keeps climbing. Don't look at me like that!│
+│                Blame the road, or whoever cut it.                                                                                        │
 │ + 16:04:03.2 You sell your junk (2 items) to Dunstan Reeve for 2 crowns                                                                  │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

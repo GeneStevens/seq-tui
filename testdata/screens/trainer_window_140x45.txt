@@ -1,45 +1,45 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Gorran Stoutarm <Warrior Trainer>, 0m here away. You have 176 crowns.                          ││ hale  Lv 3 Warrior         | 176 crowns│
 │                                                                                                ││ HP 138/164 ######################----- │
-│ You are level 3. Enter buys the ability under the cursor.                                      ││ XP ------------------------- 90 to Lv 4│
-│  Taunt                  level 1   known                                                        ││ Atk off | none                         │
-│  Bash                   level 1   known                                                        ││ Auto-retaliate: ON  (Ctrl+R)           │
-│> Second Wind            level 3   45 crowns                                                    │└────────────────────────────────────────┘
-│  Bulwark Stance         level 5   75 crowns                                                    │┌─ Target ───────────────────────────────┐
+│ You are level 3. Enter buys the ability under the cursor.                                      ││ MP 48/48 ############################# │
+│  Taunt                  level 1   known                                                        ││ XP ------------------------- 90 to Lv 4│
+│  Bash                   level 1   known                                                        ││ Atk off | none                         │
+│> Second Wind            level 3   45 crowns                                                    ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Bulwark Stance         level 5   75 crowns                                                    │└────────────────────────────────────────┘
+│  Defensive Stance       level 5   75 crowns                                                    │┌─ Target ───────────────────────────────┐
 │  Cleave                 level 7   105 crowns                                                   ││ no target (Tab to choose)              │
 │  Rallying Shout         level 9   135 crowns                                                   ││                                        │
 │  Sunder                 level 11  165 crowns                                                   ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────│└────────────────────────────────────────┘
-│ Second Wind: For a short while, a share of the damage you deal comes back to you as health. Use│┌─ Nearby ───────────────────────────────┐
-│ it in the thick of a long fight.                                                               ││ & Thornwick Contract Boa… 52m SE [new] │
+│ Second Wind: For a short while, a share of the damage you deal comes back to you as health, and│┌─ Nearby ───────────────────────────────┐
+│ your Endurance comes back quickly. Use it in the thick of a long fight.                        ││ & Thornwick Contract Boa… 52m SE [new] │
 │                                                                                                ││ ! Tamsin Hale <Watch Gre… 54m SE [new] │
 │                                                                                                ││ T Gorran Stoutarm <Warrior Tr… 0m here │
 │                                                                                                ││ T Mother Elswyth <Cleric Traine… 16m E │
 │                                                                                                ││ $ Dunstan Reeve <Weaponsmith>   23m SE │
-│                                                                                                ││ g Town Guard <Thornwick Watch>   24m E │
+│                                                                                                ││ g Town Guard <Thornwick Watch>   26m E │
 │                                                                                                ││ T Pip Nettle <Rogue Trainer>     32m E │
 │                                                                                                ││ Q Hobb Tanner <Master of the Hi… 32m S │
 │                                                                                                ││ $ Barnaby Tuck <General Goods>  42m SE │
 │                                                                                                ││ $ Hilda Brasswick <Armourer>     42m S │
 │                                                                                                ││ T Ormond Quill <Wizard Trainer>  48m E │
+│                                                                                                ││ g Town Guard <Thornwick Watch>   49m S │
+│                                                                                                ││ Q The Roll of the Hearth <Kept… 50m SE │
 │                                                                                                ││ Q Ambrose Fenwick <Master of t… 52m SE │
-│                                                                                                ││ H Isolde Fenn <Binder>          54m SE │
-│                                                                                                ││ $ Corwen Pell <Wool Guild Mistr… 56m E │
-│                                                                                                ││ g Town Guard <Thornwick Watch>   57m S │
-│ Enter acts · Esc back                                                                          ││ T Ser Aldric Vane <Paladin Trai… 64m E │
-│ The answer is on the status line; every denial says why.                                       ││ +6 more                                │
+│ Enter acts · Esc back                                                                          ││ H Isolde Fenn <Binder>          54m SE │
+│ The answer is on the status line; every denial says why.                                       ││ +10 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Hilda Brasswick says: Hide for the brawlers, linen and wool for the casters. All sewn on Tanner's Row. Armour is cheaper    │
-│                than a healer's patience. The banded work is dearer than it was last month. Iron is short, and so is the Watch's purse.   │
-│                Pay or wait.                                                                                                              │
+┌─ [Events: short · v: all]  Chat •6  Party ─ [say] Gorran Stoutarm: Thirty spears is all Hartley's got. I've told her she wants fifty s… ─┐
+│   16:04:03.2 Hilda Brasswick says: Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for all that  │
+│                arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your fingers on the seams. Banded? That's dearer │
+│                than last month. Iron's short, and so is the Watch's purse, seeing as they owe me two months already and still come in    │
+│                here wanting more! Pay now or wait, it's all one to me.                                                                   │
 │ + 16:04:03.2 You buy Tanned Cap from Hilda Brasswick for 24 crowns                                                                       │
 │   16:04:03.2 Tip: tradable once means one trade to another player, then it is bound to them.                                             │
-│   16:04:03.2 Gorran Stoutarm says: Stand your ground and the rest will follow. Show me you can take a hit. Taunt first, then bash.       │
-│                Everything else is patience. Open with Bash, keep Second Wind for long fights, and Taunt pulls a mob off a friend.        │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
+│   16:04:03.2 Gorran Stoutarm says: Another warrior? Stand your ground. Feet apart. Wider! Now let me see you take a hit without folding  │
+│                up like a wet sack. Open with Bash. It rattles them, and it'll knock a spell clean out of a goblin's mouth. Second Wind is│
+│                for the long, ugly fights, the ones where your arms go heavy and you start wondering who'll carry you home. And if        │
+│                something's chewing on a friend of yours, Taunt it. Thirty spears is all Hartley's got. I've told her she wants fifty     │
+│                since before you could hold a stick. Still telling her.                                                                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | Trainers' Lane, Thornwick | road: faster, 125% | heard 0.4s ago                                                     ? help  q quit

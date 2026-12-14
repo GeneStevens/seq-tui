@@ -436,7 +436,7 @@ func TestEconomyScreens(t *testing.T) {
 		wants []string
 	}{
 		{"class_menu", []string{"Class (the server's menu)", "> 6  Druid", "healer + spell", "Starts with, free:", "Thorn Bolt"}},
-		{"character_bags", []string{"Your character", "Items carried", "Scuttler Blade", "Worn Cap", "Crowns 5"}},
+		{"character_bags", []string{"Your character", "Items carried", "Scuttler Blade", "Worn Cap", "Crowns 0"}}, // the coin is on the ground until walked to (D192), as the scenario holds,
 		{"character_gear", []string{"Worn Cap Common", "Main hand", "Scuttler Blade", "tradable once"}},
 		{"vendor", []string{"Testgrounds Vendor", "For sale (Enter buys one)", "Worn Cap", "Padded Vest", "You carry (Enter sells one)"}},
 		{"trainer", []string{"Wizard Trainer", "Glyphshield", "45 crowns", "known"}},

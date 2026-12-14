@@ -14,8 +14,8 @@ Roll), `v0.0.0-20261214063149-4d1caa1ea1bc`, fetched into the module cache by th
 test itself. The server is seq's in-process `testserver` (the packages `seqd` is
 built from, on a manual clock), not the `seqd` binary on PostgreSQL.
 
-**Run it** (the end-to-end lane; it is not in `make verify`, whose scenarios are of
-the world `go.mod` pins):
+**Run it** (the end-to-end lane; it is not in `make verify`, whose scenarios run on
+the same world: `go.mod` pins seq-world at `4d1caa1`, as the check does):
 
     go test -tags e2e ./app -run TestRelease -count=1
 

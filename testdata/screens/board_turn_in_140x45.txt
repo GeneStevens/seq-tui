@@ -1,14 +1,15 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│ Thornwick Contract Board <Jobs for the Downs> | you hold 1 of 3 contracts | 0 crowns           ││ Hale  Lv 1 Warrior           | 0 crowns│
+│ Thornwick Contract Board <Jobs for the Downs> | you hold 1 of 3 contracts | 7 crowns           ││ Hale  Lv 1 Warrior           | 7 crowns│
 │ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ HP 130/130 ########################### │
-│> Boars in the Barley             Hunt   L1-3  │> Wolves at Wickett Mill                 READY  ││ XP #####-------------------- 32 to Lv 2│
-│  Word from Wickett Mill          Scout  L1-3  │                                                ││ Atk off | none                         │
-│  Tusks for the Miller            Gather L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  Cutpurses on the Barleycr… opens at level 2  │                                                │└────────────────────────────────────────┘
-│  Clear the Roadside Bandits opens at level 4  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│  The Greywood Pack          opens at level 4  │                                                ││ First Steps                            │
-│  Tusks for the Carver       opens at level 4  │                                                ││ Step 1 of 4                            │
-│  Report from Millrace Ford  opens at level 4  │                                                ││ Speak to Tamsin Hale, the Watch        │
+│> Boars in the Barley             Hunt   L1-3  │> Wolves at Wickett Mill                 READY  ││ MP 40/40 ############################# │
+│  Word from Wickett Mill          Scout  L1-3  │                                                ││ XP #####-------------------- 32 to Lv 2│
+│  Tusks for the Miller            Gather L1-3  │                                                ││ Atk off | none                         │
+│  Cutpurses on the Barleycr… opens at level 2  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Clear the Roadside Bandits opens at level 4  │                                                │└────────────────────────────────────────┘
+│  The Greywood Pack          opens at level 4  │                                                │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│  Tusks for the Carver       opens at level 4  │                                                ││ First Steps                            │
+│  Report from Millrace Ford  opens at level 4  │                                                ││ Step 1 of 4                            │
+│                                                                                                ││ Speak to Tamsin Hale, the Watch        │
 │                                                                                                ││ Greeter, here in Hawthorn Square.      │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Target ───────────────────────────────┐
@@ -19,27 +20,26 @@
 │                                                                                                │┌─ Contracts (K) ────────────────────────┐
 │                                                                                                ││ Wolves at Wickett Mill           READY │
 │                                                                                                │└────────────────────────────────────────┘
-│                                                                                                │┌─ Nearby ───────────────────────────────┐
-│────────────────────────────────────────────────────────────────────────────────────────────────││ & Thornwick Contract … 4m NW [hand in] │
-│ Wolves at Wickett Mill: Hunt, 4 of 4 killed.                                                   ││ ! Tamsin Hale <Watch Gr… 6m N [step 1] │
-│ Kill 4 wolves in the Thornwick Downs. They have been circling the millpond at Wickett Mill,    ││ g Town Guard <Thornwick Watch>   5m SW │
-│ west of the river.                                                                             ││ Q Ambrose Fenwick <Master of the… 7m W │
-│ Pays 31 XP and 14 crowns.                                                                      ││ H Isolde Fenn <Binder>          14m NE │
-│ Finished: hand it in at Thornwick Contract Board <Jobs for the Downs>, 4m NW.                  ││ $ Barnaby Tuck <General Goods>  15m NW │
-│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ $ Corwen Pell <Wool Guild Mist… 19m NE │
-│ Up / Down choose. The answer is on the status line; every refusal says why.                    ││ +15 more                               │
+│────────────────────────────────────────────────────────────────────────────────────────────────│┌─ Nearby ───────────────────────────────┐
+│ Wolves at Wickett Mill: Hunt, 4 of 4 killed.                                                   ││ & Thornwick Contract … 3m NW [hand in] │
+│ 4 wolves wanted dead in the Thornwick Downs. They've been circling the millpond at Wickett     ││ ! Tamsin Hale <Watch Gr… 5m N [step 1] │
+│ Mill, west of the river. Old Wickett's had enough!                                             ││ Q Ambrose Fenwick <Master of the… 6m W │
+│ Pays 31 XP and 14 crowns.                                                                      ││ Q The Roll of the Hearth <Kept … 12m N │
+│ Finished: hand it in at Thornwick Contract Board <Jobs for the Downs>, 3m NW.                  ││ H Isolde Fenn <Binder>          13m NE │
+│ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││ $ Barnaby Tuck <General Goods>  14m NW │
+│ Up / Down choose. The answer is on the status line; every refusal says why.                    ││ +20 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Your target Meadow Wolf is gone                                                                                             │
-│   16:04:03.2 You stop attacking                                                                                                          │
-│   16:04:03.2 Meadow Wolf dropped 1 crown                                                                                                 │
-│   16:04:03.2 Meadow Wolf is dead: the fight is over                                                                                      │
-│   16:04:03.2 You are out of combat                                                                                                       │
-│ + 16:04:03.2 You gain 2 experience                                                                                                       │
-│ + 16:04:03.2 Wolves at Wickett Mill: 4 of 4                                                                                              │
+┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
 │   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf is out of view                                                                                                  │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
 │   16:04:03.2 entered Thornwick                                                                                                           │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Hawthorn Square, Thornwick | First Steps 1/4 | → Talk to Tamsin Hale, 6m N | road: faster, 125% | heard 0.4s ago    ? help  q quit
+ ONLINE | Hawthorn Square, Thornwick | First Steps 1/4 | → Talk to Tamsin Hale, 5m N | road: faster, 125% | heard 0.4s ago    ? help  q quit

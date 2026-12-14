@@ -83,15 +83,31 @@ func TestMarksPointerAndHintsAlongFirstSteps(t *testing.T) {
 		w.Advance(time.Second)
 		for _, sz := range [][2]int{{140, 45}, {80, 24}} {
 			s := p.Screen(sz[0], sz[1])
-			if !pointer("Gorran").MatchString(mapPart(s, sz[0])) {
-				t.Errorf("%v: no pointer to Gorran at the edge of the map:\n%s", sz, s)
-			}
 			if st := lastRow(s); !strings.Contains(st, "→ Talk to Gorran Stoutarm") {
 				t.Errorf("%v: the status line: %q", sz, st)
 			}
 			// Nearby is short here (the quest text is long): the first person in it is the board.
 			if !strings.Contains(s, "<Jobs for the Downs>") && !strings.Contains(s, "<Warrior Trainer>") && !strings.Contains(s, "<Watch Greeter>") && sz[0] == 140 {
 				t.Errorf("%v: Nearby does not show the title:\n%s", sz, s)
+			}
+		}
+		// The map now takes in the whole town from the square (Thornwick's view radius
+		// is 35 m, not 20), so Gorran is on it from the start, where he was at its
+		// edge: the walk east, along Gatehouse Way, puts him off the 140 x 45 map
+		// again. The 80 x 24 map is coarser still and holds the whole town wherever
+		// the character stands, so there his own mark shows where he is (the pointer
+		// is for what lies off the map, and is drawn only then).
+		walkVia(t, w, p, [2]int64{104000, 45000})
+		for _, sz := range [][2]int{{140, 45}, {80, 24}} {
+			s := p.Screen(sz[0], sz[1])
+			if sz[0] == 140 && !pointer("Gorran").MatchString(mapPart(s, sz[0])) {
+				t.Errorf("%v: no pointer to Gorran at the edge of the map:\n%s", sz, s)
+			}
+			if sz[0] == 80 && !strings.Contains(mapPart(s, sz[0]), "!") {
+				t.Errorf("%v: no ! for Gorran on the map:\n%s", sz, s)
+			}
+			if st := lastRow(s); !strings.Contains(st, "→ Talk to Gorran Stoutarm") {
+				t.Errorf("%v: the status line: %q", sz, st)
 			}
 		}
 		p.Golden("marks_pointer_trainer")
@@ -105,7 +121,7 @@ func TestMarksPointerAndHintsAlongFirstSteps(t *testing.T) {
 	})
 
 	w.Step("then the board", func() {
-		walkVia(t, w, p, [2]int64{60000, 73000}, [2]int64{60000, 45000}, [2]int64{57000, 45000}, [2]int64{57000, 39000})
+		walkVia(t, w, p, [2]int64{60000, 73000}, [2]int64{60000, 45000}, [2]int64{57000, 45000}, [2]int64{57000, 36000}) // 4 m south of the board: 1 m away, it shares the character's map cell and the @ hides its &
 		s := p.Screen(140, 45)
 		if !strings.Contains(s, "→ Take a contract") || !strings.Contains(s, "[step 3]") || !strings.Contains(mapPart(s, 140), "&") {
 			t.Errorf("at the board:\n%s", s)
@@ -123,12 +139,14 @@ func TestMarksPointerAndHintsAlongFirstSteps(t *testing.T) {
 				t.Errorf("%v: the status line does not name the gate: %q", sz, st)
 			}
 		}
-		walkVia(t, w, p, [2]int64{108000, 45000})
+		walkVia(t, w, p, [2]int64{57000, 45000}, [2]int64{108000, 45000})
 		s := p.Screen(140, 45)
 		if !strings.Contains(s, "[next door]") || !strings.Contains(mapPart(s, 140), "D") {
 			t.Errorf("the next door is not marked on the way to it:\n%s", s)
 		}
-		walkVia(t, w, p, [2]int64{114000, 45000})
+		// The East Gate door stands at x 117.5 m (the wall gap), 3.5 m past its place marker;
+		// the walk stops within 3 m of its point.
+		walkVia(t, w, p, [2]int64{118000, 45000})
 		for _, sz := range [][2]int{{140, 45}, {80, 24}} {
 			s := p.Screen(sz[0], sz[1])
 			if h := hintRow(s); !strings.Contains(h, "E: go through the East Gate to the Thornwick Downs") {

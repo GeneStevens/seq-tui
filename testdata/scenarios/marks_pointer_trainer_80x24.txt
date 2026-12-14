@@ -1,24 +1,24 @@
-┌─ Thornwick — Hawthorn Square, at 60,45 m, nort… ─┐┌─ You ────────────────────┐
-│▲ Gorran 52m·           ···                ###### ││ Hale  Lv 1 Warrior  | 0cr│
-│  #######····      ·············           ###### ││ HP 130/130 ############# │
-│  #######··$·      ··········$··           ###### ││ XP ----------- 40 to Lv 2│
-│  #######············$·····H······················││ Atk off Ret ON | none    │
-│  #######··Q·············@········g··············D│└──────────────────────────┘
-│  #######····      ····&···········Q·········Q····│┌─ Quest chain (Ctrl+K) ───┐
-│  #######··$·      ··Q··········    $    ######## ││ First Steps              │
-│  #######····######·············      B  ######## ││ Step 2 of 4              │
-│  #######····######                ############## ││ Speak to your class      │
+┌─ Thornwick — Gatehouse Way, at 102,45 m, north… ─┐┌─ You ────────────────────┐
+│# #!#·#T###T###T####T###T#···#░                   ││ Hale  Lv 1 Warrior  | 0cr│
+│#####························#░                   ││ HP 130/130 ############# │
+│#####···      ··         #####░                   ││ MP 40/40 ############### │
+│#####·$·   ·····$··      #####░                   ││ XP ----------- 40 to Lv 2│
+│#####·Q·····$·QH·······g·@···D░                   ││ Atk off Ret ON | none    │
+│#####···   ·Q&··^·······######░                   │└──────────────────────────┘
+│#####·$·###········     ######░                   │┌─ Quest chain (Ctrl+K) ───┐
+│#####···### ####### ####Q#Q###░                   ││ First Steps              │
+│#####···### ####### ###$#### #░                   ││ Step 2 of 4              │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •4  Party ─ [say] Tamsin Hale: Speak to yo… ─┐
-│                watch-house, if you want the Watch's work.                    │
+┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Tamsin Hale: Speak to yo… ─┐
+│                family one.                                                   │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on  │
 │                Trainers' Lane, by the north wall (warriors at the west end,  │
 │                druids at the east), for your first lesson.                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- G: talk to Tamsin Hale <Watch Greeter>                                         
- ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 53m NW     ? help  q quit
+ Walk: Option-click or arrows · M: large map · C: chat · ?: help                
+ ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 91m W      ? help  q quit

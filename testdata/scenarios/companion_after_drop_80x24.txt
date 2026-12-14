@@ -1,13 +1,13 @@
 ┌─ Thornwick Downs, at 350,100 m, north up ────────┐┌─ You ────────────────────┐
-│                      """""""""""""""""           ││ hale  Lv 5 Warrior  | 0cr│
-│                      """""""""""""""""           ││ HP 198/198 ############# │
-│                      """"""""""""""""            ││ XP ---------- 145 to Lv 6│
-│                      """""""                     ││ Atk off Ret ON | none    │
-│                         @                        │└──────────────────────────┘
-│                                                  │┌─ Companion, caster ──────┐
-│                                                  ││ Watch Spellcaster  Lv 5  │
-│                                                  ││ HP 89/89 ############### │
-│                                                  ││ MP 242/242 ############# │
+│  """"""""""""""      c"""""""""c          ░      ││ hale  Lv 5 Warrior  | 0cr│
+│     """""""           """"""""""          ░      ││ HP 198/198 ############# │
+│                       """m"""""""         ░      ││ MP 40/56 ##########----- │
+│                        """"""""           ░      ││ XP ---------- 154 to Lv 6│
+│    c       c        m   @      m          ░      ││ Atk off Ret ON | none    │
+│                                           ░      │└──────────────────────────┘
+│                                           ░      │┌─ Companion, caster ──────┐
+│                                           ░      ││ Watch Spellcaster  Lv 5  │
+│                                           ░      ││ HP 89/89 ############### │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
@@ -20,5 +20,5 @@
 │   16:04:03.2 Your companion is back                                          │
 │   16:04:03.2 Watch Spellcaster comes into view                               │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- Walk: Option-click or arrows · M: large map · C: chat · ?: help                
+ Tab: target · F: attack                                                        
  ONLINE | Thornwick Downs | heard N.Ns ago | reconnected          ? help  q quit

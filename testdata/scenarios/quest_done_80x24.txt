@@ -1,24 +1,24 @@
-┌─ Thornwick — Watch House Yard, at 103,40 m, no… ─┐┌─ You ────────────────────┐
-│·············           ######  #░                ││ hale  Lv 6 Warrior | 40cr│
-│··········$··           ######  #░                ││ HP 215/215 ############# │
-│··$·····H·······················#░                ││ XP ######----- 62 to Lv 7│
-│······!·······················D··░                ││ Atk off Ret ON | none    │
-│····&···········Q········@Q·····#░                │└──────────────────────────┘
-│··Q··········    !    ########  #░                │┌─ Quest ──────────────────┐
-│·············      B  ########  #░                ││ [x] 2. Break the Ra…done │
-│                ##############  #░                ││ Quest done! Choose your  │
-│  ###### #####  ##############  #░                ││ recruit's role: G at     │
+┌─ Thornwick — Watch House Yard, at 103,20 m, no… ─┐┌─ You ────────────────────┐
+│#####·$·   ·····$··      #####░                   ││ hale  Lv 6 Warrior | 40cr│
+│#####·Q·····$·!H····g········D░                   ││ HP 215/215 ############# │
+│#####···   ·Q&··^·······######░                   ││ MP 40/60 ##########----- │
+│#####·$·###········     ######░                   ││ XP ######----- 83 to Lv 7│
+│#####···### ####### ####Q@Q###░                   ││ Atk off Ret ON | none    │
+│#####···### ####### ###$#### #░                   │└──────────────────────────┘
+│#    ···    ####### Q!B^#### #░                   │┌─ Quest ──────────────────┐
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                   ││ [x] 2. Break the Ra…done │
+│                                                  ││ Quest done! Choose your  │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhosyn Hartley: … ─┐
-│                those the Watch can trust. Prove yourself first, and come and │
-│                see me.                                                       │
+┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley:… ─┐
+│                lost their grain twice this season. Has Goodman Hatch had any │
+│                use of you yet? When he trusts you, I might.                  │
 │   16:04:03.2 You have earned a house companion                               │
 │ + 16:04:03.2 You hand in Break the Raiding Party: 100 experience, 40 crowns  │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- G: talk to Captain Rhosyn Hartley <Watch Captain>                              
+ G: talk to Captain Rhoswen Hartley <Watch Captain>                             
  ONLINE | Watch House Yard, Thornwick | heard N.Ns ago            ? help  q quit

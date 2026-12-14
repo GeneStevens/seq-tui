@@ -1,41 +1,41 @@
 ┌─ Contract board ───────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Thornwick Contract Board <Jobs for the Downs> | you hold 1 of 3 contracts | 0 crowns           ││ Hale  Lv 1 Warrior           | 0 crowns│
 │ On offer now (Enter takes it)                 │ You hold (Enter hands in, X gives up)          ││ HP 130/130 ########################### │
-│  Boars in the Barley             Hunt   L1-3  │> Word from Wickett Mi… 0/1 — go to the marker  ││ XP ------------------------- 40 to Lv 2│
-│> Wolves at Wickett Mill          Hunt   L1-3  │                                                ││ Atk off | none                         │
-│  Tusks for the Miller            Gather L1-3  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  Cutpurses on the Barleycr… opens at level 2  │                                                │└────────────────────────────────────────┘
-│  Clear the Roadside Bandits opens at level 4  │                                                │┌─ Your character (C: tab) ──────────────┐
-│  The Greywood Pack          opens at level 4  │                                                ││ [Gear]  Bags   Stats                   │
-│  Tusks for the Carver       opens at level 4  │                                                ││ Head      -                            │
-│  Report from Millrace Ford  opens at level 4  │                                                ││ Chest     -                            │
+│  Boars in the Barley             Hunt   L1-3  │> Word from Wickett Mi… 0/1 — go to the marker  ││ MP 40/40 ############################# │
+│> Wolves at Wickett Mill          Hunt   L1-3  │                                                ││ XP ------------------------- 40 to Lv 2│
+│  Tusks for the Miller            Gather L1-3  │                                                ││ Atk off | none                         │
+│  Cutpurses on the Barleycr… opens at level 2  │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  Clear the Roadside Bandits opens at level 4  │                                                │└────────────────────────────────────────┘
+│  The Greywood Pack          opens at level 4  │                                                │┌─ Your character (C: tab) ──────────────┐
+│  Tusks for the Carver       opens at level 4  │                                                ││ [Gear]  Bags   Stats                   │
+│  Report from Millrace Ford  opens at level 4  │                                                ││ Head      -                            │
+│                                                                                                ││ Chest     -                            │
 │                                                                                                ││ Legs      -                            │
 │                                                                                                ││ Hands     -                            │
 │                                                                                                ││ Feet      -                            │
 │                                                                                                ││ Ring 1    -                            │
 │                                                                                                ││ Ring 2    -                            │
 │                                                                                                ││ Neck      -                            │
-│                                                                                                ││ Main hand -                            │
+│                                                                                                ││ Main hand Worn Short Sword             │
 │                                                                                                ││ Off hand  -                            │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
 │ Word from Wickett Mill: Scout, go to the marker.                                               ││                                        │
-│ Walk out to Wickett Mill, west of the river, and return to the board with word that the road is││                                        │
-│ clear.                                                                                         ││                                        │
+│ Walk out to Wickett Mill, west of the river, and bring word back to this board that the road is││                                        │
+│ clear. It shouldn't take you long.                                                             ││                                        │
 │ Pays 20 XP and 8 crowns.                                                                       ││                                        │
 │ Not finished yet.                                                                              ││                                        │
 │ Tab offered / held · Enter take / hand in · X give up · Esc back                               ││                                        │
 │ Up / Down choose. The answer is on the status line; every refusal says why.                    ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Hunts, hauls and scouting: every job is paid in crowns and… ─┐
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
 │ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
 │                /dismiss gives it up for good.                                                                                            │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You take the contract Word from Wickett Mill                                                                                │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

@@ -1,22 +1,22 @@
- EVENT  Harvest Raid: Goblins pour out of the east to raid the harvest at Barle…
+ EVENT  Harvest Raid: Goblins are coming out of the east to raid the harvest at…
 ┌─ Thornwick Downs, at 110,319 m, north up ────────┐┌─ You ────────────────────┐
-│""     c        ····        ; "";"""""""c"^"""" ≈≈││ hale  Lv 8 Warrior  | 0cr│
-│""              ····          ""^""c""""""^"""" ≈≈││ HP 165/249 ########----- │
-│"              ·····         """^""c""c""c^"""" ≈≈││ XP ---------- 202 to Lv 9│
-│"              ····          """^^^^^"^^^^^"""" ≈≈││ Atk off Ret ON | none    │
-│               ····      @   """""""""""""""""  ≈≈│└──────────────────────────┘
-│               ····          """"""""c""""""""  ≈≈│┌─ Target ─────────────────┐
-│              ····           """""""""""""""""  ≈≈││ no target (Tab to choose)│
-│          c  ·····            """"""""""""""""  ≈≈││                          │
-└──────────────────────────────────────────────────┘└──────────────────────────┘
+│░   """""""""       ···     "^^^;^c^"" ≈≈≈        ││ hale  Lv 8 Warrior  | 0cr│
+│░  """"""""""  c    ···    ;";ccc"v^""≈≈≈≈        ││ HP 165/249 ########----- │
+│░   """"""""        ···     "^"cc"c^""≈≈≈≈     c  ││ MP 68/68 ############### │
+│░    """"c""       ···      "^^^"^^^""≈≈≈≈        ││ XP ---------- 258 to Lv 9│
+│░  c               ···   @  """"c""""c≈≈≈≈        ││ Atk off Ret ON | none    │
+│░              c  ····  c   """""""""  ≈≈≈        │└──────────────────────────┘
+│░                ····       """""""""" ≈≈≈        │                            
+│░               ····        "c"""""""" ≈≈≈≈       │                            
+└──────────────────────────────────────────────────┘                            
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│ * 16:04:03.2 Goblins pour out of the east to raid the harvest at Barleycross.│
-│                Defend the farms!                                             │
+│ * 16:04:03.2 Goblins are coming out of the east to raid the harvest at       │
+│                Barleycross. Defend the farms!                                │
 │                                                                              │
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘

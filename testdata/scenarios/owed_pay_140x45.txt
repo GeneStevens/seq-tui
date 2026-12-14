@@ -1,27 +1,27 @@
  EVENT  Harvest Raid: 2 got through.                                                                                                        
-┌─ Thornwick Downs — Thornwick Gate, at 6,225 m, north up ───────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│                                         ░                                                      ││ hale  Lv 12 (max) Warrior   | 30 crowns│
-│                                         ░                                               Q      ││ HP 317/317 ########################### │
-│                                         ░                                                 ;    ││ XP ########################### 1772 max│
-│                                         ░                                                      ││ Atk off Ret ON | none                  │
-│                                         ░               """"""""""""""""""""                   │└────────────────────────────────────────┘
-│                                         ░               """"""""""""""""""""                   │┌─ Target ───────────────────────────────┐
-│                                         ░                                                      ││ no target (Tab to choose)              │
-│                                         ░                                                      ││                                        │
-│                                         ░                                                      ││                                        │
-│                                         ░···················································   │└────────────────────────────────────────┘
-│                                         ░······················································│┌─ Nearby ───────────────────────────────┐
-│                                         ░······@·····◆·········································││ D Town Gate                    0m here │
-│                                         ░······················································││ ◆ Barleycross   6m E raiders head here │
-│                                         ░······················································││ Q Hew Wickett <Miller>          42m NE │
-│                                         ░······················································││ ; Wickett Mill      42m E scout marker │
-│                                         ░                                        ··············││ v Brigands' Rise  54m E raiders gather │
-│                                         ░                                                      ││ Q Tobias Hatch <Headman of Barl… 60m E │
-│                                         ░               """""""""""""""""""""""""""""""""""""""││ ; Barleycross       65m E scout marker │
-│                                         ░               """""""""""""""""""""""""""""""""""""""││ ; Brigands' Road … 139m E scout marker │
-│                                         ░                                                      ││ H The Ford Shrine <Wayside Shr… 148m E │
-│                                         ░                                                      ││ ; The Ford Shrine  148m E scout marker │
-│                                         ░                                                      ││ +19 more                               │
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m, north up ──────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│                                        ░                                         ······        ││ hale  Lv 12 (max) Warrior   | 35 crowns│
+│                                        ░       m                #######          ······        ││ HP 317/317 ########################### │
+│                                        ░      c                 ####### ≈≈≈≈≈####·····#####    ││ MP 84/84 ############################# │
+│                                        ░                        ####### ≈≈≈≈≈####·····#####    ││ XP ########################### 2238 max│
+│                                        ░                        ####### ≈≈≈≈≈####·····#####    ││ Atk off Ret ON | none                  │
+│                                        ░                                       Q ····· #Q####  │└────────────────────────────────────────┘
+│                                        ░                           ;             ····· ######  │┌─ Target ───────────────────────────────┐
+│                                        ░        """"""""""""                     ··;·· ######""││ no target (Tab to choose)              │
+│                                        ░        """"""""""""                     ····· """"""""││                                        │
+│                                        ░  ^^                                     ·····         ││                                        │
+│                                        ░··^^···················································│└────────────────────────────────────────┘
+│                                        ░···D···@··············*··············v·················│┌─ Nearby ───────────────────────────────┐
+│                                        ░·······················································││ ◆ Barleycross   1m W raiders head here │
+│                                        ░··^^···················································││ D Town Gate                       7m W │
+│                                        ░  ^^                                                   ││ * Goblin Charm Bead              23m E │
+│                                        ░        """"""""""""""""""""""""""""""                 ││ m Meadow Wolf      26m S 45/45 trivial │
+│                                        ░                                                       ││ m Meadow Wolf      30m S 45/45 trivial │
+│                                        ░                                                       ││ m Meadow Wolf      31m N 45/45 trivial │
+│                                        ░                                                       ││ ; Wickett Mill     36m NE scout marker │
+│                                        ░  m                                  c                 ││ Q Hew Wickett <Miller>          36m NE │
+│                                        ░      c                                                ││ v Brigands' Rise  47m E raiders gather │
+│                                        ░       m                                               ││ +28 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
@@ -29,17 +29,17 @@
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ x 16:04:03.2 You killed Raiding Goblin                                                                                                   │
-│   16:04:03.2 Your target Raiding Goblin is gone                                                                                          │
-│   16:04:03.2 You stop attacking                                                                                                          │
-│   16:04:03.2 Raiding Goblin dropped 7 crowns                                                                                             │
 │   16:04:03.2 Raiding Goblin is dead: the fight is over                                                                                   │
 │   16:04:03.2 You are out of combat                                                                                                       │
 │   16:04:03.2 Raiding Goblin is out of view                                                                                               │
+│   16:04:03.2 5 crowns crumbles away                                                                                                      │
+│ + 16:04:03.2 You find 5 crowns                                                                                                           │
 │ ! 16:04:03.2 You have no target                                                                                                          │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
+│   16:04:03.2 Meadow Wolf comes into view                                                                                                 │
 │   16:04:03.2 entered Thornwick                                                                                                           │
 │   16:04:03.2 entered Thornwick Downs                                                                                                     │
 │ + 16:04:03.2 owed pay arrived with the join: 30 crowns                                                                                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- E: go through the Town Gate to the Thornwick                                                                                               
+ Tab: target · F: attack                                                                                                                    
  ONLINE | Thornwick Gate, Thornwick Downs | road: faster, 125% | heard N.Ns ago | use door ok                                 ? help  q quit

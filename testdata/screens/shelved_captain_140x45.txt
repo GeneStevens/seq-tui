@@ -1,40 +1,40 @@
 ┌─ Talking ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│ Captain Rhosyn Hartley <Watch Captain>, 1m SE of you                                           ││ hale  Lv 6 Warrior           | 0 crowns│
+│ Captain Rhoswen Hartley <Watch Captain>, 1m E of you                                           ││ hale  Lv 6 Warrior           | 0 crowns│
 │                                                                                                ││ HP 215/215 ########################### │
-│ “Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter.”     ││ XP ------------------------ 162 to Lv 7│
-│ “Wolves and bandits on the near roads, goblins farther out. Go carefully until you are         ││ Atk off | none                         │
-│ seasoned.”                                                                                     ││ Auto-retaliate: ON  (Ctrl+R)           │
-│ “There is a larger task for those the Watch can trust. Prove yourself first, and come and see  │└────────────────────────────────────────┘
-│ me.”                                                                                           │┌─ Target ───────────────────────────────┐
-│                                                                                                ││ no target (Tab to choose)              │
+│ “Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  ││ MP 40/60 ###################---------- │
+│ with wolves and bandits on the near roads and goblins farther out, so go carefully until       ││ XP ------------------------ 183 to Lv 7│
+│ you're seasoned.”                                                                              ││ Atk off | none                         │
+│ “There's a larger task for those the Watch can trust. Prove yourself first, then come and see  ││ Auto-retaliate: ON  (Ctrl+R)           │
+│ me. I don't need heroes — I need people who come back and tell me what they saw.”              │└────────────────────────────────────────┘
+│ “Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had any use  │┌─ Target ───────────────────────────────┐
+│ of you yet? When he trusts you, I might.”                                                      ││ no target (Tab to choose)              │
+│                                                                                                ││                                        │
 │ What they can do for you:                                                                      ││                                        │
-│ > 1  Take a contract                                                                           ││                                        │
-│   2  Turn in a contract                                                                        │└────────────────────────────────────────┘
-│                                                                                                │┌─ Nearby ───────────────────────────────┐
-│ Quests they hold for you:                                                                      ││ ! Jory Fennick <Marlbridg… 20m W [new] │
-│   [locked] Marlbridge Iron: needs level 7                                                      ││ ! Tamsin Hale <Watch Gree… 43m W [new] │
-│   [locked] The Deserter: needs level 9                                                         ││ & Thornwick Contract Board 47m W [new] │
-│   [locked] Beads for the Captain: needs level 9                                                ││ Q Captain Rhosyn Hartley <Watch… 1m SE │
-│   [locked] Too Good a Price: needs level 9                                                     ││ D East Gate                     12m NE │
-│   [locked] Night Boats: needs level 10                                                         ││ B Odalys Penn <Banker>          17m SW │
-│   [locked] Figures and the Warrant: needs level 11                                             ││ Q Godric Ashdown <Reeve>         20m W │
-│   [locked] The Source: needs level 12                                                          ││ T Wynne Greenhollow <Druid Trai… 35m N │
-│                                                                                                ││ $ Corwen Pell <Wool Guild Mistr… 38m W │
-│                                                                                                ││ H Isolde Fenn <Binder>           40m W │
-│                                                                                                ││ T Ser Aldric Vane <Paladin Tra… 41m NW │
-│                                                                                                ││ Q Ambrose Fenwick <Master of th… 51m W │
-│                                                                                                ││ T Ormond Quill <Wizard Trainer> 52m NW │
-│                                                                                                ││ $ Barnaby Tuck <General Goods>   54m W │
-│                                                                                                ││ T Pip Nettle <Rogue Trainer>    65m NW │
-│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ Q Hobb Tanner <Master of the Hi… 75m W │
-│ talk to Captain Rhosyn Hartley ok                                                              ││ +4 more                                │
+│ > 1  Take a contract                                                                           │└────────────────────────────────────────┘
+│   2  Turn in a contract                                                                        │┌─ Nearby ───────────────────────────────┐
+│                                                                                                ││ ! Jory Fennick <Marlbrid… 21m SW [new] │
+│                                                                                                ││ ! Tamsin Hale <Watch Gre… 49m NW [new] │
+│                                                                                                ││ & Thornwick Contract Boa… 51m NW [new] │
+│                                                                                                ││ Q Captain Rhoswen Hartley <Watch… 1m E │
+│                                                                                                ││ Q Maud Hollis <Watch Sergeant>    4m W │
+│                                                                                                ││ $ Hester Linnell <Chandler>      9m SW │
+│                                                                                                ││ B Ottilie Penn <Banker>         17m SW │
+│                                                                                                ││ Q Godric Ashdown <Reeve>        24m SW │
+│                                                                                                ││ D East Gate                     29m NE │
+│                                                                                                ││ $ Margery Pell <Wool Guild Mis… 49m NW │
+│                                                                                                ││ H Isolde Fenn <Binder>          49m NW │
+│                                                                                                ││ Q The Roll of the Hearth <Kept… 52m NW │
+│                                                                                                ││ Q Ambrose Fenwick <Master of th… 53m W │
+│                                                                                                ││ T Wenna Greenhollow <Druid Trai… 54m N │
+│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                           ││ T Ser Aldric Vane <Paladin Tra… 59m NW │
+│ talk to Captain Rhoswen Hartley ok                                                             ││ +8 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   16:04:03.2 Captain Rhosyn Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls; the Downs are another matter. Wolves│
-│                and bandits on the near roads, goblins farther out. Go carefully until you are seasoned. There is a larger task for those │
-│                the Watch can trust. Prove yourself first, and come and see me.                                                           │
-│                                                                                                                                          │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
+│   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
+│                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
+│                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │
+│                come back and tell me what they saw. Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had │
+│                any use of you yet? When he trusts you, I might.                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -42,4 +42,4 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- ONLINE | Watch House Yard, Thornwick | heard 0.4s ago | talk to Captain Rhosyn Hartley ok                                    ? help  q quit
+ ONLINE | Watch House Yard, Thornwick | heard 0.4s ago | talk to Captain Rhoswen Hartley ok                                   ? help  q quit

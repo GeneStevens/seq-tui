@@ -1,5 +1,5 @@
 ┌─ Traders — C: your character ────────────────────────────────────────────────┐
-│ Odalys Penn <Banker>, 2m S away. You have 120 crowns.                        │
+│ Ottilie Penn <Banker>, 2m S away. You have 120 crowns.                       │
 │                                                                              │
 │ Buy 20 more bank slots for 100 crowns? Enter or Y buys, Esc leaves it.       │
 │ You carry (Enter banks one)          │ In the bank, 0 of 40 (Enter takes one)│
@@ -21,4 +21,4 @@
 │ The answer is on the status line; every denial says why.                     │
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 65/130 | Target: none                                                       
- ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 30m W | heard N.Ns ago ? help
+ ONLINE | First Steps 1/4 | → Talk to Tamsin Hale, 41m NW | heard N.Ns ago      

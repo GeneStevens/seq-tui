@@ -74,11 +74,11 @@ func TestUseADraughtAndALoafFromTheBags(t *testing.T) {
 
 func TestBuyVaultSpaceOnConfirm(t *testing.T) {
 	w := scenario.New(t, testserver.Options{Zones: scenario.Town, Accounts: warriorAccount("hale"), Zone: noSpawns})
-	w.Place("ann", "hale", 88000, 33000)
+	w.Place("ann", "hale", 88000, 13000)
 	give(w, "hale", 120)
 	p := w.Login("ann", "hale")
 
-	openTrader(t, p, "Odalys Penn")
+	openTrader(t, p, "Ottilie Penn")
 	p.Golden("vault_offer")
 	// B asks; Esc leaves it.
 	p.Press("B")

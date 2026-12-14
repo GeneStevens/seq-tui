@@ -1,16 +1,17 @@
 ┌─ Contracts ────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ You hold 2 of 3 contracts. Take them at a contract board (G beside it); only your own kills co…││ Hale  Lv 1 Warrior           | 0 crowns│
 │                                                                                                ││ HP 130/130 ########################### │
-│> Wolves at Wickett Mill (Hunt)                                                                 ││ XP ------------------------- 40 to Lv 2│
-│   0 of 4 killed                                                                                ││ Atk off | none                         │
-│   Pays 31 XP and 14 crowns                                                                     ││ Auto-retaliate: ON  (Ctrl+R)           │
-│   Kill 4 wolves in the Thornwick Downs. They have been circling the millpond at Wickett Mill,  │└────────────────────────────────────────┘
-│   west of the river.                                                                           │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│  Tusks for the Miller (Gather)                                                                 ││ First Steps                            │
-│   0 of 3 looted since you took it                                                              ││ Step 2 of 4                            │
-│   Pays 26 XP, 11 crowns and Tin Ring ▲                                                         ││ Speak to your class trainer on         │
-│   Bring back 3 boar tusks from the boars in the barley fields. The miller at Wickett Mill      ││ Trainers' Lane, by the north wall      │
-│   trades in them.                                                                              ││ (warriors at the west end, druids at   │
+│> Wolves at Wickett Mill (Hunt)                                                                 ││ MP 40/40 ############################# │
+│   0 of 4 killed                                                                                ││ XP ------------------------- 40 to Lv 2│
+│   Pays 31 XP and 14 crowns                                                                     ││ Atk off | none                         │
+│   4 wolves wanted dead in the Thornwick Downs. They've been circling the millpond at Wickett   ││ Auto-retaliate: ON  (Ctrl+R)           │
+│   Mill, west of the river. Old Wickett's had enough!                                           │└────────────────────────────────────────┘
+│  Tusks for the Miller (Gather)                                                                 │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│   0 of 3 looted since you took it                                                              ││ First Steps                            │
+│   Pays 26 XP, 11 crowns and Tin Ring ▲                                                         ││ Step 2 of 4                            │
+│   3 [Boar Tusk]s, off the boars in the barley fields. The miller at Wickett Mill trades in them││ Speak to your class trainer on         │
+│   for his carving.                                                                             ││ Trainers' Lane, by the north wall      │
+│                                                                                                ││ (warriors at the west end, druids at   │
 │                                                                                                ││ the east), for your first lesson.      │
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Target ───────────────────────────────┐
@@ -25,17 +26,16 @@
 │                                                                                                │┌─ Nearby ───────────────────────────────┐
 │                                                                                                ││ & Thornwick Contract Board 1m NW [new] │
 │                                                                                                ││ ! Gorran Stoutarm      54m NW [step 2] │
-│                                                                                                ││ g Tamsin Hale <Watch Greeter>    5m NE │
-│ Up / Down choose · X gives the contract up (anywhere) · hand a finished one in at its board    ││ Q Ambrose Fenwick <Master of th… 6m SW │
-│ Esc closes                                                                                     ││ +17 more                               │
+│ Up / Down choose · X gives the contract up (anywhere) · hand a finished one in at its board    ││ g Tamsin Hale <Watch Greeter>    5m NE │
+│ Esc closes                                                                                     ││ +22 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                trainers keep their halls along Trainers' Lane, one for every craft. The contract board stands here in the square, and the│
-│                east gate leads out to the Downs. Captain Hartley is in the watch-house, if you want the Watch's work.                    │
+┌─ [Events: short · v: all]  Chat •8  Party ──────────────── [say] Thornwick Contract Board: You're carrying as many contracts as you can ─┐
+│                might have a favour to ask. It's a family one.                                                                            │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
 │                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
 │ + 16:04:03.2 You take the contract Tusks for the Miller                                                                                  │
 │ + 16:04:03.2 You take the contract Word from Wickett Mill                                                                                │

@@ -1,15 +1,15 @@
 ┌─ Talking — C: your character ────────────────────────────────────────────────┐
 │ Thornwick Contract Board <Jobs for the Downs>, 1m NW of you                  │
 │                                                                              │
-│ “Short jobs for the Downs, posted fresh each half hour. Take what suits you, │
-│ and bring the proof back here.”                                              │
-│ “Hunts, hauls and scouting: every job is paid in crowns and experience.”     │
+│ “JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling,        │
+│ scouting, and whatever else wants doing out past the East Gate that the      │
+│ Watch has no spare spears for.”                                              │
+│ “Take what suits you. Bring your proof back to this board. Paid in crowns.   │
+│ You'll come back knowing more than you went out with. (Thornwick Watch)”     │
 │                                                                              │
 │ What they can do for you:                                                    │
 │ > 1  Take a contract                                                         │
 │   2  Turn in a contract                                                      │
-│                                                                              │
-│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

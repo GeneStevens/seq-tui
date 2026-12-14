@@ -1,25 +1,25 @@
 ┌─ Traders ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │ Dunstan Reeve <Weaponsmith>, 3m N away. You have 30 crowns.                                    ││ hale  Lv 3 Warrior          | 30 crowns│
 │                                                                                                ││ HP 130/164 #####################------ │
-│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ XP ------------------------- 90 to Lv 4│
-│  ▲ Cudgel Common                 45, short 15 │  (nothing)                                     ││ Atk off | none                         │
-│  ▲ Short Sword Common            60, short 30 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
-│  ▲ Dirk Common                   55, short 25 │                                                │└────────────────────────────────────────┘
-│  x Ashwood Staff Common          55, short 25 │                                                │┌─ Your character (C: tab) ──────────────┐
-│> ▲ Flanged Mace Common          110, short 80 │                                                ││  Gear   Bags  [Stats]                  │
-│  ▲ Long Sword Common            110, short 80 │                                                ││ Level 3 Warrior                        │
-│  ▲ Stiletto Common              110, short 80 │                                                ││ Headgear: shown (/set headgear off hid…│
-│  x Yew Staff Common             110, short 80 │                                                ││ Health   164  (regen 4 a tick)         │
-│  ▲ Spiked Mace Common           120, short 90 │                                                ││ Armour   20  (cuts 17% of a hit)       │
-│  ▲ Broad Sword Common           120, short 90 │                                                ││ Accuracy 0  (75% to hit)               │
-│  ▲ Poniard Common               120, short 90 │                                                ││ Fists: 7–13 / N.Ns  (5.0 damage/s)     │
-│  x Elder Staff Common           120, short 90 │                                                ││ Strength  28                           │
-│  x Tempered Mace Fine          195, short 165 │                                                ││ Agility   0                            │
-│  x Tempered Sword Fine         250, short 220 │                                                ││ Stamina   0                            │
-│  x Tempered Stiletto Fine      288, short 258 │                                                ││ Intellect 0                            │
-│  x Tempered Staff Fine         307, short 277 │                                                ││ Wisdom    0                            │
-│  x Heavy Mace Fine             461, short 431 │                                                ││                                        │
-│  x Heavy Sword Fine            538, short 508 │                                                ││                                        │
+│ For sale (Enter buys one)                     │ You carry (Enter sells one)                    ││ MP 40/48 ########################----- │
+│  ▲ Cudgel Common                 45, short 15 │  (nothing)                                     ││ XP ------------------------- 90 to Lv 4│
+│  ▲ Short Sword Common            60, short 30 │                                                ││ Atk off | none                         │
+│  ▲ Dirk Common                   55, short 25 │                                                ││ Auto-retaliate: ON  (Ctrl+R)           │
+│  x Ashwood Staff Common          55, short 25 │                                                │└────────────────────────────────────────┘
+│> ▲ Flanged Mace Common          110, short 80 │                                                │┌─ Your character (C: tab) ──────────────┐
+│  ▲ Long Sword Common            110, short 80 │                                                ││  Gear   Bags  [Stats]                  │
+│  ▲ Stiletto Common              110, short 80 │                                                ││ Level 3 Warrior                        │
+│  x Yew Staff Common             110, short 80 │                                                ││ Headgear: shown (/set headgear off hid…│
+│  ▲ Spiked Mace Common           120, short 90 │                                                ││ Health   164  (regen 4 a tick)         │
+│  ▲ Broad Sword Common           120, short 90 │                                                ││ Mana     48  (regen 2, resting 18)     │
+│  ▲ Poniard Common               120, short 90 │                                                ││ Armour   20  (cuts 17% of a hit)       │
+│  x Elder Staff Common           120, short 90 │                                                ││ Accuracy 0  (75% to hit)               │
+│  x Tempered Mace Fine          195, short 165 │                                                ││ Fists: 7–13 / N.Ns  (5.0 damage/s)     │
+│  x Tempered Sword Fine         250, short 220 │                                                ││ Strength  28                           │
+│  x Tempered Stiletto Fine      288, short 258 │                                                ││ Agility   0                            │
+│  x Tempered Staff Fine         307, short 277 │                                                ││ Stamina   0                            │
+│  x Heavy Mace Fine             461, short 431 │                                                ││ Intellect 0                            │
+│  x Heavy Sword Fine            538, short 508 │                                                ││ Wisdom    0                            │
 │────────────────────────────────────────────────────────────────────────────────────────────────││                                        │
 │ ▲ Flanged Mace: Common, Main hand; tradable once                                               ││                                        │
 │ damage 5-9 / N.Ns; costs 110 crowns, short 80 crowns                                           ││                                        │
@@ -29,11 +29,11 @@
 │ Tab list · Enter buy / sell one · A sell the stack · J sell all junk · Esc back                ││                                        │
 │ The answer is on the status line; every denial says why.                                       ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Dunstan Reeve: The tempered work takes iron I do not have to spare. The price on the… ─┐
-│   16:04:03.2 Dunstan Reeve says: Blades, maces and staves. A good edge earns its keep. Come back at level five and I will have something │
-│                heavier for you. The tempered work takes iron I do not have to spare. The price on the slate is chalked, rubbed out and   │
-│                chalked higher.                                                                                                           │
-│                                                                                                                                          │
+┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Dunstan Reeve: Come back at level six and I will have something heavier for you. Tem… ─┐
+│   16:04:03.2 Dunstan Reeve says: Looking for a blade, a mace or a staff? Then you've found the right forge. I make a good edge, and I'm  │
+│                not shy of saying so to anyone who will stand still long enough to hear it. Come back at level six and I will have        │
+│                something heavier for you. Tempered work eats iron I can't spare, so the price keeps climbing. Don't look at me like that!│
+│                Blame the road, or whoever cut it.                                                                                        │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

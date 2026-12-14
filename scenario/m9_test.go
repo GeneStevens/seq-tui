@@ -456,7 +456,7 @@ func TestTwoAccountsClearAWarrenRoomTogether(t *testing.T) {
 	w.Advance(time.Second)
 
 	// Up to the first room, and the digger that patrols it.
-	walkBoth(t, w, [2]int64{50000, 70000}, ann, bob)
+	walkWarrenBoth(t, w, [2]int64{50000, 70000}, ann, bob)
 	for range 20 {
 		seen := false
 		ann.Model(func(m *model.Model) { seen = m.Entities["mob-diggers-c-1"] != nil })
@@ -505,7 +505,7 @@ func TestTwoAccountsClearAWarrenRoomTogether(t *testing.T) {
 
 	// Out again, together; the party chat still reaches both.
 	ann.Press("f")
-	walkBoth(t, w, [2]int64{12000, 70000}, ann, bob)
+	walkWarrenBoth(t, w, [2]int64{10000, 70000}, ann, bob) // the gate itself: the walk stops within 3 m
 	ann.Press("e")
 	bob.Press("e")
 	for _, p := range []*scenario.Player{ann, bob} {

@@ -2,10 +2,10 @@
 │               ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   You                                             │
 │               ░         Highfold Green Highfold Sheepfold                            ░    @ you                                          │
 │               ░            Highfold +5     ≈≈    The Hoarstones                      ░   People                                          │
-│               ░                Q           ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
-│               ░                ; ###······====········   ^^                          ░   Events                                          │
-│               ░               ··           ≈≈Hill Track +1^^                         ░    ; scout point  v raiders appear                │
-│               ░               ··           ≈≈≈          ^;^                          ░    ◆ raiders head for                             │
+│               ░                QQ          ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
+│               ░                ; ###······====········                               ░   Events                                          │
+│               ░               ··           ≈≈Hill Track                              ░    ; scout point  v raiders appear                │
+│               ░               ··           ≈≈≈           ;                           ░    ◆ raiders head for                             │
 │               ░              ···           ≈≈≈                                       ░   Ground                                          │
 │               ░   " " "      ··    ^^^^^^  ≈≈                                        ░    # building  ^ rock  ≈ water                    │
 │               ░  " " " "     ··   ;^;";v^"≈≈≈                                        ░    : ford  = bridge  " forest                     │
@@ -14,15 +14,15 @@
 │               ░             ··    " " " " ≈≈≈        North Goblin Copse^^            ░                                                   │
 │               ░            ···     " " " " ≈≈≈             " " " "                   ░                                                   │
 │               ░           ···North Greywood≈≈≈           Goblin Stockade +1          ░                                                   │
-│               ░          ···   The Millrace≈≈≈                                       ░                                                   │
+│               ░          ···       " " " " ≈≈≈                                       ░                                                   │
 │               ░      ##  ··Barleycross Barn≈≈≈      Goblin Hut                       ░                                                   │
-│               ░      Q#≈#Q◆Barleycross Hall≈≈≈     ^^                         ^^^^^^^░                                                   │
-│               ░   "   ; @·;## "       ;    ≈≈    ··^^;·····Far Road            ^^^^^^░                                                   │
+│               ░      Q#≈#Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
+│               ░^  "   ; @·;## "       ;    ≈≈    ····;·····Far Road            ^^^^^^░                                                   │
 │               ░D··························====··································;·D  ░                                                   │
 │               ░Wickett Mill +3 Ford Shrine≈≈≈Brigands' Road ^^^                ^^^^^^░                                                   │
-│               ░Thornwick Gate Fordwatch +3:;::               ^^^              ^^^^^^^░                                                   │
+│               ░Thornwick Gate Fordwatch +2:;::               ^^^              ^^^^^^^░                                                   │
 │               ░ Barley Hedgerow " " " #;QQ::::          ##                           ░                                                   │
-│               ░      Fordwatch Watch Hut·;≈≈≈                       ##               ░                                                   │
+│               ░       Fordwatch Watch Hut;≈≈≈                       ##               ░                                                   │
 │               ░       Fordwatch Stockade··≈≈≈               " " " "                  ░                                                   │
 │               ░        South Greywood +1··≈≈≈              " " " "                   ░                                                   │
 │               ░               " " " " "···≈≈≈   $    South Goblin Copse " " "        ░                                                   │
@@ -34,7 +34,7 @@
 │               ░                     ···   ≈≈≈Eel Mere                                ░                                                   │
 │               ░                    ··· ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈Eel Mere Shore             ░                                                   │
 │               ░                Eelmere≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
-│               ░                 ##;# "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
+│               ░                 ##;$ "≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈                        ░                                                   │
 │               ░    Eelmere Stilt House;≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ ·····                    ░                                                   │
 │               ░     Eelmere Boat Shed·············;············                      ░                                                   │
 │               ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                                                   │
@@ -42,4 +42,4 @@
 │ labels off                                                                                                                               │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                                                                                  
- ONLINE | Thornwick Downs | heard N.Ns ago | labels off                                                                       ? help  q quit
+ ONLINE | Barleycross Fields, Thornwick Downs | heard N.Ns ago | labels off                                                   ? help  q quit

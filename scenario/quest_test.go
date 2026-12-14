@@ -114,7 +114,7 @@ func TestFirstStepsFromTheGreeterToTheEastGate(t *testing.T) {
 	})
 
 	w.Step("gate", func() {
-		walkVia(t, w, p, [2]int64{114000, 45000})
+		walkVia(t, w, p, [2]int64{118000, 45000}) // the East Gate door stands at x 117.5 m now (the wall gap)
 		p.Model(func(m *model.Model) {
 			if m.Self.XP != 0 {
 				t.Fatalf("%d xp before the gate is crossed", m.Self.XP)

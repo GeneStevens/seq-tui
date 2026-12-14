@@ -1,24 +1,24 @@
  EVENT  Harvest Raid: 2 got through.                                            
-┌─ Thornwick Downs — Thornwick Gate, at 6,225 m,… ─┐┌─ You ────────────────────┐
-│                       ░                 Q      Q ││ hale  Lv 12 (max)… | 30cr│
-│                       ░                 ;        ││ HP 317/317 ############# │
-│                       ░     """"""""             ││ XP ############# 1772 max│
-│                       ░····················     ·││ Atk off Ret ON | none    │
-│                       ░·@··◆··················v··│└──────────────────────────┘
-│                       ░··························│┌─ Target ─────────────────┐
-│                       ░     """""""""""""""""""  ││ no target (Tab to choose)│
-│                       ░                          ││                          │
-└──────────────────────────────────────────────────┘└──────────────────────────┘
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m… ─┐┌─ You ────────────────────┐
+│                      ░              ···          ││ hale  Lv 12 (max)… | 35cr│
+│                      ░  m     ###≈≈##·###     c  ││ HP 317/317 ############# │
+│                      ░        #;#≈≈Q··#Q#        ││ MP 84/84 ############### │
+│                      ░  """""       ·;·##"""     ││ XP ############# 2238 max│
+│                      ░D·@····*·····v·············││ Atk off Ret ON | none    │
+│                      ░^·······················  ·│└──────────────────────────┘
+│                      ░  """"""""""""             │                            
+│                      ░m c          c        c    │                            
+└──────────────────────────────────────────────────┘                            
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt tgt?        2 Bash tgt?        3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│ ! 16:04:03.2 You have no target                                              │
+│   16:04:03.2 Meadow Wolf comes into view                                     │
 │   16:04:03.2 entered Thornwick                                               │
 │   16:04:03.2 entered Thornwick Downs                                         │
 │ + 16:04:03.2 owed pay arrived with the join: 30 crowns                       │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- E: go through the Town Gate to the Thornwick                                   
+ Tab: target · F: attack                                                        
  ONLINE | road: faster, 125% | heard N.Ns ago | use door ok       ? help  q quit

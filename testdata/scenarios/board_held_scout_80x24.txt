@@ -13,8 +13,8 @@
 │                                                                              │
 │──────────────────────────────────────────────────────────────────────────────│
 │ Word from Wickett Mill: Scout, go to the marker.                             │
-│ Walk out to Wickett Mill, west of the river, and return to the board with    │
-│ word that the road is clear.                                                 │
+│ Walk out to Wickett Mill, west of the river, and bring word back to this     │
+│ board that the road is clear. It shouldn't take you long.                    │
 │ Pays 20 XP and 8 crowns.                                                     │
 │ Not finished yet.                                                            │
 │ Tab offered / held · Enter take / hand in · X give up · Esc back             │

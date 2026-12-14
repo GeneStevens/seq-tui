@@ -1,45 +1,45 @@
-┌─ Thornwick — East Gate, at 112,46 m, north up ─────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│                                  ###############     ###░                                      ││ Hale  Lv 1 Warrior          | 15 crowns│
-│                                  ###############     ###░                                      ││ HP 130/130 ########################### │
-│                                  ###############     ###░                                      ││ XP ------------------------- 40 to Lv 2│
-│·····                             ###############     ###░                                      ││ Atk off Ret ON | none                  │
-│·····                             ###############     ###░                                      │└────────────────────────────────────────┘
-│·····                             ###############     ###░                                      │┌─ Quest chain (Ctrl+K) ─────────────────┐
-│·····                             ###############     ###░                                      ││ First Steps                            │
-│·····                                                 ###░                                      ││ Step 4 of 4                            │
-│·····                                                 ###░                                      ││ Walk east along Gatehouse Way to the   │
-│······················································###░                                      ││ East Gate and press E at the gate to   │
-│·························································░                                      ││ go out to the Thornwick Downs.         │
-│·········g······································@·D······░                                      │└────────────────────────────────────────┘
-│·························································░                                      │┌─ Target ───────────────────────────────┐
-│·························································░                                      ││ no target (Tab to choose)              │
-│·····                                                 ###░                                      ││                                        │
-│·····          Q                       Q              ###░                                      ││                                        │
-│·····                         ###################     ###░                                      │└────────────────────────────────────────┘
-│·····           $             ###################     ###░                                      │┌─ Nearby ───────────────────────────────┐
-│·····                         ###################     ###░                                      ││ D East Gate          2m SE [next door] │
-│·····               B         ###################     ###░                                      ││ & Thornwick Contract Board 57m W [new] │
-│                              ###################     ###░                                      ││ Q Captain Rhosyn Hartley <Watc… 11m SW │
-│              ##############  ###################     ###░                                      ││ B Odalys Penn <Banker>          29m SW │
-│              ##############  ###################     ###░                                      ││ +19 more                               │
+┌─ Thornwick — East Gate, at 116,43 m, north up ─────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│··············································   ##░                                            ││ Hale  Lv 1 Warrior          | 15 crowns│
+│····T·········T··········T·········T··········   ##░                                            ││ HP 130/130 ########################### │
+│··············································   ##░                                            ││ MP 40/40 ############################# │
+│          ····                        ########   ##░                                            ││ XP ------------------------- 40 to Lv 2│
+│          ····                        ########   ##░                                            ││ Atk off Ret ON | none                  │
+│          ····                        ########   ##░                                            │└────────────────────────────────────────┘
+│  ·············^^^^··                 ########   ##░                                            │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│  ··············^$^··                 ########   ##░                                            ││ First Steps                            │
+│  ··^^^^·············                          ^ ##░                                            ││ Step 4 of 4                            │
+│·····$·····Q··H··································##░                                            ││ Walk east along Gatehouse Way to the   │
+│···········································g·····D·░                                            ││ East Gate and press E at the gate to   │
+│···········g····································@··░                                            ││ go out to the Thornwick Downs.         │
+│  ·······&····^^^^^^·                            ##░                                            │└────────────────────────────────────────┘
+│  ··^^Q·······^^^····              ###########^  ##░                                            │┌─ Target ───────────────────────────────┐
+│  ···················              ###########   ##░                                            ││ no target (Tab to choose)              │
+│##···················              ###########   ##░                                            ││                                        │
+│##                        ####################   ##░                                            ││                                        │
+│##  g#########  #######   ####################   ##░                                            │└────────────────────────────────────────┘
+│##   #########  #######   #########  Q  Q        ##░                                            │┌─ Nearby ───────────────────────────────┐
+│##   #########  #######   #########              ##░                                            ││ D East Gate          2m NE [next door] │
+│     #########  #######   ########$  ########    ##░                                            ││ & Thornwick Contract Board 60m W [new] │
+│     #########  #######       B      ########^   ##░                                            ││ g Town Guard <Thornwick Watch>    9m W │
+│     #########  #######    $         ########    ##░                                            ││ +23 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat •10  Party ─ [say] Thornwick Contract Board: Hunts, hauls and scouting: every job is paid in crowns an… ─┐
-│ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
-│                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Gorran Stoutarm says: Stand your ground and the rest will follow. Show me you can take a hit. Taunt first, then bash.       │
-│                Everything else is patience. Open with Bash, keep Second Wind for long fights, and Taunt pulls a mob off a friend.        │
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board.… ─┐
+│                something's chewing on a friend of yours, Taunt it. Thirty spears is all Hartley's got. I've told her she wants fifty     │
+│                since before you could hold a stick. Still telling her. Nothing new for you yet! You've what I'd teach at your stage. Go  │
+│                and let the Downs knock you about a bit more. Then we'll see.                                                             │
 │ + 16:04:03.2 First Steps: step 2 done: 15 crowns. Next: Take a contract from the Thornwick Contract Board, here in Hawthorn Square. Jobs │
 │                pay crowns and experience.                                                                                                │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 First Steps: step 3 done. Next: Walk east along Gatehouse Way to the East Gate and press E at the gate to go out to the     │
 │                Thornwick Downs.                                                                                                          │
 │ + 16:04:03.2 You take the contract Boars in the Barley                                                                                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  E: go through the East Gate to the Thornwick Downs                                                                                         
- ONLINE | East Gate, Thornwick | First Steps 4/4 | → East Gate — to the Thornwick Downs, 2m SE | road: faster, 125% | heard N.Ns ago  ? help
+ ONLINE | East Gate, Thornwick | First Steps 4/4 | → East Gate — to the Thornwick Downs, 2m NE | road: faster, 125% | heard N.Ns ago  ? help

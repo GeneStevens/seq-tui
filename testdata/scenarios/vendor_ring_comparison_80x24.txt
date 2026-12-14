@@ -11,8 +11,8 @@
 │  x Carved Orb Common    42, short 37 │                                       │
 │  x Etched Orb Common   100, short 95 │                                       │
 │  x Rune Orb Common     100, short 95 │                                       │
-│    Barley Loaf Common              2 │                                       │
-│    Smoked Eel Common      8, short 3 │                                       │
+│  = Pitch Torch Common     8, short 3 │                                       │
+│  = Hooded Lantern       40, short 35 │                                       │
 │──────────────────────────────────────────────────────────────────────────────│
 │ ▲ Tin Ring: Common, Ring; tradable once                                      │
 │ sta +1; costs 36 crowns, short 31 crowns                                     │

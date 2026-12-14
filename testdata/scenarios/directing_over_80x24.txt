@@ -1,13 +1,13 @@
 ┌─ Thornwick Downs — North Greywood, at 146,283 … ─┐┌─ You: in combat ─────────┐
-│              """"""""""""""""""   ≈≈≈≈≈≈         ││ hale  Lv 5 Warrior  | 0cr│
-│              """"""""""""""""""   ≈≈≈≈≈≈         ││ HP 198/198 ############# │
-│              """"""""""""""""""    ≈≈≈≈≈≈        ││ XP ---------- 145 to Lv 6│
-│              """""""""""""""""""   ≈≈≈≈≈≈        ││ Atk ON Ret ON | Bramble …│
-│              """""""""""@"""""""   ≈≈≈≈≈≈        ││ Attacked by Bramble Tusk…│
-│               """"""""""M"""c"""   ≈≈≈≈≈≈        │└──────────────────────────┘
-│               """"""""""""""""""   ≈≈≈≈≈≈≈       │┌─ Party, 2nd character ───┐
-│               """"""""""""""""""   ≈≈≈≈≈≈≈       ││ bram  Lv 5               │
-│                """"""""""""""""""  ≈≈≈≈≈≈        ││ HP 140/140 ############# │
+│   c    ···       """"cm""""" ≈≈≈≈                ││ hale  Lv 5 Warrior  | 0cr│
+│       ····    c  """"""""""" ≈≈≈≈           c    ││ HP 198/198 ############# │
+│      ····        """""""""""  ≈≈≈≈               ││ MP 56/56 ############### │
+│     ····          "m""""""""  ≈≈≈≈               ││ XP ---------- 154 to Lv 6│
+│    ····           ""m"""@"c"" ≈≈≈≈               ││ Atk ON Ret ON | Bramble …│
+│    ···    c       """"""""""" ≈≈≈≈               ││ Attacked by Bramble Tusk…│
+│    ···            """"""""""" ≈≈≈≈               │└──────────────────────────┘
+│#≈≈##·###      c    ""cm"""""  ≈≈≈≈               │┌─ Party, 2nd character ───┐
+│#≈≈Q#·#Q#           """""""    ≈≈≈≈               ││ bram  Lv 5               │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt ready       2 Bash ready       3 -                4 -                │
@@ -16,9 +16,9 @@
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
 │ < 16:04:03.2 Bramble Tusker hits you for 4                                   │
-│   16:04:03.2 You hit Bramble Tusker for 11                                   │
+│   16:04:03.2 You hit Bramble Tusker for 15                                   │
 │ < 16:04:03.2 Bramble Tusker misses you                                       │
-│   16:04:03.2 You hit Bramble Tusker for 13                                   │
+│   16:04:03.2 You hit Bramble Tusker for 14                                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  F: stop attacking · Esc: clear the target                                      
  ONLINE | forest: slowed to 75% | heard N.Ns ago                  ? help  q quit

@@ -13,10 +13,10 @@
 │                                                                              │
 │──────────────────────────────────────────────────────────────────────────────│
 │ Boars in the Barley: Hunt, L1-3, for 3 kills.                                │
-│ Kill 3 boars in the Thornwick Downs before they ruin the harvest.            │
+│ 3 boars, killed in the Thornwick Downs before they ruin the harvest. They're │
+│ rooting up what's left of it! Proof to the board.                            │
 │ Pays 30 XP, 14 crowns and Tin Ring ▲.                                        │
 │ Tin Ring: upgrade over an empty ring: +10 health, +1 stamina                 │
-│                                                                              │
 │ Tab offered / held · Enter take / hand in · X give up · Esc back             │
 │ hand in Thin the Meadow Wolves ok                                            │
 └──────────────────────────────────────────────────────────────────────────────┘

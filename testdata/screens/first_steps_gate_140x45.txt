@@ -1,45 +1,45 @@
 ┌─ Thornwick — Hawthorn Square, at 57,39 m, north up ────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
-│########  ··········               ·································                            ││ Hale  Lv 1 Warrior          | 15 crowns│
-│########  ··········               ·································                            ││ HP 130/130 ########################### │
-│########  ····$·····               ·························$·······                            ││ XP ------------------------- 40 to Lv 2│
-│########  ··········               ·································                            ││ Atk off Ret ON | none                  │
-│########  ··········               ·····$···············H···········                            │└────────────────────────────────────────┘
-│########  ··········               ·····························································│┌─ Quest chain (Ctrl+K) ─────────────────┐
-│########  ······················································································││ First Steps                            │
-│########  ································································g······East Gate 57m ►││ Step 4 of 4                            │
-│########  ····Q····································g············································││ Walk east along Gatehouse Way to the   │
-│########  ······················································································││ East Gate and press E at the gate to   │
-│########  ··········               ·······g···&·····················                            ││ go out to the Thornwick Downs.         │
-│          ··········               ·············@···················          Q                 │└────────────────────────────────────────┘
-│########  ··········               ·······Q·························                         ###│┌─ Target ───────────────────────────────┐
-│########  ····$·····               ·································           $             ###││ no target (Tab to choose)              │
-│########  ··········               ·································                         ###││                                        │
-│########  ·········· ############  ·································               B         ###││                                        │
-│########  ·········· ############                                                            ###│└────────────────────────────────────────┘
-│########  ·········· ############                                            ##############  ###│┌─ Nearby ───────────────────────────────┐
-│########  ·········· ############                                            ##############  ###││ & Thornwick Contract Board 1m NW [new] │
-│########  ·········· ############       ##############    ############       ##############  ###││ D East Gate          57m E [next door] │
-│########  ·········· ############       ##############    ############       ##############  ###││ g Town Guard <Thornwick Watch>    5m W │
-│########  ·········· ############       ##############    ############       ##############     ││ g Tamsin Hale <Watch Greeter>    5m NE │
-│########  ·········· ############       ##############    ############       ##############    #││ +19 more                               │
+│           ░##    ····T·········T··········T·········T··········T·········T··········   ##░     ││ Hale  Lv 1 Warrior          | 15 crowns│
+│           ░##    ···································································   ##░     ││ HP 130/130 ########################### │
+│           ░##  ########## ······                ····                        ########   ##░     ││ MP 40/40 ############################# │
+│           ░##^^########## ······                ····                        ########   ##░     ││ XP ------------------------- 40 to Lv 2│
+│           ░##  ########## ······                ·g··                        ########   ##░     ││ Atk off Ret ON | none                  │
+│           ░##^^########## ······        ·············^^^^··                 ########   ##░     │└────────────────────────────────────────┘
+│           ░##  ########## ··$···        ··············^$^··                 ########   ##░     │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│           ░##^^########## ······        ··^^^^·············                          ^ ##░     ││ First Steps                            │
+│           ░##  ########## ·················$·····Q··H··································##░     ││ Step 4 of 4                            │
+│           ░##^^########## ··········································g··················D·░     ││ Walk east along Gatehouse Way to the   │
+│           ░##^^########## ··Q····················g·······································░     ││ East Gate and press E at the gate to   │
+│           ░##  ########## ······        ····g··@····^^^^^^·                            ##░     ││ go out to the Thornwick Downs.         │
+│           ░##  ########## ······        ··^^Q·······^^^····              ###########^  ##░     │└────────────────────────────────────────┘
+│           ░##  ########## ··$···        ···················              ###########   ##░     │┌─ Target ───────────────────────────────┐
+│           ░##  ########## ······ #######···················              ###########   ##░     ││ no target (Tab to choose)              │
+│           ░##  ########## ······ #######                        ####################   ##░     ││                                        │
+│           ░##  ########## ······ #######   #########  #######   ####################   ##░     ││                                        │
+│           ░##  ########## ······ #######   #########  #######   #########  Q  Q        ##░     │└────────────────────────────────────────┘
+│           ░##  ########## ······ #######   #########  #######   #########              ##░     │┌─ Nearby ───────────────────────────────┐
+│           ░##  ########## ······  ^^       #########  #######   ########$  ########    ##░     ││ & Thornwick Contract Board 1m NW [new] │
+│           ░##  ########## ······           #########  #######       B      ########^   ##░     ││ D East Gate          61m E [next door] │
+│           ░##             ······           #########  #######    $         ########    ##░     ││ g Town Guard <Thornwick Watch>    5m W │
+│           ░##                                                    Q     ^   ########    ##░     ││ +23 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt tgt?                       2 Bash tgt?                       3 -                               4 -                               │
 │ 5 -                                6 -                               7 -                               8 -                               │
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
-│                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Gorran Stoutarm says: Stand your ground and the rest will follow. Show me you can take a hit. Taunt first, then bash.       │
-│                Everything else is patience. Open with Bash, keep Second Wind for long fights, and Taunt pulls a mob off a friend.        │
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board.… ─┐
+│                something's chewing on a friend of yours, Taunt it. Thirty spears is all Hartley's got. I've told her she wants fifty     │
+│                since before you could hold a stick. Still telling her. Nothing new for you yet! You've what I'd teach at your stage. Go  │
+│                and let the Downs knock you about a bit more. Then we'll see.                                                             │
 │ + 16:04:03.2 First Steps: step 2 done: 15 crowns. Next: Take a contract from the Thornwick Contract Board, here in Hawthorn Square. Jobs │
 │                pay crowns and experience.                                                                                                │
-│   16:04:03.2 Thornwick Contract Board says: Short jobs for the Downs, posted fresh each half hour. Take what suits you, and bring the    │
-│                proof back here. Hunts, hauls and scouting: every job is paid in crowns and experience.                                   │
+│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
+│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
+│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
 │ + 16:04:03.2 First Steps: step 3 done. Next: Walk east along Gatehouse Way to the East Gate and press E at the gate to go out to the     │
 │                Thornwick Downs.                                                                                                          │
 │ + 16:04:03.2 You take the contract Boars in the Barley                                                                                   │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  G: talk to Thornwick Contract Board <Jobs for the Downs>                                                                                   
- ONLINE | Hawthorn Square, Thornwick | First Steps 4/4 | → East Gate — to the Thornwick Downs, 57m E | road: faster, 125% | heard 0.4s ago  
+ ONLINE | Hawthorn Square, Thornwick | First Steps 4/4 | → East Gate — to the Thornwick Downs, 61m E | road: faster, 125% | heard 0.4s ago  
