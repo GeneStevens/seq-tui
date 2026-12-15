@@ -236,7 +236,10 @@ func (a *App) setCommand(ctx context.Context, arg string) resultMsg {
 }
 
 // headgearNotSupported is what /set headgear says when the server does not know
-// the setting: an older server answers the intent unknown_intent.
+// the setting. A server that does not know the intent's body at all answers
+// malformed_command (seq protocol/convert.go:366, server/session.go:1900; the
+// reason is core/journal.go:91); one that knows the body but not the kind,
+// unknown_intent (core/types.go:597, sim/step.go:790).
 const headgearNotSupported = "this server does not support /set headgear (hiding headgear)"
 
 // setHeadgear runs /set headgear on|off: the show_headgear setting (D237). The
@@ -257,7 +260,7 @@ func (a *App) setHeadgear(ctx context.Context, on bool) resultMsg {
 // headgearResult is what /set headgear says of the server's answer.
 func headgearResult(st model.IntentStatus, on bool) resultMsg {
 	switch {
-	case st.State == model.IntentDenied && st.Reason == "unknown_intent":
+	case st.State == model.IntentDenied && (st.Reason == "unknown_intent" || st.Reason == "malformed_command"):
 		return resultMsg{note: headgearNotSupported, bad: true}
 	case st.State == model.IntentDenied:
 		return resultMsg{note: deniedWords(st), bad: true}

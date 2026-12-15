@@ -245,7 +245,17 @@ func TestSetHeadgearWords(t *testing.T) {
 		note string
 		bad  bool
 	}{
+		// The server's own reason codes and words, from the seq checkout:
+		// unknown_intent: core/types.go:597, said by sim/step.go:790, "The game doesn't know that command" (core/text.go:132).
+		// malformed_command: core/journal.go:91, said by server/session.go:1900 for an intent body a
+		// server does not know (protocol/convert.go:366), "The game couldn't understand that command" (core/text.go:407).
+		// rate_limited: server/stream.go:319, said by server/session.go:1882, "You're sending commands too fast; slow down" (core/text.go:415).
+		// not_controllable: core/types.go:598, said by sim/step.go:662 to a companion, "You can't command that" (core/text.go:134).
+		{model.IntentStatus{State: model.IntentDenied, Reason: "unknown_intent", Text: "The game doesn't know that command"}, true, headgearNotSupported, true},
 		{model.IntentStatus{State: model.IntentDenied, Reason: "unknown_intent"}, true, headgearNotSupported, true},
+		{model.IntentStatus{State: model.IntentDenied, Reason: "malformed_command", Text: "The game couldn't understand that command"}, false, headgearNotSupported, true},
+		{model.IntentStatus{State: model.IntentDenied, Reason: "rate_limited", Text: "You're sending commands too fast; slow down"}, false, "You're sending commands too fast; slow down", true},
+		{model.IntentStatus{State: model.IntentDenied, Reason: "not_controllable", Text: "You can't command that"}, true, "You can't command that", true},
 		{model.IntentStatus{State: model.IntentDenied, Reason: "rate_limited"}, false, "too many commands too fast (rate_limited)", true},
 		{model.IntentStatus{State: model.IntentAccepted}, true, "headgear is on: others see what is on your head", false},
 		{model.IntentStatus{State: model.IntentAccepted}, false, "headgear is off: others no longer see what is on your head (it is still worn, with its stats)", false},
