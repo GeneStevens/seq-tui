@@ -173,10 +173,15 @@ func describe(e *pb.Event, label, ability func(string) string) (kind, text, reas
 		c := b.Combat
 		switch c.GetKind() {
 		case pb.CombatKind_COMBAT_KIND_HIT:
-			if c.GetAbility() != "" {
-				return "combat_hit", fmt.Sprintf("%s's %s hit %s for %d", label(c.GetAttacker()), ability(c.GetAbility()), label(c.GetTarget()), c.GetAmount()), ""
+			// A critical hit says so in the server's own word, at the end of the same line (SEQ-439).
+			crit := ""
+			if c.GetCritical() {
+				crit = " (critical)"
 			}
-			return "combat_hit", fmt.Sprintf("%s hit %s for %d", label(c.GetAttacker()), label(c.GetTarget()), c.GetAmount()), ""
+			if c.GetAbility() != "" {
+				return "combat_hit", fmt.Sprintf("%s's %s hit %s for %d%s", label(c.GetAttacker()), ability(c.GetAbility()), label(c.GetTarget()), c.GetAmount(), crit), ""
+			}
+			return "combat_hit", fmt.Sprintf("%s hit %s for %d%s", label(c.GetAttacker()), label(c.GetTarget()), c.GetAmount(), crit), ""
 		case pb.CombatKind_COMBAT_KIND_MISS:
 			return "combat_miss", fmt.Sprintf("%s missed %s", label(c.GetAttacker()), label(c.GetTarget())), ""
 		case pb.CombatKind_COMBAT_KIND_DEATH:
