@@ -30,6 +30,8 @@
 │ talk to Testgrounds Vendor ok                                                                  ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •2  Party ───────── [say] Testgrounds Vendor: I buy what you carry, for a quarter of what I sell it at. ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Testgrounds Vendor says: Fresh stock, fair prices. I buy what you carry, for a quarter of what I sell it at.                │
 │   16:04:03.2 Plain Scuttler targeted aria                                                                                                │
 │   16:04:03.2 You begin fighting Plain Scuttler                                                                                           │
@@ -37,8 +39,6 @@
 │   16:04:03.2 You start attacking Plain Scuttler                                                                                          │
 │   16:04:03.2 Plain Scuttler (level 1, even) is attacking you                                                                             │
 │   16:04:03.2 You are in combat with Plain Scuttler                                                                                       │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘

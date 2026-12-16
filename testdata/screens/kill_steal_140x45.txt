@@ -29,14 +29,14 @@
 │                                                                                                ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Bram began fighting Shell Rat                                                                                               │
 │   16:04:03.2 Bram hit Shell Rat for 6                                                                                                    │
 │   16:04:03.2 Aria targeted Shell Rat                                                                                                     │
 │ ! 16:04:03.2 that mob is in someone else's fight (encounter_owned)                                                                       │
 │ ! 16:04:03.2 Aria was refused auto_attack on Shell Rat: that mob is in someone else's fight                                              │
 │   16:04:03.2 Bram hit Shell Rat for 7                                                                                                    │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

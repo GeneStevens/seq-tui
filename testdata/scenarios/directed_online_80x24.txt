@@ -15,9 +15,9 @@
 │                                                  ││ +19 more                 │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •2  Party ──────── [tell] cy1: psst, a word ─┐
-│ nothing has happened yet                                                     │
-│                                                                              │
-│                                                                              │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Gate North is shut: no expedition is open beyond it. Start one first.          

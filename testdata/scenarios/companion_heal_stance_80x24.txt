@@ -15,10 +15,10 @@
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 Your companion takes the assist stance                          │
 │   16:04:03.2 Your companion takes the guard stance                           │
 │   16:04:03.2 Your companion takes the heal stance                            │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Tab: target · F: attack                                                        
  ONLINE | Thornwick Downs | heard N.Ns ago | companion stance heal ok     ? help

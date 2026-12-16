@@ -29,6 +29,8 @@
 │                                                                                                ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Rex targeted Warren Chief                                                                                                   │
 │   16:04:03.2 Warren Chief begins casting Brow Breaker on you                                                                             │
 │   16:04:03.2 Warren Chief used Brow Breaker on Rex                                                                                       │
@@ -37,8 +39,6 @@
 │   16:04:03.2 Warren Chief begins casting Brow Breaker on you                                                                             │
 │   16:04:03.2 Rex used Rogue Kick on Warren Chief                                                                                         │
 │   16:04:03.2 your Rogue Kick breaks off Warren Chief's Brow Breaker                                                                      │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  F: attack · Tab: next target                                                                                                               

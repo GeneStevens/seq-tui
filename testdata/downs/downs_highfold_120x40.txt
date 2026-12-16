@@ -28,8 +28,8 @@
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────┐
 │ + 16:04:03.2 On the quest chain The Shepherds' Watch, step 2 of 4: Watch the fold from the green until the wolves    │
 │                show themselves. It is optional; /dismiss gives it up for good.                                       │
-│                                                                                                                      │
-│                                                                                                                      │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing│
+│                early, and tell us what you find. (/feedback sends it to us.)                                         │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

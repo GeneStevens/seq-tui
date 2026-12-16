@@ -15,10 +15,10 @@
 │                                                  │                            
 └──────────────────────────────────────────────────┘                            
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│ + 16:04:03.2 Quest chain offered: The Old Relic. First: Watch from the Hollow│
 │                Lookout. It is optional; /dismiss gives it up for good.       │
-│                                                                              │
-│                                                                              │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Walk: Option-click or arrows · M: large map · C: chat · ?: help                
  ONLINE | Testgrounds | The Old Relic 1/3 | heard N.Ns ago        ? help  q quit

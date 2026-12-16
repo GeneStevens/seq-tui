@@ -15,9 +15,9 @@
 │    ░                                         ░   ││ m Gray Wolf   6m W 20/20 │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •6  Party •1 ────── [say] Aria: thanks Hale ─┐
-│ nothing has happened yet                                                     │
-│                                                                              │
-│                                                                              │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Tab: target · F: attack                                                        

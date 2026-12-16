@@ -162,6 +162,12 @@ func (m *Model) BagSlotsUsed() int {
 	return len(m.Stacks(m.Self.Inventory))
 }
 
+// AlphaNotice is the alpha notice, word for word as the web client says it.
+const AlphaNotice = "SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what you find."
+
+// alphaLog is the notice as the log says it, once a session: it names /feedback.
+const alphaLog = AlphaNotice + " (/feedback sends it to us.)"
+
 // tradeTip is said once, the first time the character holds an item that can be
 // traded (D78: explain "tradable once" the first time it appears).
 const tradeTip = `Tip: tradable once means one trade to another player, then it is bound to them.`

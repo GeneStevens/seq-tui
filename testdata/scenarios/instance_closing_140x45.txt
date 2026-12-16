@@ -29,11 +29,11 @@
 │                                                                                                ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 instance opened: Solo Trial (up to 1 in it); enter at gate-north with E                                                     │
 │   16:04:03.2 entered Testgrounds (Solo Trial)                                                                                            │
 │   16:04:03.2 Solo Trial closes in 60 s: everyone inside is taken to the entrance                                                         │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

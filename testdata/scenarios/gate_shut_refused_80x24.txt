@@ -15,10 +15,10 @@
 │                                                  ││ +17 more                 │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │ ! 16:04:03.2 Gate North is shut: no expedition is open beyond it. Start one  │
 │                first.                                                        │
-│                                                                              │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Gate North is shut: no expedition is open beyond it. Start one first.          
  ! Gate North is shut: no expedition is open beyond it. Start one first.  ? help

@@ -63,7 +63,7 @@ func TestFightWithLoot(t *testing.T) {
 	if closed == nil || closed.Reason != "mob_died" || closed.Seq != 18 {
 		t.Errorf("encounter_closed entry %+v", closed)
 	}
-	if len(m.Log) != 14 { // the 13 events and the one-time tip on "tradable once" (D78)
+	if len(m.Log) != 15 { // the 13 events, the alpha notice and the one-time tip on "tradable once" (D78)
 		t.Errorf("log has %d entries", len(m.Log))
 	}
 }
@@ -110,7 +110,7 @@ func TestCrossing(t *testing.T) {
 	for _, e := range m.Log {
 		kinds = append(kinds, e.Kind)
 	}
-	if len(kinds) != 2 || kinds[0] != "space_changed" || m.Log[0].Seq != 0 {
+	if len(kinds) != 3 || kinds[1] != "space_changed" || m.Log[1].Seq != 0 {
 		t.Errorf("log %v", kinds)
 	}
 }
@@ -130,8 +130,8 @@ func TestDropAndResume(t *testing.T) {
 	if hp := m.Entities["mob-outskirts-rat-1-1"].Hp; hp != 5 {
 		t.Errorf("mob hp %d: every hit exactly once", hp)
 	}
-	if n := len(m.Log); n != 4 {
-		t.Errorf("log %d entries, want 4 (51-54)", n)
+	if n := len(m.Log); n != 5 { // the alpha notice and 51-54
+		t.Errorf("log %d entries, want 5", n)
 	}
 }
 

@@ -29,13 +29,13 @@
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 bram is out of view                                                                                                         │
 │   16:04:03.2 hale is out of view                                                                                                         │
 │   16:04:03.2 hale invites you to a party                                                                                                 │
 │ ! 16:04:03.2 Delve Gate is shut to you: every place in the expedition beyond it is taken, and a replacement can only fill one a member   │
 │                has left.                                                                                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

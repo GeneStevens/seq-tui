@@ -30,13 +30,13 @@
 │ Up / Down choose. The answer is on the status line; every refusal says why.                    ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •3  Party ─ [say] Captain Rhoswen Hartley: Out at Barleycross they've lost their grain twice this seas… ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Captain Rhoswen Hartley says: Captain Hartley of the Thornwick Watch. We hold the walls. The Downs? That's another matter,  │
 │                with wolves and bandits on the near roads and goblins farther out, so go carefully until you're seasoned. There's a larger│
 │                task for those the Watch can trust. Prove yourself first, then come and see me. I don't need heroes — I need people who   │
 │                come back and tell me what they saw. Out at Barleycross they've lost their grain twice this season. Has Goodman Hatch had │
 │                any use of you yet? When he trusts you, I might.                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

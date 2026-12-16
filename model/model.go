@@ -292,7 +292,9 @@ type Model struct {
 	companionMana map[string][2]int64
 	// tipped: the tip on "tradable once" was logged. run is the loot-all in progress.
 	tipped bool
-	run    *lootRun
+	// alphaSaid: the alpha notice was logged this session.
+	alphaSaid bool
+	run       *lootRun
 
 	mobs mobTrack // what mobs did, for the lines about them (D70)
 	// casts and castEnds are the casts of others in progress and how the last of
@@ -535,6 +537,10 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	}
 	if joining && old.ID == m.Self.ID {
 		m.joinPay(old)
+	}
+	if !m.alphaSaid {
+		m.alphaSaid = true
+		m.addLog(LogEntry{GameTimeMs: s.GetGameTimeMs(), Kind: "notice", Text: alphaLog})
 	}
 	m.noteTradeTip(s.GetGameTimeMs())
 	m.levelPending, m.levelTold = false, false

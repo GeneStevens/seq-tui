@@ -15,10 +15,10 @@
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 You sail with Nell Rush to The East Landing                     │
 │ + 16:04:03.2 You pay 10 crowns for passage with Nell Rush                    │
-│                                                                              │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  G: talk to Nell's Punt <Drawn up on the east bank>                             
  ONLINE | Thornwick Downs | heard N.Ns ago | sail The East Landing ok     ? help

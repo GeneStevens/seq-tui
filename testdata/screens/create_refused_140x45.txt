@@ -1,5 +1,7 @@
 ┌─ New character ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ Make a character: a name, its hair and a class.                                                                                          │
+│ ALPHA SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what   │
+│ you find.                                                                                                                                │
 │                                                                                                                                          │
 │ Name   zEDD_               3 to 16 letters                                                                                               │
 │ Hair   Style < Default >   Colour < Default >                                                                                            │
@@ -16,8 +18,6 @@
 │ Starts with, free:                                                                                                                       │
 │   Minor Heal (1.5 s cast, 10 mana, range 25m, ally)                                                                                      │
 │   Smite (1.5 s cast, cd 6s, 8 mana, range 25m, enemy)                                                                                    │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

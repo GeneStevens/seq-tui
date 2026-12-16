@@ -15,10 +15,10 @@
 │                                                  ││                          │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 instance opened: Solo Trial (up to 1 in it); enter at gate-north│
 │                with E                                                        │
-│                                                                              │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  E: enter Gate North                                                            
  ONLINE | heard N.Ns ago | instance requested; the log says when it is open     

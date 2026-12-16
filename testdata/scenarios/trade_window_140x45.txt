@@ -30,6 +30,8 @@
 │ ! That item is bound to you and can't be traded                                                ││ +4 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Tip: tradable once means one trade to another player, then it is bound to them.                                             │
 │   16:04:03.2 c2 comes into view                                                                                                          │
 │   16:04:03.2 You ask c2 to trade                                                                                                         │
@@ -37,8 +39,6 @@
 │   16:04:03.2 You offer Worn Cap                                                                                                          │
 │ ! 16:04:03.2 That item is bound to you and can't be traded                                                                               │
 │   16:04:03.2 C2 offers 7 crowns                                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘

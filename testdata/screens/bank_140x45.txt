@@ -30,6 +30,8 @@
 │ bank Buckler ok                                                                                ││ +10 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •1  Party ───────────────────────────────────────────────── [say] Wizard Trainer: You already know that ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │ + 16:04:03.2 You buy Worn Cap from Testgrounds Vendor for 8 crowns                                                                       │
 │   16:04:03.2 Tip: tradable once means one trade to another player, then it is bound to them.                                             │
 │ + 16:04:03.2 You sell Worn Cap to Testgrounds Vendor for 2 crowns                                                                        │
@@ -38,8 +40,6 @@
 │ ! 16:04:03.2 You already know that                                                                                                       │
 │ + 16:04:03.2 You bind yourself with Testgrounds Binder in Testgrounds for 20 crowns                                                      │
 │ + 16:04:03.2 You put Buckler in the bank                                                                                                 │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | Testgrounds | heard 0.4s ago | bank Buckler ok                                                                      ? help  q quit

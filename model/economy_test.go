@@ -57,8 +57,8 @@ func TestLootDropsSayWhetherYouMayTakeThem(t *testing.T) {
 	if m.Drops["d1"].GetCanLoot() || !m.Drops["d2"].GetCanLoot() || m.Drops["d2"].GetCrowns() != 5 {
 		t.Fatalf("drops %v", m.Drops)
 	}
-	if !strings.Contains(m.Log[0].Text, "Scuttler Blade") || !strings.Contains(m.Log[0].Text, "[Rare, bound on pickup]") || !strings.Contains(m.Log[0].Text, "not yours to take") || !strings.Contains(m.Log[1].Text, "5 crowns") {
-		t.Errorf("log %q / %q", m.Log[0].Text, m.Log[1].Text)
+	if !strings.Contains(m.Log[1].Text, "Scuttler Blade") || !strings.Contains(m.Log[1].Text, "[Rare, bound on pickup]") || !strings.Contains(m.Log[1].Text, "not yours to take") || !strings.Contains(m.Log[2].Text, "5 crowns") {
+		t.Errorf("log %q / %q", m.Log[1].Text, m.Log[2].Text)
 	}
 	if m.DropName(m.Drops["d2"]) != "5 crowns" {
 		t.Errorf("drop name %q", m.DropName(m.Drops["d2"]))
@@ -186,11 +186,22 @@ func TestRoundRepeatedWithANewSubmissionIsLogged(t *testing.T) {
 	start()
 	start()
 	n := len(m.Log)
-	if n != 1 {
+	if n != 2 { // the alpha notice and the round
 		t.Fatalf("an unchanged repeat was logged: %d lines", n)
 	}
 	start("bram")
-	if len(m.Log) != 2 || !m.Round.HasSubmitted("bram") || !strings.Contains(lastText(m), "1 of 2 submitted: bram") {
+	if len(m.Log) != 3 || !m.Round.HasSubmitted("bram") || !strings.Contains(lastText(m), "1 of 2 submitted: bram") {
 		t.Errorf("log %d lines: %q", len(m.Log), lastText(m))
+	}
+}
+
+// The alpha notice is in the log once a session, on entering the world, naming /feedback.
+func TestAlphaNoticeIsLoggedOncePerSession(t *testing.T) {
+	m := model.New()
+	snap := &pb.ServerMessage{Body: &pb.ServerMessage_Snapshot{Snapshot: &pb.Snapshot{Space: "z", Seq: 1, Self: &pb.SelfState{Entity: &pb.EntityState{Id: "me"}}}}}
+	m.Apply(snap)
+	m.Apply(snap)
+	if len(m.Log) != 1 || !strings.HasPrefix(m.Log[0].Text, model.AlphaNotice) || !strings.Contains(m.Log[0].Text, "/feedback") {
+		t.Errorf("log %+v", m.Log)
 	}
 }

@@ -15,10 +15,10 @@
 │ PgUp / PgDn, wheel scroll · End: newest · arrows…││                          │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ────────────── [say] Aria: on my way ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 an event this client does not know                              │
-│                                                                              │
-│                                                                              │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Tab: target · F: attack  ·  Ctrl+R: fight back when attacked                   
  ⚠ Gray Wolf is attacking you — HP 30/30 — Esc to fight                         

@@ -15,10 +15,10 @@
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 bram comes into view                                            │
-│                                                                              │
-│                                                                              │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Delve Gate is shut: no expedition is open beyond it. Start one first.  ·  Tab:…
  ONLINE | heard N.Ns ago | second character: stance assist        ? help  q quit

@@ -15,10 +15,10 @@
 │                                                  ││ Wears: male; plain cloth…│
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 ann1 invites you to a party                                     │
 │   16:04:03.2 ann1 invites you to a party                                     │
 │   16:04:03.2 You target ann1                                                 │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  Gate North is shut: no expedition is open beyond it. Start one first.          
  ONLINE | Testgrounds | heard N.Ns ago | target ok                ? help  q quit

@@ -1,5 +1,6 @@
 ┌─ New character ──────────────────────────────────────────────────────────────┐
 │ Make a character: a name, its hair and a class.                              │
+│ ALPHA  SEQ is in alpha.                                                      │
 │                                                                              │
 │ Name   Mira   3 to 16 letters                                                │
 │ Hair   Style < Default >   Colour < Default >                                │
@@ -16,7 +17,6 @@
 │ them.                                                                        │
 │ Starts with, free:                                                           │
 │   Thorn Bolt (1.5 s cast, 7 mana, range 25m, enemy)                          │
-│   Mend (1.5 s cast, 10 mana, range 25m, ally)                                │
 │                                                                              │
 │ Type the name. Tab moves on: Left / Right choose the hair; 1-6 choose the cl…│
 │ Enter makes the character and plays it. Ctrl+C quits.                        │

@@ -29,6 +29,8 @@
 │ You: none   |   Plain Scuttler: Rooted 18s                                                                                               │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Slot 1: Root                                                                                                                │
 │   16:04:03.2 Slot 3: Flame Dart                                                                                                          │
 │   16:04:03.2 You target Plain Scuttler                                                                                                   │
@@ -38,8 +40,6 @@
 │   16:04:03.2 Plain Scuttler is affected by Root                                                                                          │
 │   16:04:03.2 You are in combat with Plain Scuttler                                                                                       │
 │   16:04:03.2 Plain Scuttler targeted Zedd                                                                                                │
-│                                                                                                                                          │
-│                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  F: attack · Tab: next target                                                                                                               
  ONLINE | Testgrounds | heard 0.4s ago | key 1 Root ok                                                                        ? help  q quit

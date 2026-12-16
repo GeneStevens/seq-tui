@@ -28,8 +28,8 @@
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────┐
 │ + 16:04:03.2 On the quest chain A Boat for the Ferryman, step 3 of 5: Drive the mere eels off the ferry landing. It  │
 │                is optional; /dismiss gives it up for good.                                                           │
-│                                                                                                                      │
-│                                                                                                                      │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing│
+│                early, and tell us what you find. (/feedback sends it to us.)                                         │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

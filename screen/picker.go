@@ -121,7 +121,7 @@ func pickerLines(m *model.Model, p *Picker, now time.Time, w, h int, st Styler) 
 	var rows []string
 	add := func(s string) { rows = append(rows, fit(s, w)) }
 	add(" Who will you play?")
-	add("")
+	rows = append(rows, alphaLines(w, st)...)
 	head := fmt.Sprintf("    %-16s %-9s %5s  %-16s %s", "Name", "Class", "Level", "Zone", "Last played")
 	if showBody {
 		head = fmt.Sprintf("    %-16s %-9s %-6s %5s  %-16s %s", "Name", "Class", "Body", "Level", "Zone", "Last played")

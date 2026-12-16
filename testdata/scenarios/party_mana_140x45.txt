@@ -29,6 +29,8 @@
 │ You: none   |   Bramble Tusker: none                                                                                                     │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Bramble Tusker targeted Watch Medic                                                                                         │
 │   16:04:03.2 Watch Medic begins fighting Bramble Tusker                                                                                  │
 │   16:04:03.2 You target Bramble Tusker                                                                                                   │
@@ -37,8 +39,6 @@
 │   16:04:03.2 You are in combat with Bramble Tusker                                                                                       │
 │   16:04:03.2 bram comes into view                                                                                                        │
 │   16:04:03.2 Greywood Wolf is out of view                                                                                                │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  Too far: 8 m. Option-click the target to close in · F: stop attacking                                                                      
