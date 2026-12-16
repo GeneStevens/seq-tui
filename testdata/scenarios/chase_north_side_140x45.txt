@@ -1,27 +1,27 @@
 ┌─ Thornwick Downs — Barleycross Fields, at 35,263 m, north up ──────────────────────────────────┐┌─ You: in combat ───────────────────────┐
-│                         ░                                                  ·······             ││ hale  Lv 1 Warrior           | 0 crowns│
-│                         ░                                                 ·······              ││ HP 130/130 ########################### │
-│                         ░                                                ·······               ││ MP 40/40 ############################# │
-│                         ░                                               ·······                ││ XP ------------------------- 40 to Lv 2│
-│                         ░                                              ·······                 ││ Atk ON Ret ON | Meadow Wolf            │
-│                         ░                                             ·······                  ││ Attacked by Meadow Wolf                │
-│                         ░                             c              ·······                   │└────────────────────────────────────────┘
-│                         ░                                           ·······                    │┌─ Target ───────────────────────────────┐
-│                         ░                                           ······          c          ││ M Meadow Wolf  Lv 1                    │
-│                         ░                                           ······                     ││ HP 45/45 ####################### 4m E  │
-│                         ░                                           ······                     ││ even, fighting you                     │
-│                         ░                      @  M                 ······                     │└────────────────────────────────────────┘
+│                         ░                                                 ·······              ││ hale  Lv 1 Warrior           | 0 crowns│
+│                         ░                                                ·······               ││ HP 130/130 ########################### │
+│                         ░                                               ·······                ││ MP 40/40 ############################# │
+│                         ░                                              ·······                 ││ XP ------------------------- 40 to Lv 2│
+│                         ░                                             ·······                  ││ Atk ON Ret ON | Meadow Wolf            │
+│                         ░                             c              ·······                   ││ Attacked by Meadow Wolf                │
+│                         ░                                           ·······                    │└────────────────────────────────────────┘
+│                         ░                                           ······          c          │┌─ Target ───────────────────────────────┐
+│                         ░                                           ······                     ││ M Meadow Wolf  Lv 1                    │
+│                         ░                                           ······                     ││ HP 45/45 ####################### 5m E  │
+│                         ░                         M                 ······                     ││ even, fighting you                     │
+│                         ░                      @                    ······                     │└────────────────────────────────────────┘
 │                         ░                                           ······                     │┌─ Nearby ───────────────────────────────┐
-│                         ░                                           ······                     ││ M Meadow Wolf → you    4m E 45/45 even │
-│                         ░      c                  ########≈≈≈≈≈≈####·····######                ││ Q Hew Wickett <Miller>           22m S │
-│                         ░                         ########≈≈≈≈≈≈####·····######                ││ ; Wickett Mill     25m SE scout marker │
-│                         ░                         ########≈≈≈≈≈≈####·····######                ││ Q Tobias Hatch <Headman of Bar… 33m SE │
-│                         ░                         ########≈≈≈≈≈≈ Q  ·····##Q###                ││ ◆ Barleycross 40m SE raiders head here │
-│                         ░                            Q              ··◆·· ######               ││ ; Barleycross      44m SE scout marker │
-│                         ░                             ;             ····· ######               ││ Q Cecily Cobb <Granary Keeper>  46m SE │
-│                         ░        """""""""""""                      ··;·· """"""""""""""       ││ D Town Gate                     49m SW │
-│                         ░                                           ·····                      ││ ; Eldbury Edge    111m NE scout marker │
-│                         ░  ^^                                       ·····         ·············││ +25 more                               │
+│                         ░      c                  ########≈≈≈≈≈≈####·····######                ││ Q Tobias Hatch <Head… 33m SE [not yet] │
+│                         ░                         ########≈≈≈≈≈≈####·····######                ││ M Meadow Wolf → you    5m E 45/45 even │
+│                         ░                         ########≈≈≈≈≈≈####·····######                ││ Q Hew Wickett <Miller>          22m SE │
+│                         ░                         ########≈≈≈≈≈≈ Q! ·····##Q###                ││ ; Wickett Mill     24m SE scout marker │
+│                         ░                            Q              ··◆·· ######               ││ ◆ Barleycross 39m SE raiders head here │
+│                         ░                             ;             ····· ######               ││ ; Barleycross      43m SE scout marker │
+│                         ░        """""""""""""                      ··;·· """"""""""""""       ││ Q Cecily Cobb <Granary Keeper>   46m E │
+│                         ░                                           ·····                      ││ D Town Gate                     48m SW │
+│                         ░  ^^                                       ·····         ·············││ ; Brigands' Road … 111m E scout marker │
+│                         ░······································································││ +25 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt ready                      2 Bash range                      3 -                               4 -                               │
@@ -41,5 +41,5 @@
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- Too far: 4 m. Option-click the target to close in · F: stop attacking                                                                      
+ Too far: 5 m. Option-click the target to close in · F: stop attacking                                                                      
  ONLINE | Barleycross Fields, Thornwick Downs | heard N.Ns ago                                                                ? help  q quit

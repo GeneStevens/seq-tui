@@ -5,7 +5,7 @@
 │           ░                           #          ││ Atk off | Retaliate ON   │
 │           ░                           #          │└──────────────────────────┘
 │           ░       T TT TTT            #          │┌─ Quest chain (Ctrl+K) ───┐
-│           ░                           #          ││ The Old Relic            │
+│           ░             ?             #          ││ The Old Relic            │
 │           ░       $ BH &@!            #          ││ Step 2 of 3              │
 │           ░                           #          ││ Bring 2 old relics to    │
 │           ░                mc         #          ││ the Testgrounds Captain. │

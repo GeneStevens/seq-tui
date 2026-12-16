@@ -8,7 +8,7 @@
 │               ░      c                  ########≈≈≈≈≈≈####·····######                          │┌─ Quest chain (Ctrl+K) ─────────────────┐
 │               ░                         ########≈≈≈≈≈≈####·····######                c         ││ First Steps                            │
 │               ░                         ########≈≈≈≈≈≈####·····######                          ││ Step 1 of 4                            │
-│               ░                         ########≈≈≈≈≈≈ Q  ·····##Q###                          ││ Speak to Tamsin Hale, the Watch        │
+│               ░                         ########≈≈≈≈≈≈ Q! ·····##Q###                          ││ Speak to Tamsin Hale, the Watch        │
 │               ░                            Q              ··◆·· ######                         ││ Greeter, here in Hawthorn Square.      │
 │               ░                             ;  @          ····· ######                         ││ This step is in another zone:          │
 │               ░        """""""""""""                      ··;·· """"""""""""""                 ││   Thornwick.                           │

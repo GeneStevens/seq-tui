@@ -3,11 +3,13 @@ package app
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/GeneStevens/seq-tui/client"
+	"github.com/GeneStevens/seq-tui/screen"
 	"github.com/GeneStevens/seq-tui/sessionlog"
 )
 
@@ -32,6 +34,9 @@ type Launch struct {
 // Run logs in, picks the first screen (the character, the picker, or the
 // creator), and runs the program until it quits.
 func (l Launch) Run() error {
+	// A terminal that cannot show the speech mark of an NPC with something to
+	// say: SEQ_TUI_ASCII=1 draws it as a quote mark (docs/quest-markers.md).
+	screen.ASCIIMarks = os.Getenv("SEQ_TUI_ASCII") == "1"
 	wait := l.LoginWait
 	if wait == 0 {
 		wait = 15 * time.Second

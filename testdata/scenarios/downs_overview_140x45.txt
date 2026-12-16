@@ -3,25 +3,25 @@
 │               ░         Highfold Green Highfold Sheepfold                            ░    @ you                                          │
 │               ░            Highfold +5     ≈≈    The Hoarstones                      ░   People                                          │
 │               ░                QQ          ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
-│               ░                ; ###······====········                               ░   Events                                          │
-│               ░               ··           ≈≈Hill Track                              ░    ; scout point  v raiders appear                │
-│               ░               ··           ≈≈≈           ;                           ░    ◆ raiders head for                             │
-│               ░              ···           ≈≈≈                                       ░   Ground                                          │
-│               ░   " " "      ··    ^^^^^^  ≈≈                                        ░    # building  ^ rock  ≈ water                    │
-│               ░  " " " "     ··   ;^;";v^"≈≈≈                                        ░    : ford  = bridge  " forest                     │
-│               ░   "Drove Road··    ^^ " ^ ≈≈≈                           ^            ░    · road  ░ zone edge                            │
-│               ░    "        ···    " " " "≈≈≈              " " " "    ^^^^           ░                                                   │
-│               ░             ··    " " " " ≈≈≈        North Goblin Copse^^            ░                                                   │
+│               ░                ; ###······====········                               ░   Quest                                           │
+│               ░               ··           ≈≈Hill Track                              ░    ! not yet                                      │
+│               ░               ··           ≈≈≈           ;                           ░   Events                                          │
+│               ░              ···           ≈≈≈                                       ░    ; scout point  v raiders appear                │
+│               ░   " " "      ··    ^^^^^^  ≈≈                                        ░    ◆ raiders head for                             │
+│               ░  " " " "     ··   ;^;";v^"≈≈≈                                        ░   Ground                                          │
+│               ░   "Drove Road··    ^^ " ^ ≈≈≈                           ^            ░    # building  ^ rock  ≈ water                    │
+│               ░    "        ···    " " " "≈≈≈              " " " "    ^^^^           ░    : ford  = bridge  " forest                     │
+│               ░             ··    " " " " ≈≈≈        North Goblin Copse^^            ░    · road  ░ zone edge                            │
 │               ░            ···     " " " " ≈≈≈             " " " "                   ░                                                   │
 │               ░           ···North Greywood≈≈≈           Goblin Stockade +1          ░                                                   │
 │               ░          ···       " " " " ≈≈≈                                       ░                                                   │
 │               ░      ##  ··Barleycross Barn≈≈≈      Goblin Hut                       ░                                                   │
-│               ░      Q#≈#Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
+│               ░      Q#≈!Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
 │               ░^  "   ;  ·;## "       ;    ≈≈    ····;·····Far Road            ^^^^^^░                                                   │
 │               ░D··························====··································;·D  ░                                                   │
 │               ░Wickett Mill +3 Ford Shrine≈≈≈Brigands' Road ^^^                ^^^^^^░                                                   │
 │               ░Thornwick Gate Fordwatch +2:;:@               ^^^              ^^^^^^^░                                                   │
-│               ░ Barley Hedgerow " " " #;QQ::::          ##                           ░                                                   │
+│               ░ Barley Hedgerow " " " !;QQ::::          ##                           ░                                                   │
 │               ░       Fordwatch Watch Hut;≈≈≈                       ##               ░                                                   │
 │               ░       Fordwatch Stockade··≈≈≈               " " " "                  ░                                                   │
 │               ░        South Greywood +1··≈≈≈              " " " "                   ░                                                   │

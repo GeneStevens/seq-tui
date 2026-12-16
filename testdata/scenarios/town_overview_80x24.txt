@@ -1,11 +1,11 @@
 ┌─ Zone overview ──────────────────────────────────────────────────────────────┐
 │                       ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                      │
 │         Warriors' Hall░The Tannery#North Wall#####   #░Druids' Hall          │
-│         Trainers' Lane░# ·!····T···T···T···T····T····#░                      │
+│         Trainers' Lane░# ·!····T···T!··T···T····T····#░                      │
 │                       ░######··      ··· The Gatehouse░                      │
-│                       ░######··   ·····^···      #####░                      │
-│                       ░######$·   ·$^·QH$^·  East Gate░Gatehouse Way         │
-│              West Wall░######Q········g······g·······D░East Wall             │
+│                       ░######··   ·····!···      #####░                      │
+│                       ░######$·   ·$!·QH$^·  East Gate░Gatehouse Way         │
+│              West Wall░######Q········g!·····g·······D░East Wall             │
 │           Tanner's Row░######$·   ·^Q@·^^^·     ######░                      │
 │                       ░######··####········ ##########░                      │
 │            The Armoury░######·g#Thornwick +11###Q#Q###░Watch House Yard      │
@@ -16,7 +16,7 @@
 │ You       @ you                                                              │
 │ People    T trainer  $ vendor  B banker  H binder  g guard  Q quest person   │
 │           D door                                                             │
-│ Quest     ! new                                                              │
+│ Quest     ! new  ! not yet                                                   │
 │ Ground    # building  ^ rock  · road  ░ zone edge                            │
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all ·…│
 └──────────────────────────────────────────────────────────────────────────────┘

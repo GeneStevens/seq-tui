@@ -275,7 +275,10 @@ func nearbyList(m *model.Model) []nearby {
 		if n.GetTitle() == "" {
 			x.hp = n.GetRole() // an NPC from an older server has a role and no title
 		}
-		if mark := m.MarkOf(n.GetId()); mark != "" {
+		if qm := m.NPCQuestMark(n); qm != "" {
+			x.quest = true // each mark means the NPC matters to a quest of the character's
+			x.tag = "[" + model.QuestMarkWords(qm) + "]"
+		} else if mark := m.MarkOf(n.GetId()); mark != "" {
 			x.quest = true
 			x.tag = m.HintTag(m.HintFor(mark, n.GetId()))
 		}

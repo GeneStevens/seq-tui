@@ -1,0 +1,45 @@
+┌─ Testgrounds, at 13,57 m, north up ────────────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
+│                              ░                                                                 ││ hale  Lv 1  XP 0             | 0 crowns│
+│                              ░                                                                 ││ HP 100/100 ########################### │
+│                              ░                                                                 ││ Target: none                           │
+│                              ░                                                                 ││ Auto-attack: off                       │
+│                              ░                                                                 ││ Auto-retaliate: ON  (Ctrl+R)           │
+│                              ░                                                       #         │└────────────────────────────────────────┘
+│                              ░                                                       #         │┌─ Quest chain (Ctrl+K) ─────────────────┐
+│                              ░                                                       #         ││ A Message                              │
+│                              ░                                                       #         ││ Step 1 of 2                            │
+│                              ░                                                       #         ││ Take word of the sale to the Binder.   │
+│                              ░                                                       #         │└────────────────────────────────────────┘
+│                              ░                T  T T  T  T  T                        #         │┌─ Quest ────────────────────────────────┐
+│                              ░                                                       #         ││ [ ] 1. Scout the Lookout               │
+│                              ░                $… B!H? &  Q!                          #         ││ Testgrounds Recruiter has work for you:│
+│                              ░                 @                                     #         ││ G.                                     │
+│                              ░                              !                        #         │└────────────────────────────────────────┘
+│                              ░                                                       #         │┌─ Target ───────────────────────────────┐
+│                              ░                                                       #         ││ no target (Tab to choose)              │
+│                              ░                                                       #         ││                                        │
+│                              ░                                  m                    #         ││                                        │
+│                              ░                                                       #         │└────────────────────────────────────────┘
+│                              ░                                                       #         │┌─ Nearby ───────────────────────────────┐
+│                              ░                                                       #         ││ B Testgrounds Banker   1m NE [not yet] │
+│                              ░                                                       #         ││ $ Testgr… 1m NW [has something to say] │
+│                              ░                                                       #         ││ H Testgrounds… 3m E [ready to hand in] │
+│                              ░                                                       #         ││ & Testgrounds Contract Boa… 5m E [new] │
+│                              ░                                                       #         ││ Q Testgrounds Capta… 7m E [has a task] │
+│                              ░                                                       #         ││ +15 more                               │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ + 16:04:03.2 Quest chain offered: A Message. First: Take word of the sale to the Binder. It is optional; /dismiss gives it up for good.  │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
+ G: talk to Testgrounds Banker  ·  Tab: target · F: attack                                                                                  
+ ONLINE | Testgrounds | A Message 1/2 | → Talk to Testgrounds Binder, 3m E | heard N.Ns ago                                   ? help  q quit

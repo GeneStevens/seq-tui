@@ -280,10 +280,14 @@ func (a *App) tradersKey(k string, m *model.Model) Action {
 	case "trainer":
 		t.Pane = 0
 		return a.listKey(k, t, false, len(n.GetTrains()), 0, func(_, i int) Action {
-			if why := m.NotYetWhy(n.GetId(), model.OfferTrain, ""); why != "" {
-				return Action{Note: why} // the server says it stands not yet: say why, as it would
+			lesson := n.GetTrains()[i]
+			// The server says it stands not yet: say why, as it would. A trainer with
+			// more to teach at a higher level stands so after the last lesson of the
+			// level, so a lesson already known goes to the server, which says so.
+			if why := m.NotYetWhy(n.GetId(), model.OfferTrain, ""); why != "" && !lesson.GetKnown() {
+				return Action{Note: why}
 			}
-			ab := n.GetTrains()[i].GetAbility()
+			ab := lesson.GetAbility()
 			return Action{Kind: Train, NPC: n.GetId(), ID: ab, Note: m.AbilityName(ab)}
 		})
 	case "binder":

@@ -4,7 +4,8 @@
 │   People    p player  T trainer  $ vendor  B banker  H binder  g guard       │
 │             Q quest person  & board  D door  “ said, for 4 s                 │
 │             » chat names you                                                 │
-│   Quest     ! new  ? hand in  ? in progress  m quest mob  D next door        │
+│   Quest     ! new  ? hand in  ? in progress  ! not yet                       │
+│             … has something to say  m quest mob  D next door                 │
 │   Events    ; scout point  v raiders appear  ◆ raiders head for              │
 │   Creatures m mob  M target  x dead  r rare  * loot  ~ not yours  c camp     │
 │   Ground    # building  ^ rock  ≈ water  : ford  = bridge  " forest  · road  │
@@ -17,7 +18,6 @@
 │   contract you hold are gold, and the next door on your way is a gold D.     │
 │   Shape says it as well as colour.                                           │
 │   World events and scouting have their own marks. The scout points (;) are   │
-│   gold, as your own scout marker (%) is. A world event's raiders appear at a │
 │ Page 2 of 10  Up, Down scroll  ? next page  Left, Right turn  Esc closes     │
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 115/120 | Target: Shell Rat 12/20                                           

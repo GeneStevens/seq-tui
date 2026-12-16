@@ -11,7 +11,7 @@
 │                    ░                                                       #                   ││ Bring 2 old relics to the Testgrounds  │
 │                    ░                T  T T  T  T  T                        #                   ││ Captain.                               │
 │                    ░                                                       #                   ││ Held: 2 of 2 Old Relic                 │
-│                    ░                $  B H  &  Q                           #                   │└────────────────────────────────────────┘
+│                    ░                $  B H  &  Q?                          #                   │└────────────────────────────────────────┘
 │                    ░                                                       #                   │┌─ Quest ────────────────────────────────┐
 │                    ░                           @  !                        #                   ││ [ ] 1. Scout the Lookout               │
 │                    ░                                                       #                   ││ Testgrounds Recruiter has work for you:│
@@ -23,9 +23,9 @@
 │                    ░                                                       #                   ││                                        │
 │                    ░                                                       #                   │└────────────────────────────────────────┘
 │                    ░                                                       #                   │┌─ Nearby ───────────────────────────────┐
+│                    ░                                                       #                   ││ Q Testgrounds… 2m N [ready to hand in] │
 │                    ░                                                       #                   ││ ! Testgrounds Recruiter     2m E [new] │
 │                    ░                                                       #                   ││ & Testgrounds Contract Bo… 3m NW [new] │
-│                    ░                                                       #                   ││ Q Testgrounds Captain <Quest Giv… 2m N │
 │                    ░                                                       #                   ││ +17 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐

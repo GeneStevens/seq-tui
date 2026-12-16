@@ -1,23 +1,23 @@
 ┌─ Zone overview ──────────────────────────────────────────────────────────────┐
-│                                                                              │
-│                              ░░░░░░░░░░░░░░░░░░░░                            │
-│                Highfold Green░   ;Q·==··;^      ░                            │
-│              Barleycross Barn░ " ·;;v≈  ;       ░                            │
-│           Barleycross Granary░"  ·"^"≈Highfold  ░                            │
-│                  Wickett Mill░ ##  " ≈Goblin Hut░Goblin Stockade             │
-│            Thornwick Gate +27D·@◆#·;·=·;·^^···;D░                            │
-│           Fordwatch Watch Hut░   " ";;Fordwatch^░                            │
-│             South Greywood +5░"   # ·≈$Far Road ░                            │
-│                   Ford Shrine░ "   ··≈Eelmere   ░                            │
-│           Eelmere Stilt House░    ;;≈≈≈≈≈≈·     ░                            │
-│                              ░░░░░░░░░;░░░░░░░░░░                            │
+│                            ░░░░░░░░░░░░░░░░░░░░░░░                           │
+│              Highfold Green░    ;Q  ≈ · ;^^      ░                           │
+│          Highfold Sheepfold░ "  ·  "≈≈   ;       ░                           │
+│            Barleycross Hall░" " ·;;v≈Highfold +1 ░                           │
+│         Barleycross Granary░   ··  "≈≈Goblin Hut ░Goblin Stockade +1         │
+│                Wickett Mill░ !Q◆  " ≈≈Ford Shrine░                           │
+│          Thornwick Gate +23D·;@;···;==·;··^·····;░                           │
+│            Barleycross Barn░    " ";;:Fordwatch ^░                           │
+│           South Greywood +4░     " ·≈ $Far Road" ░                           │
+│          Fordwatch Stockade░Eelmere·≈≈    "   "  ░                           │
+│             South Farmstead░      ··≈≈≈          ░                           │
+│         Eelmere Stilt House░     ;$;≈≈≈≈≈≈≈·     ░                           │
+│                            ░░░░░░░░░░░;░░░░░░░░░░░                           │
 │ Thornwick Downs, 420m by 450m, north up. You: 50m E, 239m N of the SW corner.│
 │ You       @ you                                                              │
-│ People    $ vendor  Q quest person  D door                                   │
-│ Quest     D next door                                                        │
+│ People    $ vendor  Q quest person                                           │
+│ Quest     ! not yet  D next door                                             │
 │ Events    ; scout point  v raiders appear  ◆ raiders head for                │
-│ Ground    # building  ^ rock  ≈ water  = bridge  " forest  · road            │
-│           ░ zone edge                                                        │
+│ Ground    ^ rock  ≈ water  : ford  = bridge  " forest  · road  ░ zone edge   │
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all ·…│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      

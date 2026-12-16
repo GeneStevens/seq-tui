@@ -5,7 +5,7 @@
 │                ░                ···    c       ""││ XP ----------- 40 to Lv 2│
 │                ░        @M      ···            ""││ Atk ON Ret ON | Meadow W…│
 │                ░  c      ####≈≈##·###      c    "││ Attacked by Meadow Wolf  │
-│                ░         ####≈≈Q#·#Q#           "│└──────────────────────────┘
+│                ░         ####≈≈Q!·#Q#           "│└──────────────────────────┘
 │                ░          Q;    ·◆·##            │                            
 │                ░^^              ·;·    ··········│                            
 └──────────────────────────────────────────────────┘                            
@@ -20,5 +20,5 @@
 │   16:04:03.2 Meadow Wolf (level 1, even) is attacking you                    │
 │   16:04:03.2 You are in combat with Meadow Wolf                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- Too far: 4 m. Option-click the target to close in · F: stop attacking          
+ Too far: 5 m. Option-click the target to close in · F: stop attacking          
  ONLINE | Barleycross Fields, Thornwick Downs | heard N.Ns ago    ? help  q quit

@@ -32,8 +32,8 @@
 │   16:04:03.2 Bramble Tusker targeted hale                                                                                                │
 │   16:04:03.2 Watch Shieldman uses Taunt on Bramble Tusker                                                                                │
 │   16:04:03.2 Bramble Tusker began attacking hale                                                                                         │
-│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                                                                                   │
 │   16:04:03.2 Bramble Tusker targeted Watch Shieldman                                                                                     │
+│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                                                                                   │
 │   16:04:03.2 Bramble Tusker began attacking Watch Shieldman                                                                              │
 │   16:04:03.2 You stop attacking                                                                                                          │
 │   16:04:03.2 Your companion is ordered: stop                                                                                             │

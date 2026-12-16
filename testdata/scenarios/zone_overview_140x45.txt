@@ -4,7 +4,7 @@
 │               ░            Highfold +5     ≈≈    The Hoarstones                      ░   People                                          │
 │               ░                QQ          ≈≈  ··^··· ^^;   ^                        ░    $ vendor  Q quest person  D door               │
 │               ░                ; ###······====········                               ░   Quest                                           │
-│               ░               ··           ≈≈Hill Track                              ░    D next door                                    │
+│               ░               ··           ≈≈Hill Track                              ░    ! not yet  D next door                         │
 │               ░               ··           ≈≈≈           ;                           ░   Events                                          │
 │               ░              ···           ≈≈≈                                       ░    ; scout point  v raiders appear                │
 │               ░   " " "      ··    ^^^^^^  ≈≈                                        ░    ◆ raiders head for                             │
@@ -16,7 +16,7 @@
 │               ░           ···North Greywood≈≈≈           Goblin Stockade +1          ░                                                   │
 │               ░          ···Barley Hedgerow≈≈≈                                       ░                                                   │
 │               ░      ##  ··Wickett Mill "  ≈≈≈      Goblin Hut                       ░                                                   │
-│               ░      Q#≈#Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
+│               ░      Q#≈!Q◆Q#  The Millrace≈≈≈                                ^^^^^^^░                                                   │
 │               ░^  "   @  ·;## "       ;    ≈≈    ····;·····Far Road            ^^^^^^░                                                   │
 │               ░D··························====··································;·D  ░                                                   │
 │               ░Thornwick Gate +5          ≈≈≈Brigands' Road ^^^                ^^^^^^░                                                   │

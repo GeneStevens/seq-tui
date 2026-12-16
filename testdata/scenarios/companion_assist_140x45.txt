@@ -1,4 +1,4 @@
-┌─ Thornwick Downs — North Greywood, at 151,280 m, north up ─────────────────────────────────────┐┌─ You: in combat ───────────────────────┐
+┌─ Thornwick Downs — North Greywood, at 152,280 m, north up ─────────────────────────────────────┐┌─ You: in combat ───────────────────────┐
 │   ······                  """"""""""""c"""""""""""""m"   ≈≈≈≈≈≈≈≈≈                             ││ hale  Lv 5 Warrior           | 0 crowns│
 │   ······                  """""""""""""""""""""""""""    ≈≈≈≈≈≈≈≈≈                             ││ HP 198/198 ########################### │
 │  ·······                  """""""""""""""""""""""""""     ≈≈≈≈≈≈≈≈                             ││ MP 40/56 ####################--------- │
@@ -36,8 +36,8 @@
 │   16:04:03.2 Bramble Tusker targeted hale                                                                                                │
 │   16:04:03.2 Watch Shieldman uses Taunt on Bramble Tusker                                                                                │
 │   16:04:03.2 Bramble Tusker began attacking hale                                                                                         │
-│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                                                                                   │
 │   16:04:03.2 Bramble Tusker targeted Watch Shieldman                                                                                     │
+│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                                                                                   │
 │   16:04:03.2 Bramble Tusker began attacking Watch Shieldman                                                                              │
 │   16:04:03.2 You stop attacking                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘

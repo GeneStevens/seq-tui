@@ -1,7 +1,7 @@
  LEVEL UP! You reached level 2. Health 80 → 88, mana 150 → 173, intellect +2, w…
 ┌─ Testgrounds, at 10,50 m, north up ──────────────┐┌─ You ────────────────────┐
 │                     ░               #            ││ zedd  Lv 2 Wizard   | 0cr│
-│                     ░               #            ││ HP 88/88 ############### │
+│                     ░      !        #            ││ HP 88/88 ############### │
 │                     ░    $T&TT      #            ││ MP 142/173 ##########--- │
 │                     ░        !      #            ││ XP ###-------- 40 to Lv 3│
 │                     ░   @ *   c     #     c      ││ Atk off Ret ON | none    │

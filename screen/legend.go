@@ -38,6 +38,7 @@ var legendGroups = []legendGroup{
 	}},
 	{"Quest", []legendItem{
 		{glyphOffer, kMarkGold, "", "new"}, {glyphAsk, kMarkGold, "", "hand in"}, {glyphAsk, kMarkGrey, "", "in progress"},
+		{glyphOffer, kMarkGrey, "", "not yet"}, {glyphSpeech, kPlan, "", "has something to say"},
 		{glyphMob, kQuestMob, "", "quest mob"}, {glyphDoor, kNextDoor, "", "next door"},
 	}},
 	{"Events", []legendItem{
@@ -56,6 +57,15 @@ var legendGroups = []legendGroup{
 
 const legendLabelW = 10
 
+// shown is the glyph the map draws for the entry (the speech mark has an ASCII
+// form).
+func (it legendItem) shown() rune {
+	if it.glyph == glyphSpeech {
+		return speechGlyph()
+	}
+	return it.glyph
+}
+
 // listed says an entry is on the map being shown: there is a cell of its kind
 // and glyph (the target is any glyph, in upper case). A nil set lists everything
 // (the help's page).
@@ -63,6 +73,7 @@ func (it legendItem) listed(present marks) bool {
 	if present == nil {
 		return true
 	}
+	it.glyph = it.shown()
 	if it.kind == kTarget {
 		for k := range present {
 			if k.k == kTarget {
@@ -101,7 +112,7 @@ func legendLines(m *model.Model, w int, st Styler, present marks) []string {
 			if !it.listed(present) {
 				continue
 			}
-			text := string(it.glyph) + " " + it.word
+			text := string(it.shown()) + " " + it.word
 			if plain > 0 && legendLabelW+plain+2+width(text) > w {
 				emit()
 			}
@@ -109,7 +120,7 @@ func legendLines(m *model.Model, w int, st Styler, present marks) []string {
 				line += "  "
 				plain += 2
 			}
-			line += cellStyle(it.kind, it.area, st)(string(it.glyph)) + " " + it.word
+			line += cellStyle(it.kind, it.area, st)(string(it.shown())) + " " + it.word
 			plain += width(text)
 		}
 		if plain > 0 {
@@ -130,7 +141,7 @@ func legendSide(w int, st Styler, present marks) []string {
 			if !it.listed(present) {
 				continue
 			}
-			text := string(it.glyph) + " " + it.word
+			text := string(it.shown()) + " " + it.word
 			if plain > 0 && 1+plain+2+width(text) > w {
 				lines, line, plain = append(lines, " "+line), "", 0
 			}
@@ -138,7 +149,7 @@ func legendSide(w int, st Styler, present marks) []string {
 				line += "  "
 				plain += 2
 			}
-			line += cellStyle(it.kind, it.area, st)(string(it.glyph)) + " " + it.word
+			line += cellStyle(it.kind, it.area, st)(string(it.shown())) + " " + it.word
 			plain += width(text)
 		}
 		if plain > 0 {

@@ -25,8 +25,8 @@
 │                                                                                                │└────────────────────────────────────────┘
 │                                                                                                │┌─ Nearby ───────────────────────────────┐
 │                                                                                                ││ & Thornwick Contract Board 1m NW [new] │
-│                                                                                                ││ ! Gorran Stoutarm      54m NW [step 2] │
-│ Up / Down choose · X gives the contract up (anywhere) · hand a finished one in at its board    ││ g Tamsin Hale <Watch Greeter>    5m NE │
+│                                                                                                ││ g Tamsin Hale <Watch … 5m NE [not yet] │
+│ Up / Down choose · X gives the contract up (anywhere) · hand a finished one in at its board    ││ H Isolde Fenn <Binde… 13m NE [not yet] │
 │ Esc closes                                                                                     ││ +22 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •8  Party ──────────────── [say] Thornwick Contract Board: You're carrying as many contracts as you can ─┐

@@ -4,9 +4,9 @@
 │          Highfold Sheepfold░ "  ·  "≈≈   ;       ░                           │
 │            Barleycross Hall░" " ·;;v≈Highfold +4 ░                           │
 │         Barleycross Granary░   ··  "≈≈Goblin Hut ░Goblin Stockade +1         │
-│                Wickett Mill░ #Q◆  " ≈≈Ford Shrine░                           │
+│                Wickett Mill░ !Q◆  " ≈≈Ford Shrine░                           │
 │            Barleycross BarnD·;·;···;==·;··^·····;░                           │
-│          Fordwatch Stockade░    " ";;@Fordwatch ^░                           │
+│          Fordwatch Stockade░    " !;;@Fordwatch ^░                           │
 │          South Greywood +24░     " ·≈ $Far Road" ░                           │
 │              Thornwick Gate░Eelmere·≈≈    "   "  ░                           │
 │             South Farmstead░      ··≈≈≈          ░                           │
@@ -15,9 +15,9 @@
 │ Thornwick Downs, 420m by 450m, north up. You: 184m E, 200m N of the SW corne…│
 │ You       @ you                                                              │
 │ People    $ vendor  Q quest person  D door                                   │
+│ Quest     ! not yet                                                          │
 │ Events    ; scout point  v raiders appear  ◆ raiders head for                │
-│ Ground    # building  ^ rock  ≈ water  = bridge  " forest  · road            │
-│           ░ zone edge                                                        │
+│ Ground    ^ rock  ≈ water  = bridge  " forest  · road  ░ zone edge           │
 │ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all ·…│
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      
