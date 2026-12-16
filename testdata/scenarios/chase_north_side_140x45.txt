@@ -29,14 +29,14 @@
 │ You: none   |   Meadow Wolf: none                                                                                                        │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Meadow Wolf targeted hale                                                                                                   │
 │   16:04:03.2 You begin fighting Meadow Wolf                                                                                              │
 │   16:04:03.2 You target Meadow Wolf                                                                                                      │
 │   16:04:03.2 You start attacking Meadow Wolf                                                                                             │
 │   16:04:03.2 Meadow Wolf (level 1, even) is attacking you                                                                                │
 │   16:04:03.2 You are in combat with Meadow Wolf                                                                                          │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

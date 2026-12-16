@@ -15,9 +15,9 @@
 │ You: none                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│ nothing has happened yet                                                     │
-│                                                                              │
-│                                                                              │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
 │                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  G: talk to Barnaby Tuck <General Goods>                                        

@@ -30,6 +30,8 @@
 │ The answer is on the status line; every denial says why.                                       ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Barnaby Tuck: Odd trinkets? I buy them, I sell them, I don't ask about them. And nob… ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Barnaby Tuck says: Come in, friend, come in! Heading down into the Warren? Then you'll be wanting one of my [pitch torches],│
 │                eight crowns apiece, because it's as dark as a cellar down there, or so they tell me. Not that I have ever been down      │
 │                myself... not likely! I've rings and pendants too, with an orb or two for the clever sort who would sooner wave their     │
@@ -38,8 +40,6 @@
 │                hands, bound or not, for a tenth or so of what I'd ask for it myself, so don't look at me like that. I've a counter to    │
 │                keep! Odd trinkets? I buy them, I sell them, I don't ask about them. And nobody asks me about them either, friend. Not    │
 │                unless the Captain sends them.                                                                                            │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | Hawthorn Square, Thornwick | road: faster, 125% | heard N.Ns ago                                                    ? help  q quit

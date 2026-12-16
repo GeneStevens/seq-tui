@@ -30,12 +30,12 @@
 │ The answer is on the status line; every denial says why.                                       ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Dunstan Reeve: Come back at level six and I will have something heavier for you. Tem… ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Dunstan Reeve says: Looking for a blade, a mace or a staff? Then you've found the right forge. I make a good edge, and I'm  │
 │                not shy of saying so to anyone who will stand still long enough to hear it. Come back at level six and I will have        │
 │                something heavier for you. Tempered work eats iron I can't spare, so the price keeps climbing. Don't look at me like that!│
 │                Blame the road, or whoever cut it.                                                                                        │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

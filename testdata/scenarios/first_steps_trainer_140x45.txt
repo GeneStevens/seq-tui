@@ -29,8 +29,9 @@
 │ You: none                                                                                                                                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Tamsin Hale: Speak to your class trainer on Trainers' Lane, by the north wall (warri… ─┐
-│ + 16:04:03.2 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional;  │
 │                /dismiss gives it up for good.                                                                                            │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Tamsin Hale says: Oh, hello! Welcome to Thornwick! This is Hawthorn Square, right at the heart of town, and the Watch keeps │
 │                it — well, I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down     │
 │                there leads out to the Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall│
@@ -39,7 +40,6 @@
 │                might have a favour to ask. It's a family one.                                                                            │
 │ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
 │                druids at the east), for your first lesson.                                                                               │
-│                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  G: talk to Tamsin Hale <Watch Greeter>                                                                                                     
  ONLINE | Hawthorn Square, Thornwick | First Steps 2/4 | → Talk to Gorran Stoutarm, 53m NW | road: faster, 125% | heard N.Ns ago      ? help

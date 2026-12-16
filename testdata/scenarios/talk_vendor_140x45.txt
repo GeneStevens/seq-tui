@@ -30,12 +30,12 @@
 │ talk to Hilda Brasswick ok                                                                     ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •2  Party ─ [say] Hilda Brasswick: Banded? That's dearer than last month. Iron's short, and so is the … ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 Hilda Brasswick says: Armour, is it? Hide's for brawlers. Casters want the linen or the wool, something light for all that  │
 │                arm-waving. I sew every stitch of it right here on Tanner's Row, so mind your fingers on the seams. Banded? That's dearer │
 │                than last month. Iron's short, and so is the Watch's purse, seeing as they owe me two months already and still come in    │
 │                here wanting more! Pay now or wait, it's all one to me.                                                                   │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
