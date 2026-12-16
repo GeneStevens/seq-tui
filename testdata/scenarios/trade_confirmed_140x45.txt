@@ -30,13 +30,13 @@
 │ offer 7 crowns ok                                                                              ││ +4 more                                │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 c1 asks to trade                                                                                                            │
 │   16:04:03.2 The trade with c1 is open                                                                                                   │
 │   16:04:03.2 C1 offers Worn Cap                                                                                                          │
 │   16:04:03.2 You offer 7 crowns                                                                                                          │
 │   16:04:03.2 C1 confirms the trade                                                                                                       │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

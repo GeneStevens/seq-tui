@@ -31,8 +31,8 @@
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ + 16:04:03.2 owed pay waiting from the Scuttler Raid: 30 XP and 15 crowns, paid at your next join                                        │
 │ + 16:04:03.2 owed pay waiting from a refund for Scuttler Skirmish: 50 crowns, paid at your next join                                     │
-│                                                                                                                                          │
-│                                                                                                                                          │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

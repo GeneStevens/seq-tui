@@ -29,6 +29,8 @@
 │                   ░                                                       #                    ││ +13 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •2  Party ───────────────────────────────────────────────────────────────────── [tell] bob1: behind you ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 bob1 comes into view                                                                                                        │
 │   16:04:03.2 Plain Scuttler comes into view                                                                                              │
 │   16:04:03.2 Plain Scuttler targeted ann1                                                                                                │
@@ -38,8 +40,6 @@
 │   16:04:03.2 You start attacking Plain Scuttler                                                                                          │
 │   16:04:03.2 Plain Scuttler (level 1, even) is attacking you                                                                             │
 │   16:04:03.2 You are in combat with Plain Scuttler                                                                                       │
-│                                                                                                                                          │
-│                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  G: talk to Testgrounds Captain <Quest Giver>  ·  Too far: 10 m. Option-click the target to close in · F: stop attacking                    
  ONLINE | ✉ 2 | Testgrounds | heard N.Ns ago | in a fight the panel shows Events; Chat comes back when it ends                ? help  q quit

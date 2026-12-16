@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/GeneStevens/seq-tui/client"
+	"github.com/GeneStevens/seq-tui/model"
 )
 
 // signIn is what `seq-tui login`, `logout` and a plain start share: where the
@@ -61,6 +62,7 @@ func (s signIn) Login(ctx context.Context) (client.Saved, error) {
 	spin := 0
 	d := client.DeviceLogin{Base: base, HTTP: s.HTTP, Wait: s.Wait}
 	d.Shown = func(dev client.Device) {
+		fmt.Fprintf(s.Out, "ALPHA: %s\n\n", model.AlphaNotice)
 		fmt.Fprintf(s.Out, "To sign in, open\n\n    %s\n\nand approve this code:  %s\n\n", dev.VerificationURI, dev.UserCode)
 		if s.Open != nil {
 			if err := s.Open(dev.VerificationURIComplete); err != nil {

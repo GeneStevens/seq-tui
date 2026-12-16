@@ -29,11 +29,11 @@
 │                                                                                                ││ +11 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 c2 comes into view                                                                                                          │
 │   16:04:03.2 instance opened: Peril Den (up to 2 in it); enter at gate-north with E                                                      │
 │ + 16:04:03.2 You pay 50 crowns to enter                                                                                                  │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

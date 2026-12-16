@@ -1,5 +1,7 @@
 ┌─ New character ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ Make a character: a name, its hair and a class.                                                                                          │
+│ ALPHA SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what   │
+│ you find.                                                                                                                                │
 │                                                                                                                                          │
 │ Name   Zedd   3 to 16 letters                                                                                                            │
 │ Hair   Style < Default >   Colour < Default >                                                                                            │
@@ -16,8 +18,6 @@
 │ Starts with, free:                                                                                                                       │
 │   Flame Dart (1.0 s cast, 6 mana, range 25m, enemy)                                                                                      │
 │   Frost Bolt (2.0 s cast, 12 mana, range 25m, enemy)                                                                                     │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

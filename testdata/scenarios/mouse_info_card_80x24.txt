@@ -15,10 +15,10 @@
 │ #                                                ││ +18 more                 │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│                what you find. (/feedback sends it to us.)                    │
 │   16:04:03.2 Trophy Scuttler is out of view                                  │
 │   16:04:03.2 Plain Scuttler comes into view                                  │
 │   16:04:03.2 You target Plain Scuttler                                       │
-│                                                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  F: attack · Tab: next target                                                   
  ONLINE | Testgrounds | heard N.Ns ago | target ok                ? help  q quit

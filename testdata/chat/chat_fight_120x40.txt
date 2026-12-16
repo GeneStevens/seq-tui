@@ -26,9 +26,9 @@
 │   ░                                                                          ░   ││                                  │
 └──────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •4  Party •1 ──────────────────────────────────────────────── [say] Aria: on my way ─┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing│
+│                early, and tell us what you find. (/feedback sends it to us.)                                         │
 │   16:04:03.2 an event this client does not know                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

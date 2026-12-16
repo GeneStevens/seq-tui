@@ -396,7 +396,11 @@ func createLines(m *model.Model, c *Create, w, h int, st Styler) []string {
 	default:
 		add(" Make a character: a name and a class.")
 	}
-	add("")
+	if h >= 26 {
+		rows = append(rows, alphaLines(w, st)...)
+	} else {
+		rows = append(rows, st.Bold(fit(" ALPHA  SEQ is in alpha.", w)), "") // too short for the notice: the picker said it whole
+	}
 	onName := !c.Classes && !c.Bodies && !c.Styles && !c.Colours
 	cursor := "_"
 	if !onName {

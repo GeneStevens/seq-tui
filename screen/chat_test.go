@@ -200,7 +200,7 @@ func TestTheBadgesAreOnTheTabsAndClearWhenTheTabIsShown(t *testing.T) {
 	}
 	v.Panel = screen.PanelChat
 	top = panelTop(t, screen.Render(m, v, 80, 24, screen.Plain()))
-	if !strings.Contains(top, "[Chat]") || strings.Contains(top, "•") || strings.Contains(top, "on my way") {
+	if !strings.Contains(top, "[Chat]") || strings.Contains(top, "Chat •") || strings.Contains(top, "Party •") || strings.Contains(top, "on my way") {
 		t.Errorf("Chat shown: %q (no badge, no ticker: the lines are below)", top)
 	}
 	v.Panel = screen.PanelParty

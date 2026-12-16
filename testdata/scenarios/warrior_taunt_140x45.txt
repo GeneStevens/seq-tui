@@ -29,13 +29,13 @@
 │ You: none   |   Plain Scuttler: none                                                                                                     │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
+│                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 You target Plain Scuttler                                                                                                   │
 │   16:04:03.2 You use Taunt on Plain Scuttler                                                                                             │
 │   16:04:03.2 You begin fighting Plain Scuttler                                                                                           │
 │   16:04:03.2 You are in combat with Plain Scuttler                                                                                       │
 │   16:04:03.2 Plain Scuttler targeted gorm                                                                                                │
-│                                                                                                                                          │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

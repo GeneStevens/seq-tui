@@ -50,7 +50,7 @@ func TestTheDeathStaysInEventsAfterAFloodOfQuietEvents(t *testing.T) {
 			shown++
 		}
 	}
-	if shown != 4 || quiet >= 3*model.DefaultLogCap {
+	if shown != 5 || quiet >= 3*model.DefaultLogCap {
 		t.Errorf("the log holds %d visible and %d quiet lines", shown, quiet)
 	}
 	all := strings.Join(logRowsOnly(m, View{Verbose: true}, 70, 12, Plain()), "\n")
