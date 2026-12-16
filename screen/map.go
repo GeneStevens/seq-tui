@@ -31,6 +31,7 @@ const (
 	glyphBoard     = '&' // a contract board
 	glyphOffer     = '!' // something new for you (gold)
 	glyphAsk       = '?' // a hand-in that is ready (gold), or a quest in progress (grey)
+	glyphSpeech    = '…' // an NPC with something to say (ASCII: a quote mark, see questMark)
 	glyphMarker    = '%' // where a held scout contract sends you
 	glyphScout     = ';' // any other scout marker of the zone map
 	glyphSpawn     = 'v' // where a world event's raiders appear
@@ -245,6 +246,9 @@ func npcGlyph(n *pb.NpcInfo) rune {
 // its glyph and is gold when something can be taken or handed in.
 func npcMark(m *model.Model, n *pb.NpcInfo) (rune, cellKind) {
 	gl, mark := npcGlyph(n), m.MarkOf(n.GetId())
+	if m.NPCQuestMark(n) != "" {
+		return gl, kDoor // the server's marker stands beside the symbol, which keeps its role's glyph
+	}
 	board := n.GetRole() == "contract_board"
 	switch {
 	case mark == model.MarkReady && board, mark == model.MarkOffer && board:
@@ -257,6 +261,56 @@ func npcMark(m *model.Model, n *pb.NpcInfo) (rune, cellKind) {
 		return glyphAsk, kMarkGrey
 	}
 	return gl, kDoor
+}
+
+// ASCIIMarks says the terminal cannot be trusted with anything but ASCII: the
+// speech mark is then a quote mark. The program sets it once at the start.
+var ASCIIMarks bool
+
+// speechGlyph is the glyph shown for glyphSpeech.
+func speechGlyph() rune {
+	if ASCIIMarks {
+		return '"'
+	}
+	return glyphSpeech
+}
+
+// questMark is the glyph and kind the server's quest marker for an NPC is drawn
+// with, beside the NPC's symbol (D244.2): a gold ? to hand in, a gold ! for a
+// task, a dim ! for one not yet, a speech mark for words worth hearing. ok is
+// false for an NPC with no marker (or from a server that predates it).
+func questMark(m *model.Model, n *pb.NpcInfo) (gl rune, k cellKind, ok bool) {
+	switch m.NPCQuestMark(n) {
+	case model.QMarkTurnIn:
+		return glyphAsk, kMarkGold, true
+	case model.QMarkOffer:
+		return glyphOffer, kMarkGold, true
+	case model.QMarkLater:
+		return glyphOffer, kMarkGrey, true
+	case model.QMarkTalk:
+		return speechGlyph(), kPlan, true
+	}
+	return 0, 0, false
+}
+
+// putQuestMark draws the NPC's quest marker in a free cell beside its symbol:
+// right of it, else left, else above, never over another thing, so that no
+// symbol is hidden by a marker. With no free cell the marker is left out (the
+// Nearby list says it in words).
+func (g *grid) putQuestMark(m *model.Model, n *pb.NpcInfo, c, r int64) {
+	gl, k, ok := questMark(m, n)
+	if !ok {
+		return
+	}
+	for _, at := range [][2]int64{{c + 1, r}, {c - 1, r}, {c, r - 1}} {
+		if at[0] < 0 || at[1] < 0 || at[0] >= int64(g.cw) || at[1] >= int64(g.ch) {
+			continue
+		}
+		if cur := g.cells[at[1]][at[0]]; cur.k <= kGround {
+			g.put(at[0], at[1], gl, k)
+			return
+		}
+	}
 }
 
 // mapRows draws the map panel's interior: cw x ch cells, styled. It scrolls: the
@@ -798,6 +852,10 @@ func paintWorld(g *grid, m *model.Model, v View, overview bool) {
 		c, r := g.cellOf(n.GetPos())
 		gl, k := npcMark(m, n)
 		g.put(c, r, gl, k)
+	}
+	for _, n := range m.KnownNPCs() { // the markers once every symbol is down
+		c, r := g.cellOf(n.GetPos())
+		g.putQuestMark(m, n, c, r)
 	}
 	if d := m.DestinationWaypoint(); d.GetPos() != nil {
 		c, r := g.cellOf(d.GetPos())

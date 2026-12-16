@@ -50,23 +50,23 @@ func TestMarksPointerAndHintsAlongFirstSteps(t *testing.T) {
 	p := w.NewCharacter("ann")
 	makeWarrior(p, "Hale")
 
-	w.Step("Tamsin has something new", func() {
+	w.Step("Tamsin is where the first step is to be done", func() {
 		for _, sz := range [][2]int{{140, 45}, {80, 24}} {
 			s := p.Screen(sz[0], sz[1])
-			if sz[0] == 140 && !strings.Contains(s, "! Tamsin Hale") {
-				t.Errorf("%v: Nearby does not mark Tamsin Hale with the gold !:\n%s", sz, s)
+			if sz[0] == 140 && !strings.Contains(s, "Tamsin Hale  2m S [ready to hand in]") {
+				t.Errorf("%v: Nearby does not say Tamsin Hale has a step to hand in:\n%s", sz, s)
 			}
 			// At 80 x 24 a map row is about 4.5 m tall, so Tamsin, 2 m south of the
-			// start, shares the character's cell and the @ is drawn over her !.
-			if sz[0] == 140 && !strings.Contains(mapPart(s, sz[0]), "!") {
-				t.Errorf("%v: no ! on the map:\n%s", sz, s)
+			// start, shares the character's cell and the @ is drawn over her ?.
+			if sz[0] == 140 && !strings.Contains(mapPart(s, sz[0]), "g?") {
+				t.Errorf("%v: no ? beside her g on the map:\n%s", sz, s)
 			}
 			if st := lastRow(s); !strings.Contains(st, "→ Talk to Tamsin Hale") {
 				t.Errorf("%v: the status line does not name the objective: %q", sz, st)
 			}
 		}
 		s := p.Screen(140, 45)
-		for _, want := range []string{"Tamsin Hale <", "[step 1]", "Hawthorn Square"} {
+		for _, want := range []string{"Tamsin Hale <", "Hawthorn Square"} {
 			if !strings.Contains(s, want) {
 				t.Errorf("lacks %q:\n%s", want, s)
 			}

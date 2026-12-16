@@ -1,4 +1,4 @@
-┌─ Thornwick Downs — North Greywood, at 151,280 … ─┐┌─ You: in combat ─────────┐
+┌─ Thornwick Downs — North Greywood, at 152,280 … ─┐┌─ You: in combat ─────────┐
 │  c    ···       """"c"""""m ≈≈≈≈                 ││ hale  Lv 5 Warrior  | 0cr│
 │      ····    c  """"""""""" ≈≈≈≈           c     ││ HP 198/198 ############# │
 │     ····        """""""""""  ≈≈≈≈                ││ MP 40/56 ##########----- │
@@ -15,8 +15,8 @@
 │ You: none   |   Bramble Tusker: none                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                       │
 │   16:04:03.2 Bramble Tusker targeted Watch Shieldman                         │
+│   16:04:03.2 Watch Shieldman hits Bramble Tusker for 7                       │
 │   16:04:03.2 Bramble Tusker began attacking Watch Shieldman                  │
 │   16:04:03.2 You stop attacking                                              │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘

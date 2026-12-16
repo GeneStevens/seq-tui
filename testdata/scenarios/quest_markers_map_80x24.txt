@@ -1,0 +1,24 @@
+┌─ Testgrounds, at 13,57 m, north up ──────────────┐┌─ You ────────────────────┐
+│                ░                                 ││ hale  Lv 1  XP 0    | 0cr│
+│                ░                                 ││ HP 100/100 ############# │
+│                ░                           #     ││ Target: none             │
+│                ░                           #     ││ Atk off | Retaliate ON   │
+│                ░                           #     │└──────────────────────────┘
+│                ░       T TT TTT            #     │┌─ Quest chain (Ctrl+K) ───┐
+│                ░             !             #     ││ A Message                │
+│                ░      …$@BH?&Q!            #     ││ Step 1 of 2              │
+│                ░                           #     ││ Take word of the sale to │
+│                ░                mc         #     ││ the Binder.              │
+│                ░                           #     │└──────────────────────────┘
+│                ░                           #     │┌─ Quest ──────────────────┐
+│                ░                           #     ││ [ ] 1. Scout the Lookout │
+│                ░                           #     ││ Testgrounds Recruiter has│
+└──────────────────────────────────────────────────┘└──────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
+│ + 16:04:03.2 Quest chain offered: A Message. First: Take word of the sale to │
+│                the Binder. It is optional; /dismiss gives it up for good.    │
+│                                                                              │
+│                                                                              │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
+ G: talk to Testgrounds Banker  ·  Tab: target · F: attack                      
+ ONLINE | A Message 1/2 | → Talk to Testgrounds Binder, 3m E | heard N.Ns ago   

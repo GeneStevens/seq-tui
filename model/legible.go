@@ -197,3 +197,53 @@ func (m *Model) HintTag(h *pb.Hint) string {
 	}
 	return ""
 }
+
+// The quest marker the server states for an NPC (D244.2): what a client shows
+// beside the NPC so a player sees at a glance who has something for them.
+const (
+	QMarkTurnIn = "turn_in"
+	QMarkOffer  = "offer"
+	QMarkLater  = "later"
+	QMarkTalk   = "talk"
+)
+
+// NPCQuestMark is the server's quest marker for the NPC (turn_in, offer, later
+// or talk), "" for none, for an NPC the server did not mark, and for a server
+// that predates the marker (the hints' marks stand then, see MarkOf).
+func (m *Model) NPCQuestMark(n *pb.NpcInfo) string {
+	switch mk := n.GetMark(); mk {
+	case QMarkTurnIn, QMarkOffer, QMarkLater, QMarkTalk:
+		return mk
+	}
+	return ""
+}
+
+// QuestMarkWords says a quest marker in plain words.
+func QuestMarkWords(mark string) string {
+	switch mark {
+	case QMarkTurnIn:
+		return "ready to hand in"
+	case QMarkOffer:
+		return "has a task"
+	case QMarkLater:
+		return "not yet"
+	case QMarkTalk:
+		return "has something to say"
+	}
+	return ""
+}
+
+// QuestNextStep is the next step of the character's active quest in one plain
+// line, with how far it has come: "Bring 3 charm beads to Barnaby Tuck (Held: 1 of 3 charm beads)".
+// Empty when the character is on no quest chain.
+func (m *Model) QuestNextStep() string {
+	q := m.Quest()
+	if q == nil {
+		return ""
+	}
+	s := m.QuestStepWords(q)
+	if p := m.QuestProgressLine(q); p != "" {
+		s += " (" + p + ")"
+	}
+	return s
+}

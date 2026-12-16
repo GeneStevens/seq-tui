@@ -3,7 +3,7 @@
 │                                    ░                                             #             ││ HP 114/120 #########################-- │
 │                                    ░                                             #             ││ XP ------------------------- 40 to Lv 2│
 │                                    ░                                             #             ││ Atk ON Ret ON | Plain Scuttler         │
-│                                    ░             T T T  T T T                    #             ││ Attacked by Plain Scuttler             │
+│                                    ░             T!T T  T T T                    #             ││ Attacked by Plain Scuttler             │
 │                                    ░                                             #             │└────────────────────────────────────────┘
 │                                    ░                                             #             │┌─ Quest ────────────────────────────────┐
 │                                    ░             $ B H  & Q                      #             ││ [ ] 1. Scout the Lookout               │
@@ -18,9 +18,9 @@
 │                                    ░                                             #             │└────────────────────────────────────────┘
 │                                    ░                                             #             │┌─ Nearby ───────────────────────────────┐
 │                                    ░                                             #             ││ & Testgrounds Contract B… 11m NE [new] │
+│                                    ░                                             #             ││ T Warrior Trainer      12m N [not yet] │
 │                                    ░                                             #             ││ ! Testgrounds Recruiter   13m NE [new] │
 │                                    ░                                             #             ││ M Plain Scuttler → you 2m E 40/40 even │
-│                                    ░                                             #             ││ $ Testgrounds Vendor              8m N │
 │                                    ░                                             #             ││ +16 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐

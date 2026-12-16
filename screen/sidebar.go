@@ -190,6 +190,7 @@ func statLines(m *model.Model, w int, st Styler) []string {
 		}
 		rows = append(rows, fit(line, w))
 	}
+	rows = append(rows, questNextLines(m, w, st)...)
 	rows = append(rows, rewardLines(m, w)...)
 	rows = append(rows, headgearLine(m, w))
 	rows = append(rows,
@@ -239,4 +240,19 @@ func sidebarColumn(m *model.Model, v View, rw, th, x0, y0 int, st Styler) []stri
 		rows = append(rows, strings.Repeat(" ", rw))
 	}
 	return rows[:th]
+}
+
+// questNextLines are the character's active quest and its next step in plain
+// words (D244.2), so that a conversation or a shop shows what is to do next;
+// none when the character is on no quest chain.
+func questNextLines(m *model.Model, w int, st Styler) []string {
+	q := m.Quest()
+	if q == nil {
+		return nil
+	}
+	rows := []string{fit(fmt.Sprintf(" Quest: %s (step %d of %d)", q.GetName(), q.GetStep(), q.GetSteps()), w)}
+	for _, l := range wrapIndent(" Next: "+m.QuestNextStep(), w, "       ") {
+		rows = append(rows, st.Bold(fit(l, w)))
+	}
+	return rows
 }
