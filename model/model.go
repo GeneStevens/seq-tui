@@ -235,8 +235,12 @@ type Model struct {
 	// DirectionLists are the lists the guards gave, by NPC id (D203).
 	DirectionLists map[string]*pb.DirectionsList
 	Talks          int
-	WorldEvents    map[string]*WorldEventState
-	Seen           map[string]*Place
+	// QuestNote is the last thing the server said about the character's quests
+	// that the sidebar keeps in view (D244.2): a quest complete, or a loss told
+	// in words. nil for none.
+	QuestNote   *QuestNote
+	WorldEvents map[string]*WorldEventState
+	Seen        map[string]*Place
 
 	// Social is playing together (M9): chat, the party, who and friends.
 	Social Social
@@ -752,6 +756,9 @@ func (m *Model) apply(e *pb.Event) {
 		}
 	case *pb.Event_Dialogue:
 		m.applyDialogue(b.Dialogue)
+		m.noteOfferHeld(b.Dialogue)
+	case *pb.Event_Quest:
+		m.applyQuestEvent(e)
 	case *pb.Event_Directions:
 		m.applyDirections(b.Directions)
 	case *pb.Event_Rekindle:

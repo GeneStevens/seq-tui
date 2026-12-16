@@ -395,7 +395,7 @@ func paintOverlays(g *grid, m *model.Model, v View) {
 			for i := range used {
 				delete(used, i)
 			}
-			place(t, t.label)
+			place(t, hoverLabel(m, t))
 			if t.pick.Kind == PickDrop {
 				if f := m.FactWords(m.Drops[t.pick.ID].GetItem()); f != "" {
 					g.text(t.c+1, t.r+1, " "+f+" ", kLabel)
@@ -514,13 +514,8 @@ func CardLines(m *model.Model, id string) []string {
 	if n := m.NPC(id); n != nil {
 		offers := roleWord(n.GetRole())
 		out := []string{model.NPCLabel(n), "Offers: " + offers}
-		switch m.MarkOf(id) {
-		case model.MarkOffer:
-			out = append(out, "Has something new for you")
-		case model.MarkReady:
-			out = append(out, "Ready for you to hand in")
-		case model.MarkInProgress:
-			out = append(out, "Your quest is in progress")
+		if l := npcCardMark(m, n); l != "" {
+			out = append(out, l)
 		}
 		out = append(out, away(n.GetPos()))
 		if m.InReach(n) {
@@ -531,6 +526,46 @@ func CardLines(m *model.Model, id string) []string {
 		return out
 	}
 	return nil
+}
+
+// npcCardMark is the card's line for the NPC's quest marker: the server's
+// (D244.2) when it sends one, else the hints' mark; "" for none.
+func npcCardMark(m *model.Model, n *pb.NpcInfo) string {
+	switch m.NPCQuestMark(n) {
+	case model.QMarkTurnIn:
+		return "Ready for you to hand in"
+	case model.QMarkOffer:
+		return "Has a task for you"
+	case model.QMarkLater:
+		return "Has a task for you later (not yet)"
+	case model.QMarkTalk:
+		return "Has something to say to you"
+	}
+	switch m.MarkOf(n.GetId()) {
+	case model.MarkOffer:
+		return "Has something new for you"
+	case model.MarkReady:
+		return "Ready for you to hand in"
+	case model.MarkInProgress:
+		return "Your quest is in progress"
+	}
+	return ""
+}
+
+// hoverLabel is the label by the pointer: the thing's own, and for an NPC its
+// quest marker in words, "Barnaby Tuck <Baker>: has a task" (the labels of
+// everything, while Alt is held, stay short).
+func hoverLabel(m *model.Model, t thing) string {
+	if t.pick.Kind == PickNPC {
+		n := m.NPC(t.pick.ID)
+		if n == nil { // one the zone map lists, not seen yet: the hints may still mark it
+			n = &pb.NpcInfo{Id: t.pick.ID}
+		}
+		if w := m.NPCMarkWords(n); w != "" {
+			return t.label + ": " + w
+		}
+	}
+	return t.label
 }
 
 // column notes where the right column is drawn: x its first cell, y its top row.

@@ -233,6 +233,25 @@ func QuestMarkWords(mark string) string {
 	return ""
 }
 
+// NPCMarkWords is the quest marker of the NPC in plain words, as the mouse
+// hover and its card say it: the server's marker (D244.2) when it sends one,
+// else the mark the objective hints make ("has something new", "ready to hand
+// in", "your quest is in progress"), "" for none.
+func (m *Model) NPCMarkWords(n *pb.NpcInfo) string {
+	if mk := m.NPCQuestMark(n); mk != "" {
+		return QuestMarkWords(mk)
+	}
+	switch m.MarkOf(n.GetId()) {
+	case MarkOffer:
+		return "has something new"
+	case MarkReady:
+		return "ready to hand in"
+	case MarkInProgress:
+		return "your quest is in progress"
+	}
+	return ""
+}
+
 // QuestNextStep is the next step of the character's active quest in one plain
 // line, with how far it has come: "Bring 3 charm beads to Barnaby Tuck (Held: 1 of 3 charm beads)".
 // Empty when the character is on no quest chain.

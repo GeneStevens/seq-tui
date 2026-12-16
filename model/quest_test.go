@@ -51,7 +51,7 @@ func TestQuestChainStatusAndLogLines(t *testing.T) {
 		t.Errorf("the ledger reward of a quest change is in the log: %v", m.Log[n:])
 	}
 	questEvent(m, 300, "done", 4, "", &pb.RewardInfo{Xp: 20})
-	if got := logLine(m, "quest"); got != "First Steps: finished (paid 20 XP)." {
+	if got := logLine(m, "quest"); got != "Quest complete: First Steps (paid 20 XP)." {
 		t.Errorf("done: %q", got)
 	}
 	questEvent(m, 400, "dismissed", 0, "", nil)
