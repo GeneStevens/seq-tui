@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"strings"
 
 	pb "github.com/GeneStevens/seq/protocol/seqv1"
 )
@@ -45,12 +46,85 @@ func (m *Model) describeQuest(e *pb.Event) (kind, text, reason string, ok bool) 
 		return "quest", fmt.Sprintf("Quest chain offered: %s. First: %s It is optional; /dismiss gives it up for good.", name, b.GetText()), "", true
 	case "step":
 		return "quest", fmt.Sprintf("%s: step %d done%s. Next: %s", name, b.GetStep(), paid, b.GetText()), "", true
-	case "done":
-		return "quest", fmt.Sprintf("%s: finished%s.", name, paid), "", true
+	case QuestDone:
+		// The server's own line (Event.text) says it with the level reached; these
+		// are the words for a server that predates it.
+		return "quest", fmt.Sprintf("Quest complete: %s%s.", name, paid), QuestDone, true
+	case QuestCreditAway:
+		return "quest", questWords(b.GetText(), TextCreditAway), QuestCreditAway, true
 	case "dismissed":
 		return "quest", fmt.Sprintf("%s dismissed; it will not be offered again.", name), "", true
 	}
 	return "quest", fmt.Sprintf("%s: %s", name, b.GetReason()), b.GetReason(), true
+}
+
+// The quest news the sidebar keeps in view (D244.2, SEQ-470): a quest complete,
+// and the two losses the server now tells in words.
+const (
+	QuestDone       = "done"        // a QuestEvent: the chain is finished
+	QuestCreditAway = "credit_away" // a QuestEvent: a kill did not count, the character was AFK
+	QuestOfferHeld  = "offer_held"  // a giver's last line: its next chain waits on one the character holds
+)
+
+// The server's default words for the two losses (seq core.DefaultTexts); a pack
+// may word them its own way, and the server's words are always the ones shown.
+const (
+	TextCreditAway = "You were away, so that one didn't count toward your quest."
+	TextOfferHeld  = "You've your hands full. Come back when that business is done."
+)
+
+// QuestNote is one piece of quest news: Kind is QuestDone, QuestCreditAway or
+// QuestOfferHeld, Text the words to show, Who the giver that said it (offer held).
+type QuestNote struct {
+	Kind string
+	Text string
+	Who  string
+}
+
+// questWords is the server's words, else the default.
+func questWords(server, fallback string) string {
+	if server != "" {
+		return server
+	}
+	return fallback
+}
+
+// applyQuestEvent keeps the quest news a QuestEvent brings: the finish, with the
+// level reached when the server says it, and a kill credit lost while away. A
+// step done or a chain dismissed moves on, and the news goes.
+func (m *Model) applyQuestEvent(e *pb.Event) {
+	b := e.GetQuest()
+	switch b.GetReason() {
+	case QuestDone:
+		_, text, _, _ := m.describeQuest(e)
+		m.QuestNote = &QuestNote{Kind: QuestDone, Text: questWords(e.GetText(), text)}
+	case QuestCreditAway:
+		m.QuestNote = &QuestNote{Kind: QuestCreditAway, Text: questWords(e.GetText(), questWords(b.GetText(), TextCreditAway))}
+	case "step", "dismissed":
+		m.QuestNote = nil
+	}
+}
+
+// noteOfferHeld keeps a giver's "hands full" line (the pack's quest.offer_held):
+// the last line of a talk in which a chain the NPC gives stands not yet for a
+// chain the character holds unfinished, or a last line in the server's default words.
+func (m *Model) noteOfferHeld(d *pb.Dialogue) {
+	lines := d.GetLines()
+	if d.GetActor() != m.Self.ID || len(lines) == 0 {
+		return
+	}
+	last := strings.TrimSpace(lines[len(lines)-1])
+	held := last == TextOfferHeld
+	if q := m.Quest(); q != nil && q.GetId() != "" {
+		for _, o := range d.GetStanding() {
+			if o.GetKind() == OfferQuest && o.GetStanding() == StandNotYet && o.GetReason() == "quest:"+q.GetId() {
+				held = true
+			}
+		}
+	}
+	if held && last != "" {
+		m.QuestNote = &QuestNote{Kind: QuestOfferHeld, Text: last, Who: m.NPCName(d.GetNpc())}
+	}
 }
 
 // walking reports whether the character is on its way somewhere as far as the

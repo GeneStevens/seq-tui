@@ -246,13 +246,34 @@ func sidebarColumn(m *model.Model, v View, rw, th, x0, y0 int, st Styler) []stri
 // words (D244.2), so that a conversation or a shop shows what is to do next;
 // none when the character is on no quest chain.
 func questNextLines(m *model.Model, w int, st Styler) []string {
-	q := m.Quest()
-	if q == nil {
+	var rows []string
+	if q := m.Quest(); q != nil {
+		rows = append(rows, fit(fmt.Sprintf(" Quest: %s (step %d of %d)", q.GetName(), q.GetStep(), q.GetSteps()), w))
+		for _, l := range wrapIndent(" Next: "+m.QuestNextStep(), w, "       ") {
+			rows = append(rows, st.Bold(fit(l, w)))
+		}
+	}
+	return append(rows, questNoteLines(m, w, st)...)
+}
+
+// questNoteLines are the last quest news (D244.2), kept in view until the quest
+// moves on: "Quest complete: …" with the level reached, in green, or a loss the
+// server told in words ("You were away, …", a giver's "hands full"), marked "!".
+func questNoteLines(m *model.Model, w int, st Styler) []string {
+	n := m.QuestNote
+	if n == nil || n.Text == "" {
 		return nil
 	}
-	rows := []string{fit(fmt.Sprintf(" Quest: %s (step %d of %d)", q.GetName(), q.GetStep(), q.GetSteps()), w)}
-	for _, l := range wrapIndent(" Next: "+m.QuestNextStep(), w, "       ") {
-		rows = append(rows, st.Bold(fit(l, w)))
+	text, fn := " ! "+n.Text, func(s string) string { return st.Yellow(st.Bold(s)) }
+	switch {
+	case n.Kind == model.QuestDone:
+		text, fn = " + "+n.Text, func(s string) string { return st.Green(st.Bold(s)) }
+	case n.Who != "":
+		text = " ! " + n.Who + ": " + n.Text
+	}
+	var rows []string
+	for _, l := range wrapIndent(text, w, "   ") {
+		rows = append(rows, fn(fit(l, w)))
 	}
 	return rows
 }

@@ -179,7 +179,7 @@ func npcNamed(t *testing.T, p *scenario.Player, name string) *pb.NpcInfo {
 	return npc
 }
 
-// In Thornwick: hover names a person with the title, the first click on them opens
+// In Thornwick: hover names a person with the title and the server's quest marker, the first click on them opens
 // the card and nothing else, the second click talks; M opens the large map with
 // the places' names, and a click on it, or the keyboard cursor and Enter, walks.
 func TestMouseNPCAndTheLargeMap(t *testing.T) {
@@ -190,7 +190,7 @@ func TestMouseNPCAndTheLargeMap(t *testing.T) {
 	tamsin := npcNamed(t, p, "Tamsin Hale")
 	x, y := at(t, p, tamsin.GetPos())
 	p.Hover(x, y, false)
-	if s := mapOf(p.Screen(140, 45)); !strings.Contains(s, model.NPCLabel(tamsin)) {
+	if s := mapOf(p.Screen(140, 45)); !strings.Contains(s, model.NPCLabel(tamsin)+": ready to hand in") {
 		t.Errorf("hovering a person names them with their title:\n%s", s)
 	}
 	p.Click(x, y)
@@ -198,7 +198,7 @@ func TestMouseNPCAndTheLargeMap(t *testing.T) {
 		t.Errorf("the card is %q, want Tamsin's", card)
 	}
 	s := p.Screen(140, 45)
-	for _, want := range []string{"Offers:", "new for you", "Click again or G: talk"} {
+	for _, want := range []string{"Offers:", "Ready for you to hand in", "Click again or G: talk"} {
 		if !strings.Contains(mapOf(s), want) {
 			t.Errorf("the NPC card lacks %q:\n%s", want, s)
 		}

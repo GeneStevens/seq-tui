@@ -2,7 +2,7 @@
 │          ░# ┌───────────────────────────────────┐││ hale  Lv 1 Warrior  | 0cr│
 │          ░##│ Tamsin Hale <Watch Greeter>       │││ HP 130/130 ############# │
 │          ░##│ Offers: keeps watch over the town │││ MP 40/40 ############### │
-│          ░##│ Has something new for you         │││ XP ----------- 40 to Lv 2│
+│          ░##│ Ready for you to hand in          │││ XP ----------- 40 to Lv 2│
 │          ░##│ 2m S                              │││ Atk off Ret ON | none    │
 │          ░##│ Click again or G: talk            ││└──────────────────────────┘
 │          ░##└───────────────────────────────────┘│┌─ Quest chain (Ctrl+K) ───┐
