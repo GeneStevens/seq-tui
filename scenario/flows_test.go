@@ -51,16 +51,18 @@ func back(m *model.Model) bool {
 
 func lastLog(m *model.Model) model.LogEntry { return m.Log[len(m.Log)-1] }
 
-// attack targets what is in view and attacks it with Tab and F, unless the
-// character is swinging already: with auto-retaliate on (D85) a mob's first blow
-// starts the fight, and F would end it.
+// attack targets what is in view and attacks it with Tab and F. A character
+// swinging already (auto-retaliate, D85, answered a mob's first blow) takes the
+// fight as its own with F twice, off and on: a fight the mob started with no
+// action of the player since is unattended (seq D212.4), and drops no Rare item.
 func attack(p *scenario.Player) {
 	p.Press("tab")
 	armed := false
 	p.Model(func(m *model.Model) { armed = m.Self.AutoAttack })
-	if !armed {
+	if armed {
 		p.Press("f")
 	}
+	p.Press("f")
 }
 
 func notice(t *testing.T, p *scenario.Player, want string, bad bool) {
