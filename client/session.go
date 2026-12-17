@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net/http"
 	"sync"
 
 	"github.com/GeneStevens/seq-tui/model"
@@ -73,6 +74,9 @@ type Session struct {
 	nping   uint64
 
 	rec recorder
+	// http calls the account page's endpoints (account.go); nil: a client with
+	// the session's TLS settings.
+	http *http.Client
 }
 
 // NewSessionID makes a play-session id (D64).

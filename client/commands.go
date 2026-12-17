@@ -59,6 +59,25 @@ func (s *Session) SetShowHeadgear(ctx context.Context, on bool) (string, error) 
 	})
 }
 
+// Handoff hands the character's turns in a turn-based instance to its own
+// agent ("on"), takes them back ("off"), or refuses another's ask ("no", asker
+// the character that asked, "" for every open ask) (seq-design doc 39 §4). Each
+// change is told as a handoff_changed event.
+func (s *Session) Handoff(ctx context.Context, action, asker string) (string, error) {
+	return s.intent(ctx, "handoff", func(i *pb.Intent) {
+		i.Body = &pb.Intent_Handoff{Handoff: &pb.Handoff{Action: action, Asker: asker}}
+	})
+}
+
+// SetAssignment sets an offline assignment for the character (D245.4, doc 39
+// §6). Accepted, the server logs the character out: it works off the map until
+// the assignment ends, and a sign-in to it brings it home.
+func (s *Session) SetAssignment(ctx context.Context, a *pb.SetAssignment) (string, error) {
+	return s.intent(ctx, model.IntentSetAssignment, func(i *pb.Intent) {
+		i.Body = &pb.Intent_SetAssignment{SetAssignment: a}
+	})
+}
+
 // Afk flags the character AFK at once (D208, /afk); any other action clears it.
 func (s *Session) Afk(ctx context.Context) (string, error) {
 	return s.intent(ctx, "afk", func(i *pb.Intent) { i.Body = &pb.Intent_Afk{Afk: &pb.Afk{}} })
@@ -93,11 +112,13 @@ func (s *Session) Logout(ctx context.Context) error {
 	return c.Logout(ctx)
 }
 
-// LoggedOut reports whether Logout was sent.
+// LoggedOut reports whether Logout was sent, or the server accepted an offline
+// assignment and so logs the character out: either way the connection's end is
+// not a drop to reconnect from (a sign-in would bring the character home).
 func (s *Session) LoggedOut() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.out
+	return s.out || s.m.LeftOnAssignment
 }
 
 type directedKey struct{}

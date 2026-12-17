@@ -2,6 +2,7 @@ package screen
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/GeneStevens/seq-tui/model"
@@ -171,4 +172,17 @@ func presetTier(p *pb.InstancePreset) string {
 		return strings.ToUpper(t[:1]) + t[1:]
 	}
 	return "no"
+}
+
+// withHandoff adds the You panel's line while the character's turns are with
+// its agent, or are about to be (doc 39 §4), under the health row.
+func withHandoff(m *model.Model, rows []string, w int, st Styler) []string {
+	if !m.HandingOff() || len(rows) < 2 {
+		return rows
+	}
+	line := " Your agent plays next (/handoff off)"
+	if m.Self.Control == pb.Control_CONTROL_STAND_IN || m.Handoff.Last[m.Self.ID].GetState() == "on" {
+		line = " Your agent plays you (/handoff off)"
+	}
+	return slices.Insert(rows, 2, st.Bold(fit(line, w)))
 }

@@ -112,6 +112,21 @@ var reasons = map[string]string{
 	"no_preview":    "ask about Rekindling first, then confirm",
 	"stale_token":   "that Rekindling offer has lapsed: ask again",
 	"bank_locked":   "your bank is locked since you Rekindled: you can deposit, but not withdraw",
+	// delegation (D245; seq-design doc 39 §4, §6): the server sends these with no words
+	"handoff_human_only": "only you, not your agent, can hand your turns over",
+	"stand_ins_never":    "your party's leader has ruled out handing turns to an agent",
+	"no_handoff_ask":     "nobody is asking to hand their turns over",
+	"offline_kind":       "that is not a kind of assignment: hunt, trade, gather or errand",
+	"offline_hours":      "an assignment is 1 to 12 hours",
+	"offline_danger":     "the danger is cautious, steady or bold",
+	"offline_stop":       "the level to stop at must be above your own",
+	"offline_target":     "you hold no open gather contract, or finished no errand by hand, of that id",
+	"offline_area":       "that area is not the contract's, or not an area of this world",
+	"offline_no_rate":    "there is nothing in your level band to do there",
+	"offline_where":      "an assignment is set in a town or at your bind point",
+	"offline_open":       "this character is on an assignment already",
+	"offline_in_world":   "that character is in the world: set its assignment from its own client",
+	"account_limit":      "two characters of your account are in the world or at work already",
 }
 
 // Words is the reason code in plain words followed by the code itself, as

@@ -34,7 +34,11 @@ type CharCard struct {
 	Online bool
 	Status string
 	Title  string // the Rekindling title (D234), "" for none
-	Err    string
+	// Tag and Control are who drives the character (D245.2), in the server's
+	// words: the tag shown beside the name ("[Agent]") and the whois sentence
+	// ("Played by an agent. Nobody is at the keyboard."); both "" for a person.
+	Tag, Control string
+	Err          string
 }
 
 // The actions of a card, in the order they are drawn.
@@ -87,7 +91,13 @@ func (c *CharCard) Info() []string {
 	if c.Level > 0 {
 		level = fmt.Sprintf("level %d", c.Level)
 	}
+	if c.Tag != "" {
+		who += " " + c.Tag
+	}
 	lines := []string{who, strings.TrimSpace(strings.ToUpper(level[:1]) + level[1:] + " " + c.Class), c.Where()}
+	if c.Control != "" {
+		lines = append(lines, c.Control)
+	}
 	if c.Status != "" {
 		lines = append(lines, "status: "+model.StatusWords(c.Status))
 	}

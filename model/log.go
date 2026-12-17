@@ -67,6 +67,9 @@ func (m *Model) logEvent(e *pb.Event) {
 	if k, t, r, ok := m.describeCompanion(e); ok {
 		kind, text, reason = k, t, r
 	}
+	if k, t, r, ok := m.describeDelegation(e); ok {
+		kind, text, reason = k, t, r
+	}
 	if k, t, r, ok := m.describeMobs(e); ok {
 		kind, text, reason, mob = k, t, r, true
 	}
@@ -111,6 +114,8 @@ func (m *Model) logEvent(e *pb.Event) {
 		if t := b.DestinationEnded.GetText(); t != "" && e.GetText() == "" {
 			text = t
 		}
+	case *pb.Event_ControlChanged:
+		quiet = b.ControlChanged.GetActor() != m.Self.ID // the tag beside the name says it; the log tells the character's own
 	case *pb.Event_AfkChanged:
 		quiet = e.GetText() == "" // the server's two lines are told to the character itself; another's change is noise in the short log
 	case *pb.Event_HandIn:
