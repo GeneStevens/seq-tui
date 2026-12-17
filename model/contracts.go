@@ -463,7 +463,7 @@ func (m *Model) describeContracts(e *pb.Event) (kind, text, reason string, ok bo
 			name = m.EventName(w.GetEvent())
 		}
 		if IsTroubleKind(w.GetKind()) {
-			return "world_event", troubleLine(name, w), "", true
+			return "world_event", troubleLine(name, w, m.troubleUntil(w, e.GetGameTimeMs())), "", true
 		}
 		switch w.GetKind() {
 		case "started":
