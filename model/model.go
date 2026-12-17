@@ -50,20 +50,23 @@ type IntentStatus struct {
 
 // Self is the character's own state.
 type Self struct {
-	ID, Name       string
-	Level          int64
-	HP, MaxHP      int64
-	Dead           bool
-	Released       bool  // a dead character released; it respawns after RespawnInMs
-	RespawnInMs    int64 // game time from the released event
-	XP             int64
-	Pos            *pb.Pos
-	Target         string
-	AutoAttack     bool
-	AutoRetaliate  bool // the auto-retaliate setting (D85), on by default
-	HideHeadgear   bool // the show_headgear setting (D237) is off: its head look is left out of how it is drawn; false, the default, shows it
-	AFK            bool // the server's flag that nobody is deciding for the character (D208)
-	Hidden         bool // a game master hidden from the players (D211)
+	ID, Name      string
+	Level         int64
+	HP, MaxHP     int64
+	Dead          bool
+	Released      bool  // a dead character released; it respawns after RespawnInMs
+	RespawnInMs   int64 // game time from the released event
+	XP            int64
+	Pos           *pb.Pos
+	Target        string
+	AutoAttack    bool
+	AutoRetaliate bool // the auto-retaliate setting (D85), on by default
+	HideHeadgear  bool // the show_headgear setting (D237) is off: its head look is left out of how it is drawn; false, the default, shows it
+	AFK           bool // the server's flag that nobody is deciding for the character (D208)
+	Hidden        bool // a game master hidden from the players (D211)
+	// Control is who drives the character (D245.2): a person, or its own agent
+	// taking its turns while the player is away (a handoff, doc 39 §4).
+	Control        pb.Control
 	HasDestination bool
 	Destination    *pb.Pos
 	Stats          *pb.Stats
@@ -208,8 +211,17 @@ type Model struct {
 	// expedition, until an instance opens or the character goes in.
 	Status  string
 	Refusal *Refusal
-	stirs   []string // the instance_stirred texts told since it opened
-	own     []string // the lower-case names of the account's other characters this client plays
+	// Unattended is the account's unattended budget today (D245.5), as the server
+	// last sent it; nil before it has (or from a server that predates it).
+	Unattended *pb.UnattendedMeter
+	// Handoff is what the client has seen of turn-based handoffs (doc 39 §4).
+	Handoff Handoff
+	// LeftOnAssignment: the server accepted an offline assignment for the
+	// character (doc 39 §6), and so ends the connection: a logout, never a drop
+	// to reconnect from (a sign-in to the character would bring it home).
+	LeftOnAssignment bool
+	stirs            []string // the instance_stirred texts told since it opened
+	own              []string // the lower-case names of the account's other characters this client plays
 
 	// Items are the items the snapshots described (the server sends every item
 	// the character carries, wears, banks, offers or sees on sale), NPCs the
@@ -431,6 +443,8 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 		m.applyRoll(b.Roll)
 	case *pb.ServerMessage_Status:
 		m.Status = b.Status.GetStatus()
+	case *pb.ServerMessage_Unattended:
+		m.Unattended = b.Unattended
 	case *pb.ServerMessage_Chat, *pb.ServerMessage_ChatSettings, *pb.ServerMessage_Party, *pb.ServerMessage_PartyVitals, *pb.ServerMessage_Notice, *pb.ServerMessage_Who, *pb.ServerMessage_Friends:
 		m.applySocial(msg)
 	case *pb.ServerMessage_Pong:
@@ -452,6 +466,9 @@ func (m *Model) applyResult(r *pb.IntentResult) {
 			m.Intents[i].State, m.Intents[i].Reason, m.Intents[i].Unknown = IntentAccepted, "", r.GetResultUnknown()
 			if !r.GetAccepted() {
 				m.Intents[i].State, m.Intents[i].Reason, m.Intents[i].Text = IntentDenied, r.GetReason(), r.GetText()
+			}
+			if r.GetAccepted() && m.Intents[i].Kind == IntentSetAssignment {
+				m.LeftOnAssignment = true // the server logs the character out next: it is away, not dropped
 			}
 			return
 		}
@@ -486,7 +503,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	}
 	m.Self = Self{
 		ID: e.GetId(), Name: e.GetName(), Level: e.GetLevel(), HP: e.GetHp(), MaxHP: e.GetMaxHp(), Dead: e.GetDead(),
-		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), HideHeadgear: self.GetHideHeadgear(), AFK: e.GetAfk(), Hidden: e.GetHidden(),
+		XP: self.GetXp(), Pos: clonePos(e.GetPos()), Target: self.GetTarget(), AutoAttack: self.GetAutoAttack(), AutoRetaliate: self.GetAutoRetaliate(), HideHeadgear: self.GetHideHeadgear(), AFK: e.GetAfk(), Hidden: e.GetHidden(), Control: e.GetControl(),
 		HasDestination: self.GetHasDestination(), Destination: clonePos(self.GetDestination()),
 		Stats: self.GetStats(), Inventory: slices.Clone(self.GetInventory()),
 		Ground: self.GetGround(), SpeedPct: self.GetSpeedPct(), EffectiveSpeedMmS: self.GetEffectiveSpeedMmS(),
@@ -582,10 +599,12 @@ func (m *Model) apply(e *pb.Event) {
 	}
 	m.noteWalkStop(e)
 	m.noteCasts(e)
+	m.noteHandoff(e)
 	switch b := e.GetBody().(type) {
 	case *pb.Event_SpaceChanged:
 		// The snapshot of the new space follows and replaces this view.
 		m.Space, m.Map, m.Round, m.Instance = b.SpaceChanged.GetSpace(), nil, nil, nil
+		m.Handoff.Last = nil // the asks were the instance's
 		m.joining = true
 	case *pb.Event_EntityAppeared:
 		en := b.EntityAppeared.GetEntity()
@@ -714,6 +733,13 @@ func (m *Model) apply(e *pb.Event) {
 			m.Self.AFK = a.GetOn()
 		} else if en := m.entity(a.GetActor()); en != nil {
 			en.Afk = a.GetOn()
+		}
+	case *pb.Event_ControlChanged:
+		a := b.ControlChanged
+		if a.GetActor() == m.Self.ID {
+			m.Self.Control = a.GetControl()
+		} else if en := m.entity(a.GetActor()); en != nil {
+			en.Control = a.GetControl()
 		}
 	case *pb.Event_HiddenChanged:
 		a := b.HiddenChanged
@@ -845,7 +871,7 @@ func clonePos(p *pb.Pos) *pb.Pos { return &pb.Pos{X: p.GetX(), Y: p.GetY(), Z: p
 func cloneEntity(e *pb.EntityState) *pb.EntityState {
 	return &pb.EntityState{Id: e.GetId(), Kind: e.GetKind(), Name: e.GetName(), Pos: clonePos(e.GetPos()),
 		Hp: e.GetHp(), MaxHp: e.GetMaxHp(), Level: e.GetLevel(), Dead: e.GetDead(), Rare: e.GetRare(), Owner: e.GetOwner(), Target: e.GetTarget(), Con: e.GetCon(),
-		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden(), Title: e.GetTitle(),
+		Class: e.GetClass(), Appearance: e.GetAppearance(), Held: cloneHeld(e.GetHeld()), VisibleGear: cloneGear(e.GetVisibleGear()), Afk: e.GetAfk(), Hidden: e.GetHidden(), Title: e.GetTitle(), Control: e.GetControl(),
 		BodyType: e.GetBodyType(), HairStyle: e.GetHairStyle(), HairColour: e.GetHairColour()}
 }
 

@@ -39,6 +39,9 @@ type ChatLine struct {
 	// that does not send it: who spoke, and the text again as ordered spans.
 	SpeakerID, SpeakerKind string
 	Parts                  []ChatPart
+	// Auto marks a tell the server sent on the speaker's behalf (D245.2): the
+	// automatic reply of a character an agent or the server drives.
+	Auto bool
 }
 
 // The kinds a character reference has (D101 §8), and the kind of a span that is
@@ -165,12 +168,13 @@ func (m *Model) applySocial(msg *pb.ServerMessage) {
 	case *pb.ServerMessage_Chat:
 		c := b.Chat
 		l := ChatLine{Channel: c.GetChannel(), From: c.GetFrom(), To: c.GetTo(), Text: c.GetText(), AtMs: c.GetAtMs(), Mine: Key(c.GetFrom()) == Key(m.Self.Name) && m.Self.Name != "",
-			SpeakerID: c.GetSpeaker().GetId(), SpeakerKind: c.GetSpeaker().GetKind(), Parts: partsOf(c.GetParts())}
+			SpeakerID: c.GetSpeaker().GetId(), SpeakerKind: c.GetSpeaker().GetKind(), Parts: partsOf(c.GetParts()), Auto: c.GetAuto()}
 		s.ChatN++
 		l.Seq = s.ChatN
 		l.At, l.Approx = m.localAt(l.AtMs)
-		l.Mention = !l.Mine && m.mentionsMe(l)
-		if l.Channel == "tell" {
+		l.Mention = !l.Mine && !l.Auto && m.mentionsMe(l)
+		m.notePartyLine(c)
+		if l.Channel == "tell" && !l.Auto { // an automatic reply is not someone to answer
 			s.TellPeer = l.To
 			if !l.Mine {
 				s.LastTell, s.TellPeer = l.From, l.From
@@ -348,15 +352,16 @@ type Mate struct {
 	HP, MaxHP     int64
 	Mana, MaxMana int64
 	Dead          bool
-	Status        string // "away", "autopilot" or "" (D79)
-	Title         string // the Rekindling title (D234), "" for none
+	Status        string     // "away", "autopilot" or "" (D79)
+	Title         string     // the Rekindling title (D234), "" for none
+	Control       pb.Control // who drives the member (D245.2): a person, or an agent
 }
 
 // Mates are the party's members for the Party panel, in the order they joined.
 func (m *Model) Mates() []Mate {
 	var out []Mate
 	for _, pm := range m.PartyMembers() {
-		mt := Mate{Name: pm.GetName(), Leader: pm.GetLeader(), Online: pm.GetOnline(), Status: pm.GetStatus(), Title: pm.GetTitle()}
+		mt := Mate{Name: pm.GetName(), Leader: pm.GetLeader(), Online: pm.GetOnline(), Status: pm.GetStatus(), Title: pm.GetTitle(), Control: pm.GetControl()}
 		if Key(pm.GetName()) == Key(m.Self.Name) {
 			mt.Status = m.Status
 		}

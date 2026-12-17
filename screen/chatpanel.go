@@ -106,8 +106,9 @@ func (mk *Marks) Mail(m *model.Model) int {
 }
 
 // IsMail says a line, said by someone else, is a tell or names the character.
+// An automatic reply (D245.2) is neither: nobody wrote it to the character.
 func IsMail(l model.ChatLine) bool {
-	return !l.Mine && (l.Channel == "tell" || l.Mention)
+	return !l.Mine && !l.Auto && (l.Channel == "tell" || l.Mention)
 }
 
 // panelTab is the tab the bottom panel shows: the one the player chose, but
@@ -384,6 +385,9 @@ func channelStyle(st Styler, channel string) func(string) string {
 // lineStyle is the style of a line's tag and text: its channel's, or the server's
 // when a game master or the server spoke it.
 func lineStyle(st Styler, l model.ChatLine) func(string) string {
+	if l.Auto {
+		return st.Dim // the server's automatic reply for a character it or an agent drives (D245.2)
+	}
 	if l.SpeakerKind == model.KindGM || l.SpeakerKind == model.KindServer {
 		return st.Chat.Server
 	}
@@ -448,6 +452,9 @@ func chatHead(l model.ChatLine) (tag, name, colon string) {
 	case "tell":
 		if l.Mine {
 			return "[tell] to ", l.To, ":"
+		}
+		if l.Auto {
+			return "[tell] [auto] ", l.From, ":"
 		}
 		return "[tell] ", l.From, ":"
 	}

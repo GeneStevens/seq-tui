@@ -62,5 +62,5 @@ func playerLabel(m *model.Model, e *pb.EntityState) string {
 	if c := classWord(m, e); c != "" {
 		label += " " + c
 	}
-	return label + afkTag(e) + hiddenTag(e)
+	return label + m.ControlNote(e.GetControl()) + afkTag(e) + hiddenTag(e)
 }

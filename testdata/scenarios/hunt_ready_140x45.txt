@@ -42,4 +42,4 @@
 │ + 16:04:03.2 You find 1 crown                                                                                                            │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  L: loot all 2 drops                                                                                                                        
- ONLINE | First Steps 1/4 | → Go to Thornwick (Thornwick), 62m SW | heard N.Ns ago | no target in view                        ? help  q quit
+ ONLINE | Barleycross Fields, Thornwick Downs | First Steps 1/4 | → Go to Thornwick (Thornwick), 62m SW | heard N.Ns ago | attack ok  ? help

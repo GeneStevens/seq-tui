@@ -193,6 +193,9 @@ func statLines(m *model.Model, w int, st Styler) []string {
 	rows = append(rows, questNextLines(m, w, st)...)
 	rows = append(rows, rewardLines(m, w)...)
 	rows = append(rows, headgearLine(m, w))
+	if u := model.UnattendedWords(m.Unattended); u != "" { // the account's budget today (D245.5)
+		rows = append(rows, fit(" "+u, w))
+	}
 	rows = append(rows,
 		fit(fmt.Sprintf(" Health   %d  (regen %d a tick)", s.GetMaxHp(), s.GetRegen()), w),
 	)

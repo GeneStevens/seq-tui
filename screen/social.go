@@ -89,7 +89,7 @@ func partyPanel(m *model.Model, iw int, st Styler) *panel {
 		if mt.Leader {
 			mark = "*"
 		}
-		head := fmt.Sprintf(" %s%s%s", key, mark, model.Titled(mt.Name, mt.Title)) + statusTag(mt.Status)
+		head := fmt.Sprintf(" %s%s%s", key, mark, model.Titled(mt.Name, mt.Title)) + m.ControlNote(mt.Control) + statusTag(mt.Status)
 		if mt.Level > 0 {
 			head += fmt.Sprintf("  Lv %d", mt.Level)
 		}
@@ -225,7 +225,7 @@ func socialScreenLines(m *model.Model, ui *SocialUI, w, h int, st Styler) []stri
 		}
 		rows = append(rows, st.Dim(fit(hint, w)))
 	case TabWho:
-		rows = append(rows, whoRows(ui, w, body, st)...)
+		rows = append(rows, whoRows(m, ui, w, body, st)...)
 		rows = append(rows, st.Dim(fit(" I invite  F add friend  R ask again | /who zone=NAME class=ID 3-7", w)))
 	case TabFriends:
 		rows = append(rows, friendRows(m, ui, w, body, st)...)
@@ -256,7 +256,7 @@ func tableRows(head string, lines []string, sel, w, h int, empty string, st Styl
 	return pad(rows, w, h)
 }
 
-func whoRows(ui *SocialUI, w, h int, st Styler) []string {
+func whoRows(m *model.Model, ui *SocialUI, w, h int, st Styler) []string {
 	var lines []string
 	nw := 16 // the name column grows for a title beside a name (D234), up to a third of the width
 	for _, e := range ui.Who {
@@ -268,7 +268,7 @@ func whoRows(ui *SocialUI, w, h int, st Styler) []string {
 			zone = "(hidden)"
 		}
 		name := fit(model.Titled(e.GetName(), e.GetTitle()), nw)
-		lines = append(lines, fmt.Sprintf("%s %-10s %3d  %s%s", name, e.GetClassId(), e.GetLevel(), zone, statusTag(e.GetStatus())+afkWho(e)+hiddenWho(e)))
+		lines = append(lines, fmt.Sprintf("%s %-10s %3d  %s%s", name, e.GetClassId(), e.GetLevel(), zone, m.ControlNote(e.GetControl())+statusTag(e.GetStatus())+afkWho(e)+hiddenWho(e)))
 	}
 	ui.Sel = max(min(ui.Sel, len(lines)-1), 0)
 	head := fmt.Sprintf("  %-*s %-10s %3s  %s", nw, "Name", "Class", "Lv", "Zone")
@@ -373,6 +373,20 @@ func socialHelp() []string {
 		"                 Up / Down choose; I invites, F makes a friend, R asks again",
 		"Friends          /friends   /friend add NAME   /friend remove NAME",
 		"                 D removes, I invites; the log says who logs in or out",
+		"Agents           [Agent] beside a name: an agent plays that character. [Away]:",
+		"                 it is away on an assignment, nobody at the keyboard. The card",
+		"                 (/whois) says more. A tell to one gets an automatic reply,",
+		"                 tagged [auto] and dim",
+		"Handoff          /handoff on gives your turns in a turn-based instance to your",
+		"                 agent; /handoff off, or any plan of your own, takes them back,",
+		"                 and the log shows the return summary. /handoff alone says where",
+		"                 it stands; /handoff no NAME refuses another's ask",
+		"Assignments      /assign KIND AREA HOURS [cautious|steady|bold] [for ID] [bags]",
+		"                 [level N] [budget], in a town or at your bind point: you sign",
+		"                 off and the character works off the map (KIND: hunt, trade,",
+		"                 gather, errand). /assignments shows each one and its report;",
+		"                 /assignments stop NAME brings one home. /agents stop stops all",
+		"                 your agents; /agents resume. The Stats tab shows the budget",
 		"AFK              /afk flags you AFK at once; any action clears it. AFK shows",
 		"                 beside your name in who, nearby and on the map",
 		"News             /news shows the latest release notes; /news more the next",

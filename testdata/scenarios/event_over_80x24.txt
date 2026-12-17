@@ -1,7 +1,7 @@
  EVENT OVER  Harvest Raid won: The raid is broken. The harvest at Barleycross i…
 ┌─ Thornwick Downs, at 110,319 m, north up ────────┐┌─ You ────────────────────┐
 │░   """""""""       ···     "^^^;^c^"" ≈≈≈        ││ hale  Lv 8 Warrior | 88cr│
-│░  """"""""""  c    ···    ;";ccc"v^""≈≈≈≈        ││ HP 226/249 ###########-- │
+│░  """"""""""  c    ···    ;";ccc"v^""≈≈≈≈        ││ HP 235/249 ############- │
 │░   """"""""        ···     "^"cc"c^""≈≈≈≈     c  ││ MP 68/68 ############### │
 │░    """"c""       ···   ** "^^^"^^^""≈≈≈≈        ││ XP #####----- 126 to Lv 9│
 │░  c               ···   @  """"c""""c≈≈≈≈        ││ Atk off Ret ON | none    │

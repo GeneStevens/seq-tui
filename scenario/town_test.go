@@ -210,7 +210,9 @@ func fightUntil(t *testing.T, w *scenario.World, p *scenario.Player, done func(*
 		if finished {
 			return
 		}
-		if !attacking {
+		if attacking {
+			p.Press("f", "f") // the player's own blow, off and on: a fight nobody acts in is unattended, and a run of them flags the character AFK (seq D212)
+		} else {
 			p.Press("tab")
 			target := false
 			p.Model(func(m *model.Model) { target = m.Self.Target != "" })
