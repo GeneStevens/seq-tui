@@ -598,8 +598,12 @@ func (m *Model) applyEventAt(e *pb.Event, n uint64) {
 func (m *Model) apply(e *pb.Event) {
 	m.GameTimeMs = max(m.GameTimeMs, e.GetGameTimeMs())
 	m.noteDescribed(e)
-	m.noteUse(e)                                                           // before the log line, which names the item with its tier
-	if !m.repeatsRound(e) && !questLedger(e) && e.GetEntityHeld() == nil { // the server says the open round again after a snapshot: once in the log is enough
+	m.noteUse(e) // before the log line, which names the item with its tier
+	// The server says the open round again after a snapshot: once in the log is
+	// enough. What a figure holds and an NPC's step (a patrolling guard's, several
+	// a second in a town) are routine, kept for the map and the panels and told in
+	// no log, not even the full one.
+	if !m.repeatsRound(e) && !questLedger(e) && e.GetEntityHeld() == nil && e.GetNpcMoved() == nil {
 		m.logEvent(e)
 	}
 	m.noteWalkStop(e)

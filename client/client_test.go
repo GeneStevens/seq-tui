@@ -124,7 +124,7 @@ func login(t *testing.T, srv *server, s *client.Session) *fake {
 		f := srv.accept(t)
 		fc <- f
 		h := f.next(t).GetHello()
-		if h.GetCredential() != "seq_st_human" || h.GetProtocolVersion() != client.ProtocolVersion {
+		if h.GetCredential() != "seq_st_human" || h.GetProtocolVersion() != client.ProtocolVersion || h.GetClient() != "seq-tui" {
 			t.Errorf("hello %v", h)
 		}
 		f.say(&pb.Welcome{ProtocolVersion: client.ProtocolVersion})

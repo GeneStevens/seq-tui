@@ -165,7 +165,7 @@ func (s *Session) watch(c *agentkit.Client) {
 func (s *Session) Login(ctx context.Context) error {
 	a, _, err := agentkit.Login(ctx, agentkit.Config{
 		URL: s.cfg.URL, TLS: s.cfg.TLS, Credential: s.cfg.Credential, Character: s.cfg.Character,
-		Session: s.cfg.Session, OnMessage: s.onMessage, Features: s.cfg.features(),
+		Session: s.cfg.Session, OnMessage: s.onMessage, Features: s.cfg.features(), Client: ClientLabel,
 	})
 	if err != nil {
 		return err
@@ -182,7 +182,7 @@ func (s *Session) Login(ctx context.Context) error {
 func (s *Session) Connect(ctx context.Context) error {
 	a, err := agentkit.Connect(ctx, agentkit.Config{
 		URL: s.cfg.URL, TLS: s.cfg.TLS, Credential: s.cfg.Credential, Character: s.cfg.Character,
-		Session: s.cfg.Session, OnMessage: s.onMessage, Features: s.cfg.features(),
+		Session: s.cfg.Session, OnMessage: s.onMessage, Features: s.cfg.features(), Client: ClientLabel,
 	})
 	if err != nil {
 		return err

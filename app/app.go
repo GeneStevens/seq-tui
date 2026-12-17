@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -1023,9 +1024,11 @@ func (a *App) ring(m *model.Model) bool {
 }
 
 // deniedWords is why an intent was refused, in the server's own words (D76), else
-// from the reason code.
+// from the reason code. The server's fallback, "That didn't work", says nothing
+// a code the client has words for does not (an assignment's offline_no_rate or
+// offline_where): there the client's words are shown.
 func deniedWords(st model.IntentStatus) string {
-	if st.Text != "" {
+	if st.Text != "" && (strings.TrimSuffix(st.Text, ".") != "That didn't work" || model.Words(st.Reason) == st.Reason) {
 		return st.Text
 	}
 	return model.Words(st.Reason)

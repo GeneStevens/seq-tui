@@ -290,6 +290,10 @@ func TestM8CleanupReads(t *testing.T) {
 		t.Errorf("the guard remembered for the map: %v", k)
 	}
 	event(m, 400, &pb.Event{Body: &pb.Event_NpcMoved{NpcMoved: &pb.NpcMoved{Id: "nobody", Pos: &pb.Pos{X: 1}}}}) // not in view: nothing
+	// A step is routine: no log line, not even in the full view.
+	if strings.Contains(logText(m), "does not know") {
+		t.Errorf("npc_moved logged: %q", logText(m))
+	}
 
 	// A world event's reward uses the event's name it carries, else the announced one.
 	event(m, 500, &pb.Event{Body: &pb.Event_WorldEvent{WorldEvent: &pb.WorldEvent{Event: "raid", Name: "Announced Raid", Kind: "started"}}})
