@@ -1,0 +1,50 @@
+┌─ Testgrounds (Quick Turns), at 100,90 m, north up ─────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                                                                                                        ││ rc-1  Lv 1  XP 20              | 0 crowns│
+│                                                                                                        ││ HP 100/100 ############################# │
+│                                                                                                        ││ Target: none                             │
+│                                                                                                        ││ Auto-attack: off                         │
+│                                                                                                        ││ Auto-retaliate: ON  (Ctrl+R)             │
+│                                                                                                        │└──────────────────────────────────────────┘
+│                                                                                                        │┌─ Instance ───────────────────────────────┐
+│                                                                                                        ││ Quick Turns                              │
+│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░││ turn-based | inside                      │
+│                                                                                                        ││ party up to 1 | normal                   │
+│                                                                                                        ││ sleeps up to 7 d                         │
+│                                                                                                        │└──────────────────────────────────────────┘
+│                                                                                                        │┌─ Round 3, 7 s left ──────────────────────┐
+│                                                                                                        ││ 0 of 1 submitted                         │
+│                                                                                                        ││ Plan: empty, not sent                    │
+│                                                                                                        ││  Enter submits; else safe default        │
+│                                                    @                                                   ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        │└──────────────────────────────────────────┘
+│                                                                                                        │┌─ Target ─────────────────────────────────┐
+│                                                                                                        ││ no target (Tab to choose)                │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        │└──────────────────────────────────────────┘
+│                                                    m                                                   │┌─ Nearby ─────────────────────────────────┐
+│                                                                                                        ││ D Gate North                     0m here │
+│                                                                                                        ││ m Plain Scuttler        15m S 40/40 even │
+│                                                                                                        ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   01:22:26.8 entered Testgrounds (Quick Turns)                                                                                                     │
+│   01:22:26.8 round 1 is open: game time waits for plans (0 of 1 submitted: none yet)                                                               │
+│   01:22:33.7 Your agent is taking your turns                                                                                                       │
+│   01:27:44.6 You are now shown as [Agent]: An agent is taking this character's turns while its player is away.                                     │
+│   01:27:44.6 round 1 ran (the deadline passed; 0 of 1 submitted): you played the safe default (stop, defend, start nothing)                        │
+│   01:27:44.6 round 2 is open: game time waits for plans (0 of 1 submitted: none yet)                                                               │
+│   01:28:04.6 round 2 ran (the deadline passed; 0 of 1 submitted): you played the safe default (stop, defend, start nothing)                        │
+│   01:28:04.6 round 3 is open: game time waits for plans (0 of 1 submitted: none yet)                                                               │
+│   01:28:15.4 You have your turns back                                                                                                              │
+│   01:28:15.4 Return summary: your agent took your turns from round 1 until /handoff off.                                                           │
+│   01:28:15.4 Rounds it played: 0. Kills 0, deaths 0, damage taken 0.                                                                               │
+│   01:28:15.4 Earned: 0 experience, 0 crowns.                                                                                                       │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ E: enter Gate North  ·  Tab: target · F: attack
+ ONLINE | Testgrounds (Quick Turns) | heard 1.5s ago | handoff off: your turns are yours                                                ? help  q quit

@@ -1,0 +1,50 @@
+┌─ Your character ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Crowns 15 | bags 0 of 20 slots | bank 0 of 40 | bind point none yet                                                                                │
+│  Gear   Bags  [Stats]                                                                                                                              │
+│ Level 1 Warrior                                                                                                                                    │
+│ + Quest complete: First Steps: 20 experience                                                                                                       │
+│ Headgear: shown (/set headgear off hides it)                                                                                                       │
+│ Health   130  (regen 2 a tick)                                                                                                                     │
+│ Mana     40  (regen 2, resting 18)                                                                                                                 │
+│ Armour   14  (cuts 13% of a hit)                                                                                                                   │
+│ Accuracy 0  (75% to hit)                                                                                                                           │
+│ Worn Short Sword: 9–16 / 2.2s  (5.6 damage/s)                                                                                                      │
+│ Strength  24                                                                                                                                       │
+│ Agility   0                                                                                                                                        │
+│ Stamina   0                                                                                                                                        │
+│ Intellect 0                                                                                                                                        │
+│ Wisdom    0                                                                                                                                        │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ Tab next tab · Up / Down scroll                                                                                                                    │
+│ Esc or C closes · N traders · T trade                                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Thornwick Gate, Thornwick Downs | → Boars in the Barley, 93m NE | road: faster, 125% | heard 0.8s ago                         ? help  q quit

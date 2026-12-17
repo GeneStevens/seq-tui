@@ -1,0 +1,50 @@
+┌─ Thornwick Downs, at 13,204 m, north up ───────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                                          ░          """""""""""""""             Boars in the Ba… 105m ◥││ Brenna  Lv 1 Warrior          | 28 crowns│
+│                                          ░          """""""""""""""                          ··;··  """││ HP 130/130 ############################# │
+│                                          ░   ^^                                              ·····     ││ MP 40/40 ############################### │
+┌─ Chat: all ────────────────────────────────────────────────────────────────────────────────────────────┐│ XP ####################------- 10 to Lv 2│
+│ [all] say party tell ooc   Tab filters                                                                 ││ Atk off Ret ON | none                    │
+│ 01:23:52.3 [say] Gorran Stoutarm: Another warrior? Stand your ground. Feet apart. Wider! Now let me see│└──────────────────────────────────────────┘
+│               you take a hit without folding up like a wet sack.                                       │┌─ Target ─────────────────────────────────┐
+│ 01:23:52.3 [say] Gorran Stoutarm: Open with Bash. It rattles them, and it'll knock a spell clean out of││ no target (Tab to choose)                │
+│               a goblin's mouth.                                                                        ││                                          │
+│ 01:23:52.3 [say] Gorran Stoutarm: Second Wind is for the long, ugly fights, the ones where your arms go││                                          │
+│               heavy and you start wondering who'll carry you home. And if something's chewing on a     │└──────────────────────────────────────────┘
+│               friend of yours, Taunt it.                                                               │┌─ Contracts (K) ──────────────────────────┐
+│ 01:23:52.3 [say] Gorran Stoutarm: Thirty spears is all Hartley's got. I've told her she wants fifty    ││ Boars in the Barley                  0/3 │
+│               since before you could hold a stick. Still telling her.                                  │└──────────────────────────────────────────┘
+│ 01:23:52.3 [say] Gorran Stoutarm: Nothing new for you yet! You've what I'd teach at your stage. Go and │┌─ Nearby ─────────────────────────────────┐
+│               let the Downs knock you about a bit more. Then we'll see.                                ││ ! Hew Wickett <Miller>      49m NE [new] │
+│ 01:23:52.3 [say] Gorran Stoutarm: Take a contract from the Thornwick Contract Board, here in Hawthorn  ││ m Meadow Wolf            8m S 45/45 even │
+│               Square. Jobs pay crowns and experience.                                                  ││ m Meadow Wolf           9m SW 45/45 even │
+│ 01:24:17.4 [say] Thornwick Contract Board: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, ││ D Town Gate                        22m N │
+│               hauling, scouting, and whatever else wants doing out past the East Gate that the Watch   ││ ; Wickett Mill       49m NE scout marker │
+│               has no spare spears for.                                                                 ││ Q Tobias Hatch <Headman of Barle… 64m NE │
+│ 01:24:17.4 [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board.   ││ ; Barleycross        65m NE scout marker │
+│               Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)  ││ ; Mill Pond          68m NE scout marker │
+│ 01:33:52.5 [tell] to rc-1: back soon?                                                                  ││ ◆ Barleycross   69m NE raiders head here │
+│ 01:33:52.5 [tell] [auto] rc-1: Automatic reply: rc-1 is away on an assignment. No one is at the        ││ ; Barleycross Barn   74m NE scout marker │
+│               keyboard. Your message will be waiting when they return.                                 ││ Q Cecily Cobb <Granary Keeper>    77m NE │
+│ PgUp / PgDn, wheel scroll · End: newest · arrows still walk · / types · Esc closes                     ││ +32 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ─ [tell] [auto] rc-1: Automatic reply: rc-1 is away on an assignment. No one is at the keyboard. Your mes… ─┐
+│   01:31:44.8 Meadow Wolf is dead: the fight is over                                                                                                │
+│   01:31:44.8 You are out of combat                                                                                                                 │
+│ + 01:31:44.8 You gain 2 experience                                                                                                                 │
+│   01:31:44.8 Meadow Wolf is out of view                                                                                                            │
+│   01:31:45.8 3 crowns crumbles away                                                                                                                │
+│ + 01:31:45.8 You find 3 crowns                                                                                                                     │
+│   01:32:23.7 Wolf Pelt crumbles away                                                                                                               │
+│   01:32:36.0 Meadow Wolf comes into view                                                                                                           │
+│   01:32:44.8 Meadow Wolf comes into view                                                                                                           │
+│   01:33:36.0 Wolf Pelt crumbles away                                                                                                               │
+│   01:33:36.0 Tanned Cap crumbles away                                                                                                              │
+│   01:33:52.6 You are no longer AFK.                                                                                                                │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | Thornwick Downs | → Boars in the Barley, 105m NE | heard 0.2s ago                                                             ? help  q quit
