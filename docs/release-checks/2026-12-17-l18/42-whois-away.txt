@@ -1,0 +1,50 @@
+┌─ Character: rc-1 ──────────────────────────────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│ rc-1 [Away]                                                                                            ││ Brenna  Lv 1 Warrior          | 28 crowns│
+│ Level 1                                                                                                ││ HP 130/130 ############################# │
+│ online, anonymous: the zone is hidden                                                                  ││ You are AFK.                             │
+│ Away on an assignment. No one is at the keyboard.                                                      ││ MP 40/40 ############################### │
+│                                                                                                        ││ XP ####################------- 10 to Lv 2│
+│ T Tell   I Invite   N Ignore   R Report                                                                ││ Atk off Ret ON | none                    │
+│                                                                                                        │└──────────────────────────────────────────┘
+│ Esc closes                                                                                             │┌─ Target ─────────────────────────────────┐
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘│ no target (Tab to choose)                │
+│                                          ░                                                             ││                                          │
+│                                          ░          """"""""""""""""""""""""""""""""""""               ││                                          │
+│                                          ░                                                             │└──────────────────────────────────────────┘
+│                                          ░                                                             │┌─ Contracts (K) ──────────────────────────┐
+│                                          ░         @                                                   ││ Boars in the Barley                  0/3 │
+│                                          ░                                              c              │└──────────────────────────────────────────┘
+│                                          ░                                                             │┌─ Nearby ─────────────────────────────────┐
+│                                          ░      mc                                                     ││ ! Hew Wickett <Miller>      49m NE [new] │
+│                                          ░         m                                                   ││ m Meadow Wolf            8m S 45/45 even │
+│                                          ░                                                             ││ m Meadow Wolf           9m SW 45/45 even │
+│                                          ░                                                             ││ D Town Gate                        22m N │
+│                                          ░                                                             ││ ; Wickett Mill       49m NE scout marker │
+│                                          ░                                                             ││ Q Tobias Hatch <Headman of Barle… 64m NE │
+│                                          ░                                                             ││ ; Barleycross        65m NE scout marker │
+│                                          ░                                                             ││ ; Mill Pond          68m NE scout marker │
+│                                          ░                                                             ││ ◆ Barleycross   69m NE raiders head here │
+│                                          ░                                                             ││ ; Barleycross Barn   74m NE scout marker │
+│                                          ░                                                             ││ +33 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. Paid in c… ─┐
+│   01:31:44.8 Meadow Wolf dropped 3 crowns                                                                                                          │
+│   01:31:44.8 Meadow Wolf is dead: the fight is over                                                                                                │
+│   01:31:44.8 You are out of combat                                                                                                                 │
+│ + 01:31:44.8 You gain 2 experience                                                                                                                 │
+│   01:31:44.8 Meadow Wolf is out of view                                                                                                            │
+│   01:31:45.8 3 crowns crumbles away                                                                                                                │
+│ + 01:31:45.8 You find 3 crowns                                                                                                                     │
+│   01:32:23.7 Wolf Pelt crumbles away                                                                                                               │
+│   01:32:36.0 Meadow Wolf comes into view                                                                                                           │
+│   01:32:44.8 Meadow Wolf comes into view                                                                                                           │
+│   01:33:36.0 Wolf Pelt crumbles away                                                                                                               │
+│   01:33:36.0 Tanned Cap crumbles away                                                                                                              │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | Thornwick Downs | → Boars in the Barley, 105m NE | heard 0.8s ago                                                             ? help  q quit

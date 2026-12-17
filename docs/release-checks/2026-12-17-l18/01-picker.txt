@@ -1,0 +1,50 @@
+┌─ Choose a character ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Who will you play?                                                                                                                                 │
+│ ALPHA SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what you find.   │
+│                                                                                                                                                    │
+│    Name             Class     Level  Zone             Last played                                                                                  │
+│ > rc-1             Warrior       1  Testgrounds      -                                                                                             │
+│   rc-2             Warrior       1  Testgrounds      -                                                                                             │
+│   + Create a new character                                                                                                                         │
+│ Looks: male, the default hair                                                                                                                      │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│  H                 Change hair (free, any time)                                                                                                    │
+│  Up, Down          choose a character (the last one you played is chosen to begin with); 1-9 jump to one                                           │
+│  Enter             play the chosen character, or make a new one (an online one is in use: the server refuses it)                                   │
+│  N                 make a new character                                                                                                            │
+│  Ctrl+L            the sessions view                                                                                                               │
+│  Ctrl+C            quit                                                                                                                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ ONLINE | no space | heard 0.8s ago                                                                                                     ? help  q quit

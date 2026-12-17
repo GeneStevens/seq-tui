@@ -1,0 +1,50 @@
+┌─ Testgrounds, at 15,58 m, north up ────────────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                            ░                                                                           ││ rc-1  Lv 1  XP 60              | 0 crowns│
+│                            ░                                                                           ││ HP 100/100 ############################# │
+│                            ░                                                                           ││ Target: none                             │
+│                            ░                                                                           ││ Auto-attack: off                         │
+│                            ░                                                                           ││ Auto-retaliate: ON  (Ctrl+R)             │
+│                            ░                                                                           │└──────────────────────────────────────────┘
+│                            ░                                                                           │┌─ Target ─────────────────────────────────┐
+│                            ░                                                               #           ││ no target (Tab to choose)                │
+│                            ░                                                               #           ││                                          │
+│                            ░                                                               #           ││                                          │
+│                            ░                                                               #           │└──────────────────────────────────────────┘
+│                            ░                                                               #           │┌─ Nearby ─────────────────────────────────┐
+│                            ░                                                               #           ││ & Testgrounds Contract Board  3m E [new] │
+│                            ░                  T  T   T  T  T  T                            #           ││ H Testgrounds Binder                1m E │
+│                            ░                                                               #           ││ B Testgrounds Banker                1m W │
+│                            ░                                                               #           ││ $ Testgrounds Vendor                3m W │
+│                            ░                       @              *                        #           ││ T Rogue Trainer                     4m N │
+│                            ░                  $  B   H  &  Q                               #           ││ T Cleric Trainer                    4m N │
+│                            ░                                  Q                            #           ││ T Wizard Trainer                   5m NE │
+│                            ░                                                               #           ││ Q Testgrounds Captain <Quest Giver> 5m E │
+│                            ░                                 m                             #           ││ T Warrior Trainer                  5m NW │
+│                            ░                                                               #           ││ T Paladin Trainer                  6m NE │
+│                            ░                                                               #           ││ Q Testgrounds Recruiter <Quest Giv… 7m E │
+│                            ░                                       c                       #           ││ m Plain Scuttler        8m SE 40/40 even │
+│                            ░                                                               #           ││ T Druid Trainer                    8m NE │
+│                            ░                                                               #           ││ * Cracked Shell Fragment            9m E │
+│                            ░                                                               #           ││ ; Windswept Overlook  41m S scout marker │
+│                            ░                                                               #           ││ ; Hollow Lookout      54m S scout marker │
+│                            ░                                                               #           ││ D Gate North                       91m E │
+│                            ░                                                               #           ││ ◆ Tester's Far… 93m SE raiders head here │
+│                            ░                                                               #           ││ H Eastern Binder                  112m E │
+│                            ░                                                               #           ││ +2 more                                  │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   01:34:00.9 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what you  │
+│                find. (/feedback sends it to us.)                                                                                                   │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ G: talk to Testgrounds Binder  ·  Tab: target · F: attack
+ ONLINE | Testgrounds | heard 0.0s ago | ! assignments: this server has no offline assignments                                          ? help  q quit

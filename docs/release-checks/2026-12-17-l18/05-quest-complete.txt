@@ -1,0 +1,50 @@
+┌─ Thornwick Downs — Thornwick Gate, at 13,225 m, north up ──────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                                          ░                                       Boars in the Ba… 92m ◥││ Brenna  Lv 1 Warrior          | 15 crowns│
+│                                          ░                              ########    ;        ······    ││ HP 130/130 ############################# │
+│                                          ░       cm                     ######## ≈≈≈≈≈≈######·····#####││ MP 40/40 ############################### │
+│                                          ░                              ######## ≈≈≈≈≈≈######·····#####││ XP #############-------------- 20 to Lv 2│
+│                                          ░                              ######## ≈≈≈≈≈≈######·····#####││ Atk off Ret ON | none                    │
+│                                          ░                              ######## ≈≈≈≈≈≈≈  Q  ·····###Q#│└──────────────────────────────────────────┘
+│                                          ░                                 !                 ··◆··  ###│┌─ Target ─────────────────────────────────┐
+│                                          ░                                  ;                ·····  ###││ no target (Tab to choose)                │
+│                                          ░          """""""""""""""                          ·····  ###││                                          │
+│                                          ░          """""""""""""""                          ··;··  """││                                          │
+│                                          ░   ^^                                              ·····     │└──────────────────────────────────────────┘
+│                                          ░···^^                                              ·····     │┌─ Contracts (K) ──────────────────────────┐
+│                                          ░·····························································││ Boars in the Barley                  0/3 │
+│                                          ░····D····@···················································│└──────────────────────────────────────────┘
+│                                          ░·····························································│┌─ Nearby ─────────────────────────────────┐
+│                                          ░·····························································││ ! Hew Wickett <Miller>      36m NE [new] │
+│                                          ░   ^^                           ····················         ││ D Town Gate                         7m W │
+│                                          ░                                                             ││ m Meadow Wolf           26m S 45/45 even │
+│                                          ░          """"""""""""""""""""""""""""""""""""               ││ m Meadow Wolf           26m S 45/45 even │
+│                                          ░                                                             ││ m Meadow Wolf           29m N 45/45 even │
+│                                          ░                                                             ││ ; Wickett Mill       36m NE scout marker │
+│                                          ░                                                             ││ ; Mill Pond          54m NE scout marker │
+│                                          ░                                              c              ││ Q Tobias Hatch <Headman of Barley… 54m E │
+│                                          ░    m      m                                                 ││ ; Barleycross         58m E scout marker │
+│                                          ░       c                                                     ││ ◆ Barleycross    60m E raiders head here │
+│                                          ░                                                             ││ ; Barleycross Barn    68m E scout marker │
+│                                          ░                                                             ││ +33 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •13  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. Paid in c… ─┐
+│                telling her. Nothing new for you yet! You've what I'd teach at your stage. Go and let the Downs knock you about a bit more. Then    │
+│                we'll see.                                                                                                                          │
+│ + 01:23:52.3 First Steps: step 2 done: 15 crowns. Next: Take a contract from the Thornwick Contract Board, here in Hawthorn Square. Jobs pay crowns│
+│                and experience.                                                                                                                     │
+│   01:24:17.4 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever else wants │
+│                doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back to this board. Paid │
+│                in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                                                  │
+│ + 01:24:25.6 First Steps: step 3 done. Next: Walk east along Gatehouse Way to the East Gate and open the gate to go out to the Thornwick Downs.    │
+│ + 01:24:25.6 You take the contract Boars in the Barley                                                                                             │
+│ + 01:24:56.9 Quest complete: First Steps: 20 experience                                                                                            │
+│ + 01:24:56.9 Hew Wickett in Thornwick Downs has work for you: East Gate is the way there.                                                          │
+│   01:24:57.1 entered Thornwick Downs                                                                                                               │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | Thornwick Gate, Thornwick Downs | → Boars in the Barley, 93m NE | road: faster, 125% | heard 0.1s ago | use door ok           ? help  q quit

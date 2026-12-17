@@ -1,0 +1,17 @@
+# Appended to a COPY of seq-world's packs/thornwick/events.yaml for the troubles step
+# of the 2026-12-17 release check only. It is not in seq-world: the release pack has
+# no trouble yet, and the engine pack's one (outskirts-raided) had no window during
+# the check. 24 windows a day, 59 minutes each, so a trouble is on all the time and
+# ends and starts again within a minute of each hour (UTC); posted 3 minutes ahead.
+troubles:
+  - id: rc-square-crowded
+    name: The Square Crowded
+    zone: thornwick
+    windows_per_day: 24
+    duration_minutes: 59
+    posted_minutes: 3
+    contracts: [hunt-meadow-wolves]
+    posted_text: Carts are backing up at the east gate.
+    start_text: The square is crowded with carts. The board wants hands for the meadow wolves.
+    end_text: The carts have gone through. The square is quiet again.
+    news: Thornwick's square is crowded with carts; the board wants hands.

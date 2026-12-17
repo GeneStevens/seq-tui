@@ -1,0 +1,20 @@
+
+seq-tui: this server does not offer browser sign-in (set SEQ_SESSION_TOKEN to a session token)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
