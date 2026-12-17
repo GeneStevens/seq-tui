@@ -239,6 +239,9 @@ func (m *Model) applyWorldEvent(w *pb.WorldEvent, at int64) {
 	s := &WorldEventState{Event: w.GetEvent(), Name: w.GetName(), Kind: w.GetKind(), Text: w.GetText(), Leaks: w.GetLeaks(), At: at}
 	s.Active = w.GetKind() == "started" || w.GetKind() == "leak"
 	m.WorldEvents[w.GetEvent()] = s
+	if IsTroubleKind(w.GetKind()) {
+		m.applyTrouble(w, at)
+	}
 }
 
 // Place is what the character has seen of a space, kept for the map: the NPCs
@@ -458,6 +461,9 @@ func (m *Model) describeContracts(e *pb.Event) (kind, text, reason string, ok bo
 		name := w.GetName()
 		if name == "" {
 			name = m.EventName(w.GetEvent())
+		}
+		if IsTroubleKind(w.GetKind()) {
+			return "world_event", troubleLine(name, w), "", true
 		}
 		switch w.GetKind() {
 		case "started":
