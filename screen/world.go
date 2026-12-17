@@ -555,6 +555,12 @@ func eventBanner(m *model.Model, v View, w int, st Styler) string {
 		text = fmt.Sprintf(" EVENT  %s: %d got through. %s", name, e.Leaks, e.Text)
 	case "won":
 		text = fmt.Sprintf(" EVENT OVER  %s won: %s", name, e.Text)
+	case model.TroublePosted: // a trouble (D246.3): the You panel keeps it while it is on
+		text = fmt.Sprintf(" TROUBLE SOON  %s: %s", name, e.Text)
+	case model.TroubleStarted:
+		text = fmt.Sprintf(" TROUBLE  %s: %s", name, e.Text)
+	case model.TroubleEnded:
+		text = fmt.Sprintf(" TROUBLE OVER  %s: %s", name, e.Text)
 	default:
 		text = fmt.Sprintf(" EVENT OVER  %s lost: %s", name, e.Text)
 	}

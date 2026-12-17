@@ -46,3 +46,12 @@ quest moves on (a step done, or the chain dismissed):
   client knows it from the talk's standing (a quest offer `not_yet` for the
   chain the character is on), or by the default words; the sidebar shows it as
   `! <giver>: <line>`.
+
+## Troubles
+
+A trouble is a zone's recurring situation (seq D246.3). The server runs its schedule and tells the client each moment; the client keeps only what it is told:
+
+- **Posted, started, ended.** Each comes to everyone in the zone as a world event of kind `trouble_posted`, `trouble_started` or `trouble_ended`. The log says "Trouble coming, <name>: …", "Trouble, <name>, has begun: …" or "Trouble over, <name>: …", and the banner at the top shows it for 30 s of game time ("TROUBLE SOON", "TROUBLE", "TROUBLE OVER").
+- **The news line.** A start's news line comes to every player online as a news announcement, so the log shows it as "News: …", like any news line of the world.
+- **While it is on.** The You panel keeps "Now: <name>, <zone>, since <hh:mm>, until it is called over" (a posted one: "Soon: <name>, <zone>, posted <hh:mm>") until the server says it ended. The server sends no window's end, so the client says none: it has no schedule.
+- **What is not shown.** The server does not retell a trouble that is on, so a character who arrives or reconnects mid-window is shown none, and the line is dropped on leaving the zone or on a new connection (the end would not be told there).

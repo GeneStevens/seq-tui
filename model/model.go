@@ -253,6 +253,9 @@ type Model struct {
 	QuestNote   *QuestNote
 	WorldEvents map[string]*WorldEventState
 	Seen        map[string]*Place
+	// Troubles are the zone's troubles the server posted or started and has not
+	// announced over (D246.3), in the order told.
+	Troubles []Trouble
 
 	// Social is playing together (M9): chat, the party, who and friends.
 	Social Social
@@ -416,6 +419,7 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 	case *pb.ServerMessage_Welcome:
 		m.Welcome = b.Welcome
 		m.Connections++
+		m.forgetTroubles()
 	case *pb.ServerMessage_Snapshot:
 		m.applySnapshot(b.Snapshot)
 	case *pb.ServerMessage_ZoneMap:
@@ -487,6 +491,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	}
 	if m.Space != s.GetSpace() {
 		m.Round = nil // a round belongs to its instance
+		m.forgetTroubles()
 	}
 	self := s.GetSelf()
 	e := self.GetEntity()
@@ -606,6 +611,7 @@ func (m *Model) apply(e *pb.Event) {
 		m.Space, m.Map, m.Round, m.Instance = b.SpaceChanged.GetSpace(), nil, nil, nil
 		m.Handoff.Last = nil // the asks were the instance's
 		m.joining = true
+		m.forgetTroubles() // the zone left tells its troubles' ends only to those in it
 	case *pb.Event_EntityAppeared:
 		en := b.EntityAppeared.GetEntity()
 		m.remember(en)

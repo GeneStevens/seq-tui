@@ -148,7 +148,7 @@ func onOff(b bool) string {
 
 func youLines(m *model.Model, v View, w int, st Styler) []string {
 	if m.HasKit() {
-		return withHandoff(m, withAfk(m, kitLines(m, v, w, st), w, st), w, st)
+		return withTroubles(m, withHandoff(m, withAfk(m, kitLines(m, v, w, st), w, st), w, st), w, st)
 	}
 	s := m.Self
 	name := s.Name
@@ -185,7 +185,22 @@ func youLines(m *model.Model, v View, w int, st Styler) []string {
 	if !s.Dead && v.roomy {
 		rows = append(rows, retaliateLine(s, w))
 	}
-	return withAttackers(m, withDestination(m, withStatus(m, withHandoff(m, withAfk(m, rows, w, st), w, st), w, st), w, st), w, st)
+	return withAttackers(m, withTroubles(m, withDestination(m, withStatus(m, withHandoff(m, withAfk(m, rows, w, st), w, st), w, st), w, st), w, st), w, st)
+}
+
+// withTroubles adds a line for each trouble of the zone that is on or posted
+// (D246.3): what, where and since when, as the server told it.
+func withTroubles(m *model.Model, rows []string, w int, st Styler) []string {
+	for _, t := range m.Troubles {
+		for _, l := range wrapIndent(" "+model.TroubleWords(t), w, "   ") {
+			l = fit(l, w)
+			if t.On {
+				l = st.Yellow(st.Bold(l))
+			}
+			rows = append(rows, l)
+		}
+	}
+	return rows
 }
 
 // withAttackers adds the line that names what is attacking the character (D75).
