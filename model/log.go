@@ -57,6 +57,9 @@ func (m *Model) logEvent(e *pb.Event) {
 	}
 	if k, t, r, ok := m.describeContracts(e); ok {
 		kind, text, reason = k, t, r
+		// A trouble's line names the trouble and until when it is on; the server's
+		// text for it is only the trouble's words, which the line keeps.
+		mob = mob || IsTroubleKind(e.GetWorldEvent().GetKind())
 	}
 	if k, t, r, ok := m.describeQuest(e); ok {
 		kind, text, reason = k, t, r
