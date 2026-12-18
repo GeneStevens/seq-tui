@@ -287,6 +287,10 @@ type Model struct {
 	Banner        *Banner
 	Cut           string
 	announcements int
+	// Queue is the login queue's last word while the select waits in line to
+	// enter a full world (D256), the server's own words, whose first number is
+	// the place; "" when it does not wait. The snapshot ends the wait.
+	Queue string
 
 	// Duplicates counts events dropped as already applied; Faults lists gaps in
 	// the stream numbers (the newest faultsCap are kept). A healthy session has
@@ -421,6 +425,7 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 		m.Connections++
 		m.forgetTroubles()
 	case *pb.ServerMessage_Snapshot:
+		m.Queue = "" // let in: the wait is over
 		m.applySnapshot(b.Snapshot)
 	case *pb.ServerMessage_ZoneMap:
 		if !m.selected || m.Space == "" || b.ZoneMap.GetSpace() == m.Space {

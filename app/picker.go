@@ -2,7 +2,9 @@ package app
 
 import (
 	"context"
+	"errors"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -60,6 +62,25 @@ func NewPicker(sess *client.Session, chars []*pb.CharacterEntry) *App {
 		}
 	}
 	a.picker = p
+	return a
+}
+
+// NewInLine returns the program's model for a session whose select of the
+// character id the server holds in the login queue (D256): the in-line view
+// over the picker, busy with that character, waiting on until it enters. A
+// refusal then leaves the picker open on the account's characters.
+func NewInLine(sess *client.Session, chars []*pb.CharacterEntry, id string) *App {
+	a := NewPicker(sess, chars)
+	p := a.picker
+	if i := slices.IndexFunc(p.Rows, func(r screen.PickerRow) bool { return r.ID == id }); i >= 0 {
+		p.Sel = i
+	} else {
+		p.Rows = append(p.Rows, screen.PickerRow{ID: id, Name: id})
+		p.Sel = len(p.Rows) - 1
+	}
+	p.Busy = true
+	a.inflight++
+	a.inLine = id
 	return a
 }
 
@@ -243,6 +264,7 @@ func (a *App) madeNotChosen(msg created) tea.Cmd {
 	if p == nil {
 		p = &screen.Picker{}
 	}
+	a.leaveQueue()
 	p.Busy, p.Err = false, "The character was made, but playing it failed: "+createError(msg.err)+". Press Enter to play it."
 	a.picker, a.back, a.create = p, nil, nil
 	a.want = msg.id
@@ -263,10 +285,32 @@ func (a *App) pickerEnter() Action {
 // pickCmd chooses the character on the server: the first snapshot is in the
 // model when it returns.
 func (a *App) pickCmd(id string) tea.Cmd {
-	return func() tea.Msg {
+	return func() tea.Msg { return picked{id, selectInLine(a.sess, id)} }
+}
+
+// selectInLine chooses the character, waiting on in the login queue (D256) for
+// as long as the server holds the select in line: each try waits its own while,
+// and a try that ends in line (a *agentkit.QueuedError) waits on in the same
+// place, as the toolkit keeps it. The in-line view meanwhile shows the server's
+// words from the model. It returns when the snapshot has come, the select is
+// refused, or the connection ends: quitting closes it, which gives the place up.
+func selectInLine(s *client.Session, id string) error {
+	for {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*commandTimeout)
-		defer cancel()
-		return picked{id, a.sess.Select(ctx, id)}
+		err := s.Select(ctx, id)
+		cancel()
+		var q *agentkit.QueuedError
+		if !errors.As(err, &q) {
+			return err
+		}
+	}
+}
+
+// leaveQueue forgets the place in line once a select has ended without
+// entering, so the in-line view gives way to the screen behind it.
+func (a *App) leaveQueue() {
+	if a.sess != nil {
+		a.sess.View(func(m *model.Model) { m.LeaveQueue() })
 	}
 }
 
@@ -289,6 +333,7 @@ func (a *App) pickedMsg(msg picked) tea.Cmd {
 		return nil
 	}
 	p.Busy = false
+	a.leaveQueue() // out of the line: the picker is back
 	text := msg.err.Error()
 	if m := refusalMessage.FindStringSubmatch(text); m != nil {
 		text = model.Words(m[1])

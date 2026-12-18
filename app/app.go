@@ -48,6 +48,7 @@ type App struct {
 	refreshed  time.Time      // when the picker's list was last asked for
 	back       *screen.Picker // the picker the creation screen came from (Esc goes back)
 	want       string         // a character made but not chosen: the next list chooses it
+	inLine     string         // a character the server holds in the login queue as the program opens: Init waits on its select
 	char       bool           // the character view is open (C)
 	traders    *screen.Traders
 	trade      *screen.TradeUI
@@ -169,7 +170,11 @@ func (a *App) Init() tea.Cmd {
 	a.sess.View(func(m *model.Model) { a.chat.seen, a.chat.init = m.Social.ChatN, true })
 	a.observe()
 	a.refreshed = a.now() // the picker's list is fresh as the program opens
-	return tea.Batch(a.waitChange(), tea.Tick(redraw, func(time.Time) tea.Msg { return redrawMsg{} }))
+	var wait tea.Cmd
+	if a.inLine != "" {
+		wait = a.pickCmd(a.inLine)
+	}
+	return tea.Batch(a.waitChange(), tea.Tick(redraw, func(time.Time) tea.Msg { return redrawMsg{} }), wait)
 }
 
 func (a *App) waitChange() tea.Cmd {

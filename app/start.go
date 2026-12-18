@@ -49,17 +49,27 @@ func (l Launch) Run() error {
 	ctx, cancel := context.WithTimeout(context.Background(), wait)
 	defer cancel()
 	prog := func(s *client.Session) *App { return New(s) }
-	login := sess.Login
-	if l.Create || char == "" { // no character named: connect, then pick or make one
-		login = sess.Connect
-	}
 	if l.Session == nil {
-		if err := login(ctx); err != nil {
+		// Connect, then choose the named character, if any: a select the login
+		// queue holds (D256) opens the program on the in-line view instead.
+		if err := sess.Connect(ctx); err != nil {
 			return err
 		}
 	}
 	defer sess.Close()
+	inLine := false
+	if l.Session == nil && !l.Create && char != "" {
+		var err error
+		if inLine, err = sess.SelectOrLine(ctx, char); err != nil {
+			return err
+		}
+	}
 	switch {
+	case inLine:
+		lctx, stop := context.WithTimeout(context.Background(), commandTimeout)
+		chars, _ := sess.ListCharacters(lctx) // the picker behind the line; none listed is one row
+		stop()
+		prog = func(s *client.Session) *App { return NewInLine(s, chars, char) }
 	case l.Create:
 		prog = NewCreator
 	case char == "":

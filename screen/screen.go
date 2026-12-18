@@ -211,6 +211,8 @@ func Render(m *model.Model, v View, w, h int, st Styler) string {
 		rows = append(rows, box(title, w, th+lh, sessionsScreenLines(v.Sessions, w-2, th+lh-2, st), st)...)
 	case v.Quest != nil:
 		takeover("Quest chain", func(w, h int) []string { return questScreenLines(m, v.Quest, w, h, st) })
+	case InLine(m, v):
+		rows = append(rows, box(queueTitle(m), w, th+lh, queueLines(m, w-2, th+lh-2, st), st)...)
 	case v.Picker != nil:
 		rows = append(rows, box("Choose a character", w, th+lh, pickerLines(m, v.Picker, v.Now, w-2, th+lh-2, st), st)...)
 	case v.Create != nil:

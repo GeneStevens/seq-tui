@@ -216,7 +216,7 @@ func (a *App) createCmd(name, class, body, hairStyle, hairColour string) tea.Cmd
 		if err != nil {
 			return created{err: err}
 		}
-		if err = a.sess.Select(ctx, id); err != nil {
+		if err = selectInLine(a.sess, id); err != nil {
 			return created{err: err, id: id}
 		}
 		return created{}
