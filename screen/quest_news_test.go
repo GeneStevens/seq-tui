@@ -61,9 +61,12 @@ func TestHoverReadsTheServersQuestMarker(t *testing.T) {
 	}
 }
 
-// "Quest complete", with the level the server says was reached, and the two
-// losses the server now speaks show in the log and stay in the sidebar until
-// the quest moves on.
+// brokenWatch is the server's notice of a watch a fight broke (D251).
+const brokenWatch = "The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight."
+
+// "Quest complete", with the level the server says was reached, the two losses
+// the server now speaks and its notices (a broken watch, a contract taken
+// early) show in the log and stay in the sidebar until the quest moves on.
 func TestQuestNewsInTheLogAndSidebar(t *testing.T) {
 	quest := func(reason, text string) *pb.ServerMessage {
 		seq := uint64(5)
@@ -90,6 +93,9 @@ func TestQuestNewsInTheLogAndSidebar(t *testing.T) {
 		{"credit away", quest("credit_away", "You were away, so that one didn't count toward your quest."),
 			"You were away, so that one didn't count toward your quest.", "! You were away, so that one didn't count toward your quest."},
 		{"credit away, no words", quest("credit_away", ""), model.TextCreditAway, "! " + model.TextCreditAway},
+		{"watch broken", quest("notice", brokenWatch), brokenWatch, "! " + brokenWatch},
+		{"contract taken early", quest("notice", "The Errand still asks this of you first: Tell the Binder the road is clear."),
+			"The Errand still asks this of you first: Tell the Binder the road is clear.", "! The Errand still asks this of you first: Tell the Binder the road is clear."},
 		{"offer held", held, "Finish the one you're on first.", "! Barnaby Tuck: Finish the one you're on first."},
 	} {
 		m := questTown("", "")
@@ -114,5 +120,33 @@ func TestQuestNewsInTheLogAndSidebar(t *testing.T) {
 	}))
 	if m.QuestNote != nil {
 		t.Errorf("a plain talk kept %+v", m.QuestNote)
+	}
+}
+
+// A broken watch stays on the tracker while the objective hints carry the
+// server's words, and goes when they change; the log keeps the line.
+func TestABrokenWatchStaysOnTheTrackerWhileTheHintsSayIt(t *testing.T) {
+	hints := func(seq uint64, label string) *pb.ServerMessage {
+		return event(seq, func(e *pb.Event) {
+			e.Body = &pb.Event_ObjectiveHints{ObjectiveHints: &pb.ObjectiveHints{Actor: "hale", Hints: []*pb.Hint{{Kind: "objective", Id: "mill-pond", Label: label}}}}
+		})
+	}
+	side := func(m *model.Model) string {
+		return strings.Join(strings.Fields(screen.Render(m, screen.View{Char: true, Side: &screen.Sidebar{Tab: screen.TabStats}}, 160, 50, screen.Plain())), " ")
+	}
+	m := questTown("", "")
+	apply(m, event(5, func(e *pb.Event) {
+		e.Text = brokenWatch
+		e.Body = &pb.Event_Quest{Quest: &pb.QuestEvent{Quest: "errand", Name: "The Errand", Reason: "notice", Step: 1, Text: brokenWatch}}
+	}), hints(6, strings.TrimSuffix(brokenWatch, ".")))
+	if s := side(m); !strings.Contains(s, "! "+brokenWatch) {
+		t.Errorf("the tracker lacks the broken watch:\n%s", s)
+	}
+	apply(m, hints(7, "Take a contract")) // the watch runs again
+	if s := side(m); strings.Contains(s, "watch is broken") {
+		t.Errorf("the tracker keeps the broken watch after the hints changed:\n%s", s)
+	}
+	if logs := strings.Join(strings.Fields(screen.Render(m, screen.View{Conn: screen.ConnOnline}, 160, 50, screen.Plain())), " "); !strings.Contains(logs, brokenWatch) {
+		t.Errorf("the log lost the line:\n%s", logs)
 	}
 }

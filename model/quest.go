@@ -52,6 +52,12 @@ func (m *Model) describeQuest(e *pb.Event) (kind, text, reason string, ok bool) 
 		return "quest", fmt.Sprintf("Quest complete: %s%s.", name, paid), QuestDone, true
 	case QuestCreditAway:
 		return "quest", questWords(b.GetText(), TextCreditAway), QuestCreditAway, true
+	case QuestNotice:
+		// The pack's words, shown as they stand; with none there is nothing to say.
+		if t := questWords(e.GetText(), b.GetText()); t != "" {
+			return "quest", t, QuestNotice, true
+		}
+		return "", "", "", false
 	case "dismissed":
 		return "quest", fmt.Sprintf("%s dismissed; it will not be offered again.", name), "", true
 	}
@@ -64,6 +70,12 @@ const (
 	QuestDone       = "done"        // a QuestEvent: the chain is finished
 	QuestCreditAway = "credit_away" // a QuestEvent: a kill did not count, the character was AFK
 	QuestOfferHeld  = "offer_held"  // a giver's last line: its next chain waits on one the character holds
+	// QuestNotice is a QuestEvent: a line about a chain the character holds, in
+	// the pack's words (SEQ-495, D251): a fight broke a timed watch step
+	// (quest.watch_broken), which the objective hints then carry until the watch
+	// runs again, or a contract was taken before the chain's board step
+	// (quest.contract_later). It changes nothing in the chain.
+	QuestNotice = "notice"
 )
 
 // The server's default words for the two losses (seq core.DefaultTexts); a pack
@@ -73,12 +85,15 @@ const (
 	TextOfferHeld  = "You've your hands full. Come back when that business is done."
 )
 
-// QuestNote is one piece of quest news: Kind is QuestDone, QuestCreditAway or
-// QuestOfferHeld, Text the words to show, Who the giver that said it (offer held).
+// QuestNote is one piece of quest news: Kind is QuestDone, QuestCreditAway,
+// QuestNotice or QuestOfferHeld, Text the words to show, Who the giver that said
+// it (offer held). Objective: the objective hints carry the notice's words (a
+// broken watch), so the note goes when they stop carrying them.
 type QuestNote struct {
-	Kind string
-	Text string
-	Who  string
+	Kind      string
+	Text      string
+	Who       string
+	Objective bool
 }
 
 // questWords is the server's words, else the default.
@@ -100,9 +115,42 @@ func (m *Model) applyQuestEvent(e *pb.Event) {
 		m.QuestNote = &QuestNote{Kind: QuestDone, Text: questWords(e.GetText(), text)}
 	case QuestCreditAway:
 		m.QuestNote = &QuestNote{Kind: QuestCreditAway, Text: questWords(e.GetText(), questWords(b.GetText(), TextCreditAway))}
+	case QuestNotice:
+		if t := questWords(e.GetText(), b.GetText()); t != "" {
+			m.QuestNote = &QuestNote{Kind: QuestNotice, Text: t}
+			m.noteHintsForNotice()
+		}
 	case "step", "dismissed":
 		m.QuestNote = nil
 	}
+}
+
+// noteHintsForNotice keeps a notice in step with the objective hints, after the
+// notice or the hints change: a notice the objective says (the server labels a
+// broken watch's objective with the notice's words, without the full stop) is
+// marked as carried by it, and one it carried goes once it no longer says it.
+// A notice the objective never carried (a contract taken early) stays until the
+// quest moves on.
+func (m *Model) noteHintsForNotice() {
+	n := m.QuestNote
+	if n == nil || n.Kind != QuestNotice {
+		return
+	}
+	o := m.Objective()
+	if says := o.GetLabel() != "" && o.GetLabel() == strings.TrimSuffix(strings.TrimSpace(n.Text), "."); says {
+		n.Objective = true
+	} else if n.Objective {
+		m.QuestNote = nil
+	}
+}
+
+// BrokenWatch is the server's words for a watch step a fight broke, while the
+// objective hints still carry them, "" otherwise.
+func (m *Model) BrokenWatch() string {
+	if n := m.QuestNote; n != nil && n.Kind == QuestNotice && n.Objective {
+		return n.Text
+	}
+	return ""
 }
 
 // noteOfferHeld keeps a giver's "hands full" line (the pack's quest.offer_held):

@@ -24,6 +24,8 @@ github.com/GeneStevens/seq v0.0.0-20261216152228-7b4d36bfef6f h1:xq79aB7yGngnQcH
 github.com/GeneStevens/seq v0.0.0-20261216152228-7b4d36bfef6f/go.mod h1:ej3HLpstuWqO5Al5if9dcyeGRTX6E4E4VovMm+/bQKw=
 github.com/GeneStevens/seq v0.0.0-20261217005721-addfe85583a3 h1:EU8AfFSOHrccVyVpGEqfMm4uBgVRiZwoMderHibyXOg=
 github.com/GeneStevens/seq v0.0.0-20261217005721-addfe85583a3/go.mod h1:ej3HLpstuWqO5Al5if9dcyeGRTX6E4E4VovMm+/bQKw=
+github.com/GeneStevens/seq v0.0.0-20261218041003-367c982b5e23 h1:xczUuu3hwKOzZCa7tmGXXgeDbNcjw+LfoayH5BoKI4c=
+github.com/GeneStevens/seq v0.0.0-20261218041003-367c982b5e23/go.mod h1:ej3HLpstuWqO5Al5if9dcyeGRTX6E4E4VovMm+/bQKw=
 github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd h1:XhFJpp4DHlr3UvFdcbJhIHAljbdH/Az/EUGxEiX7+s4=
 github.com/GeneStevens/seq-world v0.0.0-20261101231409-48d938969fdd/go.mod h1:BUwEO/Dtl3DCobDFA2OwO36JrUcivRJrLmGsTR+zV1Y=
 github.com/GeneStevens/seq-world v0.0.0-20261214063149-4d1caa1ea1bc h1:9TAZ7+dJzX/6Mo4OJ49zMYeAN4EjwFNwxhgsLPYcNcQ=
