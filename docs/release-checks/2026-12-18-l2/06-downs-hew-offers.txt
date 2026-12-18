@@ -1,0 +1,50 @@
+┌─ Thornwick Downs — Mill Field, at 43,243 m, north up ──────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                  ░                                                   ········                          ││ Brenna  Lv 1 Warrior          | 15 crowns│
+│                  ░                                                  ········            c              ││ HP 130/130 ############################# │
+│                  ░                                                  ·······                            ││ MP 40/40 ############################### │
+│                  ░                                                  ·······                            ││ XP #############-------------- 20 to Lv 2│
+│                  ░                                                  ·······                            ││ Atk off Ret ON | none                    │
+│                  ░                                                  ·······                            │└──────────────────────────────────────────┘
+│                  ░                                                  ·······                            │┌─ Target ─────────────────────────────────┐
+│                  ░                                                   ······                            ││ no target (Tab to choose)                │
+│                  ░                              ########    ;        ······                            ││                                          │
+│                  ░       c                      ######## ≈≈≈≈≈≈######·····#######                   c  ││                                          │
+│                  ░                              ######## ≈≈≈≈≈≈######·····#######                      │└──────────────────────────────────────────┘
+│                  ░                              ######## ≈≈≈≈≈≈######·····#######                      │┌─ Contracts (K) ──────────────────────────┐
+│                  ░                              ######## ≈≈≈≈≈≈≈  Q! ·····###Q!##                      ││ Word from Wickett Mill             READY │
+│                  ░                                 @!                ··◆··  #######                    │└──────────────────────────────────────────┘
+│                  ░                                  ;                ·····  #######                    │┌─ Nearby ─────────────────────────────────┐
+│                  ░          """""""""""""""                          ·····  ###;###"""""""""           ││ Q Hew Wickett <Miller> 1m E [has a task] │
+│                  ░          """""""""""""""                          ··;··  """"""""""""""""           ││ Q Tobias Hatch <Headman… 20m E [not yet] │
+│                  ░   ^^                                              ·····                             ││ Q Cecily Cobb <Granary … 35m E [not yet] │
+│                  ░···^^                                              ·····       ······················││ D Town Gate           42m SW [next door] │
+│                  ░·····················································································││ ; Wickett Mill        3m SE scout marker │
+│                  ░····D················································································││ ; Mill Pond          19m NE scout marker │
+│                  ░·····················································································││ ◆ Barleycross    27m E raiders head here │
+│                  ░·············································································        ││ ; Barleycross         27m E scout marker │
+│                  ░   ^^                           ····················                                 ││ ; Barleycross Barn    37m E scout marker │
+│                  ░                                                                                     ││ ; Barley Grave        49m N scout marker │
+│                  ░          """"""""""""""""""""""""""""""""""""                                       ││ ; Old Kiln           77m NE scout marker │
+│                  ░                                                                                     ││ +37 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •14  Party ─ [say] Gorran Stoutarm: Walk east along Gatehouse Way to the East Gate and open the gate to go out t… ─┐
+│ + 23:51:06.8 First Steps: step 3 done. Next: Walk east along Gatehouse Way to the East Gate and open the gate to go out to the Thornwick Downs.    │
+│ ! 23:51:34.7 Something solid blocks the way                                                                                                        │
+│ + 23:51:50.9 Quest complete: First Steps: 20 experience                                                                                            │
+│ + 23:51:50.9 Hew Wickett in Thornwick Downs has work for you: East Gate is the way there.                                                          │
+│   23:51:51.1 entered Thornwick Downs                                                                                                               │
+│ + 23:51:51.2 Hew Wickett at Mill Field has work for you.                                                                                           │
+│   23:52:11.1 Meadow Wolf is out of view                                                                                                            │
+│   23:52:12.9 Meadow Wolf is out of view                                                                                                            │
+│   23:52:13.1 Meadow Wolf comes into view                                                                                                           │
+│   23:52:13.1 Meadow Wolf is out of view                                                                                                            │
+│ + 23:52:21.6 Word from Wickett Mill: 1 of 1                                                                                                        │
+│   23:52:21.8 Meadow Wolf is out of view                                                                                                            │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ G: talk to Hew Wickett <Miller>
+ ONLINE | Mill Field, Thornwick Downs | → Hew Wickett at Mill Field has work for you, 1m E | heard 0.2s ago                             ? help  q quit

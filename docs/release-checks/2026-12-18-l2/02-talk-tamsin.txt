@@ -1,0 +1,50 @@
+┌─ Talking ──────────────────────────────────────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│ Tamsin Hale <Watch Greeter>, 2m S of you                                                               ││ Brenna  Lv 1 Warrior           | 0 crowns│
+│                                                                                                        ││ HP 130/130 ############################# │
+│ “Oh, hello! Welcome to Thornwick! This is Hawthorn Square, right at the heart of town, and the Watch   ││ MP 40/40 ############################### │
+│ keeps it — well, I'm the part of the Watch that says hello.”                                           ││ XP --------------------------- 40 to Lv 2│
+│ “The contract board's right here at my elbow. The east gate down there leads out to the Downs, which is││ Atk off | none                           │
+│ where I'd be myself if they'd only let me!”                                                            ││ Auto-retaliate: ON  (Ctrl+R)             │
+│ “Looking for your trainer? There's a hall for every craft along Trainers' Lane. If you'd like work from│└──────────────────────────────────────────┘
+│ the Watch, Captain Hartley's in the watch-house. She's short with everybody, so don't mind it.”        │┌─ Your character (C: tab) ────────────────┐
+│ “Oh, and once you've found your feet out on the Downs, will you come back and see me? When you're level││ [Gear]  Bags   Stats                     │
+│ 2, say. I might have a favour to ask. It's a family one.”                                              ││ Head      -                              │
+│                                                                                                        ││ Chest     -                              │
+│ What they can do for you:                                                                              ││ Legs      -                              │
+│ > 1  Directions                                                                                        ││ Hands     -                              │
+│                                                                                                        ││ Feet      -                              │
+│                                                                                                        ││ Ring 1    -                              │
+│                                                                                                        ││ Ring 2    -                              │
+│                                                                                                        ││ Neck      -                              │
+│                                                                                                        ││ Main hand Worn Short Sword               │
+│                                                                                                        ││ Off hand  -                              │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│                                                                                                        ││                                          │
+│ 1-9 or Up / Down choose · Enter does it · Esc closes · G talks again                                   ││                                          │
+│ talk to Tamsin Hale ok. Word to Barleycross: not yet, you need level 2.                                ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •5  Party ─ [say] Tamsin Hale: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the… ─┐
+│ + 23:49:42.7 Quest chain offered: First Steps. First: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square. It is optional; /dismiss   │
+│                gives it up for good.                                                                                                               │
+│   23:49:42.7 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what you  │
+│                find. (/feedback sends it to us.)                                                                                                   │
+│   23:49:58.6 Tamsin Hale says: Oh, hello! Welcome to Thornwick! This is Hawthorn Square, right at the heart of town, and the Watch keeps it — well,│
+│                I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down there leads out to the   │
+│                Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall for every craft along Trainers' │
+│                Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short with everybody, so don't mind it. Oh, and│
+│                once you've found your feet out on the Downs, will you come back and see me? When you're level 2, say. I might have a favour to ask.│
+│                It's a family one.                                                                                                                  │
+│ + 23:49:58.6 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, druids at │
+│                the east), for your first lesson.                                                                                                   │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 53m NW | talk to Tamsin Hale ok. Word to Barleycross: not yet, you need level 2. ? help  q quit

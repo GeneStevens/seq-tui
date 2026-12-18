@@ -142,6 +142,15 @@ func TestABrokenWatchStaysOnTheTrackerWhileTheHintsSayIt(t *testing.T) {
 	if s := side(m); !strings.Contains(s, "! "+brokenWatch) {
 		t.Errorf("the tracker lacks the broken watch:\n%s", s)
 	}
+	// On a watch step the quest box beside the map and the quest screen say it
+	// under the step, in colour, with no styling turned into text ("?[33m").
+	m.Self.Quest = &pb.QuestInfo{Id: "errand", Name: "The Errand", Step: 1, Steps: 2, Kind: "watch", Need: 180, Text: "Watch the Mill Pond for 3 minutes."}
+	for _, v := range []screen.View{{Conn: screen.ConnOnline}, {Conn: screen.ConnOnline, Quest: &screen.QuestUI{}}} {
+		out := screen.Render(m, v, 160, 50, screen.ANSI())
+		if strings.Contains(out, "?[") || !strings.Contains(out, "The watch is broken:") || !strings.Contains(out, "Watching… 0 of 180 s") {
+			t.Errorf("quest screen %v: the broken watch under the step, in colour:\n%s", v.Quest != nil, out)
+		}
+	}
 	apply(m, hints(7, "Take a contract")) // the watch runs again
 	if s := side(m); strings.Contains(s, "watch is broken") {
 		t.Errorf("the tracker keeps the broken watch after the hints changed:\n%s", s)

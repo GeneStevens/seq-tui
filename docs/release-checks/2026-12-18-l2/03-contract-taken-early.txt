@@ -1,0 +1,50 @@
+┌─ Contract board ───────────────────────────────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│ Thornwick Contract Board <Jobs for the Downs> | you hold 1 of 3 contracts | 0 crowns                   ││ Brenna  Lv 1 Warrior           | 0 crowns│
+│ On offer now (Enter takes it)                     │ You hold (Enter hands in, X gives up)              ││ HP 130/130 ############################# │
+│  Boars in the Barley                 Hunt   L1-3  │> Word from Wickett Mill    0/1 — go to the marker  ││ MP 40/40 ############################### │
+│> Wolves at Wickett Mill              Hunt   L1-3  │                                                    ││ XP --------------------------- 40 to Lv 2│
+│  Tusks for the Miller                Gather L1-3  │                                                    ││ Atk off | none                           │
+│  Cutpurses on the Barleycross … opens at level 2  │                                                    ││ Auto-retaliate: ON  (Ctrl+R)             │
+│  Clear the Roadside Bandits     opens at level 4  │                                                    │└──────────────────────────────────────────┘
+│  The Greywood Pack              opens at level 4  │                                                    │┌─ Your character (C: tab) ────────────────┐
+│  Tusks for the Carver           opens at level 4  │                                                    ││  Gear   Bags  [Stats]                    │
+│  Report from Millrace Ford      opens at level 4  │                                                    ││ Level 1 Warrior                          │
+│                                                                                                        ││ Quest: First Steps (step 2 of 4)         │
+│                                                                                                        ││ Next: Speak to your class trainer on     │
+│                                                                                                        ││       Trainers' Lane, by the north wall  │
+│                                                                                                        ││       (warriors at the west end, druids  │
+│                                                                                                        ││       at the east), for your first       │
+│                                                                                                        ││       lesson.                            │
+│                                                                                                        ││ ! First Steps still asks this of you     │
+│                                                                                                        ││   first: Speak to your class trainer on  │
+│                                                                                                        ││   Trainers' Lane, by the north wall      │
+│                                                                                                        ││   (warriors at the west end, druids at   │
+│                                                                                                        ││   the east), for your first lesson.      │
+│                                                                                                        ││ Headgear: shown (/set headgear off hides…│
+│                                                                                                        ││ Health   130  (regen 2 a tick)           │
+│                                                                                                        ││ Mana     40  (regen 2, resting 18)       │
+│                                                                                                        ││ Armour   14  (cuts 13% of a hit)         │
+│────────────────────────────────────────────────────────────────────────────────────────────────────────││ Accuracy 0  (75% to hit)                 │
+│ Wolves at Wickett Mill: Hunt, L1-3, for 4 kills.                                                       ││ Worn Short Sword: 9–16 / 2.2s  (5.6 dama…│
+│ 4 wolves wanted dead in the Thornwick Downs. They've been circling the millpond at Wickett Mill, west  ││ Strength  24                             │
+│ of the river. Hew Wickett's had enough!                                                                ││ Agility   0                              │
+│ Pays 31 XP and 14 crowns.                                                                              ││ Stamina   0                              │
+│                                                                                                        ││ Intellect 0                              │
+│ Tab offered / held · Enter take / hand in · X give up · Esc back                                       ││ Wisdom    0                              │
+│ Up / Down choose. The answer is on the status line; every refusal says why.                            ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •7  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. Paid in cr… ─┐
+│                Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall for every craft along Trainers' │
+│                Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short with everybody, so don't mind it. Oh, and│
+│                once you've found your feet out on the Downs, will you come back and see me? When you're level 2, say. I might have a favour to ask.│
+│                It's a family one.                                                                                                                  │
+│ + 23:49:58.6 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, druids at │
+│                the east), for your first lesson.                                                                                                   │
+│   23:50:13.6 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever else wants │
+│                doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back to this board. Paid │
+│                in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                                                  │
+│ + 23:50:22.4 First Steps still asks this of you first: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
+│                druids at the east), for your first lesson.                                                                                         │
+│ + 23:50:22.5 You take the contract Word from Wickett Mill                                                                                          │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ ONLINE | Hawthorn Square, Thornwick | First Steps 2/4 | → Talk to Gorran Stoutarm, 53m NW | road: faster, 125% | heard 0.0s ago        ? help  q quit

@@ -1,0 +1,50 @@
+┌─ Thornwick Downs — Mill Field, at 59,258 m, north up ──────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│      ░                  ^^^                                   ·········               #####        """"││ Brenna  Lv 1 Warrior          | 15 crowns│
+│      ░                  ^^^                                   ········                #####         """││ HP 130/130 ############################# │
+│      ░                   ;                                   ········                               """││ MP 40/40 ############################### │
+│      ░                                                      ········                    ;           """││ XP #############-------------- 20 to Lv 2│
+│      ░                                   m                 ········                                 """││ Atk off Ret ON | none                    │
+│      ░                                  c                 ········                                  """│└──────────────────────────────────────────┘
+│      ░                                                   ········                                    ""│┌─ Quest chain (Ctrl+K) ───────────────────┐
+│      ░                                                  ········            c                        ""││ Wolves by the Pond                       │
+│      ░                                                  ·······           m                          ""││ Step 2 of 3                              │
+│      ░                                                  ·······                                  Q    "││ Watch the Mill Pond for 3 minutes, out   │
+│      ░                                                  ·······                                      ;"││ of any fight.                            │
+│      ░                                                  ·······                                       "││?[1m Watching… 11 of 180 s?[0m            │
+│      ░                                                  ·······                                        │└──────────────────────────────────────────┘
+│      ░                                             @     ······                                        │┌─ Target ─────────────────────────────────┐
+│      ░                              ########    ;        ······                                        ││ no target (Tab to choose)                │
+│      ░       c                      ######## ≈≈≈≈≈≈######·····#######                   c              ││                                          │
+│      ░                              ######## ≈≈≈≈≈≈######·····#######                                  ││                                          │
+│      ░                              ######## ≈≈≈≈≈≈######·····#######                                  │└──────────────────────────────────────────┘
+│      ░                              ######## ≈≈≈≈≈≈≈  Q! ·····###Q!##                                  │┌─ Contracts (K) ──────────────────────────┐
+│      ░                                 Q!                ··◆··  #######                                ││ Word from Wickett Mill             READY │
+│      ░                                  ;                ·····  #######                                │└──────────────────────────────────────────┘
+│      ░          """""""""""""""                          ·····  ###;###"""""""""                       │┌─ Nearby ─────────────────────────────────┐
+│      ░          """""""""""""""                          ··;··  """"""""""""""""                       ││ Q Tobias Hatch <Headman… 14m S [not yet] │
+│      ░   ^^                                              ·····                                         ││ Q Hew Wickett <Miller>  22m SW [not yet] │
+│      ░···^^                                              ·····       ··································││ Q Cecily Cobb <Granary… 22m SE [not yet] │
+│      ░·································································································││ D Town Gate           63m SW [next door] │
+│      ░····D····························································································││ +46 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •16  Party ─────────────────────────────────── [say] Hew Wickett: Go to the Mill Pond, just east of Wickett Mill. ─┐
+│ ! 23:52:49.3 Something solid blocks the way                                                                                                        │
+│   23:52:51.0 Meadow Wolf is out of view                                                                                                            │
+│ ! 23:53:02.3 Something solid blocks the way                                                                                                        │
+│   23:53:13.1 Meadow Wolf comes into view                                                                                                           │
+│ ! 23:53:14.2 Something solid blocks the way                                                                                                        │
+│   23:53:21.4 Meadow Wolf is out of view                                                                                                            │
+│ ! 23:53:25.4 Something solid blocks the way                                                                                                        │
+│   23:53:38.7 Field Boar comes into view                                                                                                            │
+│   23:53:44.3 Meadow Wolf comes into view                                                                                                           │
+│ + 23:53:46.4 Wolves by the Pond: step 1 done. Next: Watch the Mill Pond for 3 minutes, out of any fight.                                           │
+│   23:53:46.9 Field Boar is out of view                                                                                                             │
+│   23:53:47.1 Field Boar comes into view                                                                                                            │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | Mill Field, Thornwick Downs | Wolves by the Pond 2/3 | → Hand in: Word from Wickett Mill (Thornwick), 63m SW | heard 0.3s ago ? help  q quit
