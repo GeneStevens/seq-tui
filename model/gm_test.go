@@ -84,3 +84,31 @@ func TestAMuteNoticeReadsAsTheServersTextAndIsRefused(t *testing.T) {
 		t.Errorf("reason: %q", w)
 	}
 }
+
+// The login queue's words (D256) are the place in line: kept as the server
+// says them, replaced as the place changes, never a banner or a log line, and
+// gone when the snapshot lets the character in.
+func TestAQueueAnnouncementIsThePlaceInLine(t *testing.T) {
+	queue := func(text string) *pb.ServerMessage {
+		return &pb.ServerMessage{Body: &pb.ServerMessage_Announcement{Announcement: &pb.Announcement{Kind: "queue", Text: text}}}
+	}
+	m := New()
+	steps := []struct {
+		msg   *pb.ServerMessage
+		line  string
+		place int
+	}{
+		{queue("The world is full. You are 12th in line; you will enter as soon as a place is free."), "The world is full. You are 12th in line; you will enter as soon as a place is free.", 12},
+		{queue("The world is full. You are 3rd in line; you will enter as soon as a place is free."), "The world is full. You are 3rd in line; you will enter as soon as a place is free.", 3},
+		{&pb.ServerMessage{Body: &pb.ServerMessage_Snapshot{Snapshot: &pb.Snapshot{Space: "Z", Seq: 1}}}, "", 0},
+	}
+	for i, s := range steps {
+		m.Apply(s.msg)
+		if m.Queue != s.line || m.QueuePlace() != s.place {
+			t.Fatalf("step %d: queue %q place %d, want %q %d", i, m.Queue, m.QueuePlace(), s.line, s.place)
+		}
+		if s.line != "" && (m.Banner != nil || len(m.Log) != 0) {
+			t.Fatalf("step %d: a place in line made a banner or a log line: %+v %v", i, m.Banner, m.Log)
+		}
+	}
+}

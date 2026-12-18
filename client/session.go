@@ -323,6 +323,30 @@ func (s *Session) Select(ctx context.Context, id string) error {
 	return err
 }
 
+// SelectOrLine chooses the character like Select, but returns as soon as the
+// server holds the select in the login queue (D256), with inLine true: the
+// select stands, the server's words are the model's Queue, and Select of the
+// same character waits on in the same place. It returns false and Select's
+// answer otherwise.
+func (s *Session) SelectOrLine(ctx context.Context, id string) (inLine bool, err error) {
+	sctx, stop := context.WithCancel(ctx)
+	defer stop()
+	queued := make(chan struct{})
+	go func() {
+		if s.wait(sctx, "the login queue", func() bool { return s.m.Queue != "" }, nil) == nil {
+			close(queued) // before stop, so a select it cuts short is seen as in line
+			stop()
+		}
+	}()
+	err = s.Select(sctx, id)
+	select {
+	case <-queued:
+		return err != nil, nil
+	default:
+		return false, err
+	}
+}
+
 // client is the connection now in use, nil before a login. It is the one the
 // session last saw up: the toolkit holds its own lock for the whole of a
 // reconnect, while the pong it waits for comes through onMessage, which needs
