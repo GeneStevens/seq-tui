@@ -520,6 +520,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 		BankSize: self.GetBankSize(), BankTiers: self.GetBankTiers(), Rekindle: cloneRekindle(self.GetRekindle()),
 	}
 	m.Self.setKit(self, s.GetGameTimeMs())
+	m.noteHintsForNotice() // the snapshot's hints may stop carrying a broken watch
 	if old.ID == m.Self.ID {
 		m.noteQuestChange(old.Quest, m.Self.Quest)
 		m.noteQuestItemsGone(old.Inventory, s.GetGameTimeMs())

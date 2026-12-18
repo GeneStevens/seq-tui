@@ -125,6 +125,9 @@ func (m *Model) WatchHint(q *pb.QuestInfo) string {
 	if q.GetKind() != "watch" {
 		return ""
 	}
+	if t := m.BrokenWatch(); t != "" { // the server's own words win while it says the watch is broken
+		return t
+	}
 	switch {
 	case m.Self.InCombat && q.GetProgress() == 0:
 		return "The watch is stopped while you are in combat. It starts again from nothing when the fight is over."

@@ -159,3 +159,48 @@ func TestStandingNPCsOfTheZoneMapAreKnownBeforeSeen(t *testing.T) {
 		}
 	}
 }
+
+// A notice (SEQ-495, D251) is logged and kept in the pack's words: a broken
+// watch while the objective hints carry it, going when they change, and a
+// contract taken early until the quest moves on. A notice with no words keeps
+// nothing and puts nothing in the short log.
+func TestANoticeIsKeptWhileTheObjectiveCarriesIt(t *testing.T) {
+	const broken = "The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight."
+	const later = "First Steps still asks this of you first: Speak to your class trainer."
+	watch := &pb.QuestInfo{Id: "first-steps", Name: "First Steps", Step: 2, Steps: 4, Kind: "watch", Need: 180}
+	hints := func(m *model.Model, ms int64, label string) {
+		event(m, ms, &pb.Event{Body: &pb.Event_ObjectiveHints{ObjectiveHints: &pb.ObjectiveHints{Actor: "me", Hints: []*pb.Hint{{Kind: "objective", Id: "mill-pond", Label: label}}}}})
+	}
+	m := model.New()
+	snap(m, 1, "town", &pb.SelfState{Quest: watch}, nil)
+	questEvent(m, 200, model.QuestNotice, 2, broken, nil)
+	if logLine(m, "quest") != broken || m.QuestNote == nil || m.QuestNote.Text != broken {
+		t.Fatalf("the notice: log %q, note %+v", logLine(m, "quest"), m.QuestNote)
+	}
+	hints(m, 300, strings.TrimSuffix(broken, ".")) // the objective says it, without the full stop
+	if m.BrokenWatch() != broken || m.WatchHint(m.Quest()) != broken {
+		t.Errorf("carried by the objective: broken %q, watch hint %q", m.BrokenWatch(), m.WatchHint(m.Quest()))
+	}
+	snap(m, m.Last()+1, "town", &pb.SelfState{Quest: watch, Hints: []*pb.Hint{{Kind: "objective", Label: strings.TrimSuffix(broken, ".")}}}, nil)
+	if m.BrokenWatch() != broken {
+		t.Errorf("a snapshot with the same objective lost it")
+	}
+	hints(m, 400, "Take a contract") // the watch runs again
+	if m.QuestNote != nil || m.BrokenWatch() != "" {
+		t.Errorf("kept after the hints changed: %+v", m.QuestNote)
+	}
+	questEvent(m, 500, model.QuestNotice, 2, later, nil)
+	hints(m, 600, "Talk to Gorran Stoutarm")
+	if m.QuestNote == nil || m.QuestNote.Text != later || m.BrokenWatch() != "" {
+		t.Errorf("a contract taken early, after a hints change: %+v", m.QuestNote)
+	}
+	questEvent(m, 700, "step", 3, "Take a contract", nil)
+	if m.QuestNote != nil {
+		t.Errorf("kept after a step: %+v", m.QuestNote)
+	}
+	n := len(m.Log)
+	questEvent(m, 800, model.QuestNotice, 3, "", nil)
+	if m.QuestNote != nil || len(m.Log) > n && !m.Log[n].Quiet {
+		t.Errorf("a notice with no words: note %+v, log %v", m.QuestNote, m.Log[n:])
+	}
+}

@@ -36,9 +36,9 @@
 │   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
 │                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
 │                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
+│ + 16:04:03.2 First Steps still asks this of you first: Speak to Tamsin Hale, the Watch Greeter, here in Hawthorn Square.                 │
 │ + 16:04:03.2 You take the contract Word from Wickett Mill                                                                                │
 │   16:04:03.2 entered Thornwick Downs                                                                                                     │
-│                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  Tab: target · F: attack                                                                                                                    

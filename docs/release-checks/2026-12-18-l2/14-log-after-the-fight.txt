@@ -1,0 +1,50 @@
+┌─ Thornwick Downs, at 18,329 m, north up ───────────────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                                      ░                          """""                                  ││ Brenna  Lv 1 Warrior          | 17 crowns│
+│                                      ░       m       """"""""""mc""""""                                ││ HP 130/130 ############################# │
+│                                      ░             """"""""""""""""""""""                              ││ MP 40/40 ############################### │
+│                                      ░            """"""""""""""""""""""""                             ││ XP ####################------- 10 to Lv 2│
+│                                      ░            """"""""""""""""""""""""""                           ││ Atk off Ret ON | none                    │
+│                                      ░            """"""""""""""""""""""""""""                         │└──────────────────────────────────────────┘
+│                                      ░           """""""""""""""""""""""""""""                         │┌─ Quest chain (Ctrl+K) ───────────────────┐
+│                                      ░           """""""""""""""""""""""""""""                         ││ Out of the Home Copse                    │
+│                                      ░          """""""""""""""""""""""""""""           c              ││ Step 2 of 3                              │
+│                                      ░          """""""""""""""""""""""""""""                          ││ Watch the Home Copse for 3 minutes, out  │
+│                                      ░           "";"""""""""""""""""""""""""                          ││ of any fight.                            │
+│                                      ░            """"""""""""""""""""""""""                           ││ Watching… 15 of 180 s                    │
+│                                      ░              """"""""""""""""""""""""                           ││ The watch started over at 30 s: you were │
+│                                      ░            *@ """""""""""""""""""""""                           ││ in combat. Stay within the spot, out of  │
+│                                      ░                 """"""""""""""""""""                            ││ combat, for the whole time.              │
+│                                      ░                  """""""""""c""""""                             │└──────────────────────────────────────────┘
+│                                      ░                              m                                 ·│┌─ Target ─────────────────────────────────┐
+│                                      ░                                                                ·││ no target (Tab to choose)                │
+│                                      ░                                                                ·││                                          │
+│                                      ░       c                                                        ·││                                          │
+│                                      ░                                                               ··│└──────────────────────────────────────────┘
+│                                      ░                                                c             ···│┌─ Nearby ─────────────────────────────────┐
+│                                      ░                                                             ····││ Q Hew Wickett <Miller>   90m S [not yet] │
+│                                      ░                                                            ·····││ Q Tobias Hatch <Headma… 96m SE [not yet] │
+│                                      ░                                                           ······││ Q Cecily Cobb <Granar… 103m SE [not yet] │
+│                                      ░                                                          ·······││ D Town Gate           105m S [next door] │
+│                                   ▼ Town Gate 105m                                             ········││ +48 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •3  Party ────── [say] Hew Wickett: Go to the Home Copse, the wood north of Wickett Mill, past the barley fields. ─┐
+│ x 00:00:48.9 You killed Meadow Wolf                                                                                                                │
+│   00:00:48.9 Your target Meadow Wolf is gone                                                                                                       │
+│   00:00:48.9 You stop attacking                                                                                                                    │
+│   00:00:48.9 Meadow Wolf dropped Wolf Pelt                                                                                                         │
+│   00:00:48.9 Meadow Wolf dropped 2 crowns                                                                                                          │
+│   00:00:48.9 Meadow Wolf is dead: the fight is over                                                                                                │
+│   00:00:48.9 You are out of combat                                                                                                                 │
+│ + 00:00:48.9 You gain 2 experience                                                                                                                 │
+│   00:00:48.9 Meadow Wolf is out of view                                                                                                            │
+│   00:00:49.9 2 crowns crumbles away                                                                                                                │
+│ + 00:00:49.9 You find 2 crowns                                                                                                                     │
+│   00:01:01.3 Hill Wolf comes into view                                                                                                             │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ L: loot Wolf Pelt  ·  Tab: target · F: attack
+ ONLINE | Thornwick Downs | Out of the Home Copse 2/3 | → Hand in: Word from Wickett Mill (Thornwick), 105m S | heard 0.6s ago          ? help  q quit

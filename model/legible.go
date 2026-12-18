@@ -48,6 +48,7 @@ func (m *Model) applyLegibleEvent(e *pb.Event) {
 	case *pb.Event_ObjectiveHints:
 		if h := b.ObjectiveHints; h.GetActor() == m.Self.ID {
 			m.Self.Hints = h.GetHints()
+			m.noteHintsForNotice()
 		}
 	case *pb.Event_LevelUp:
 		if l := b.LevelUp; l.GetActor() == m.Self.ID {

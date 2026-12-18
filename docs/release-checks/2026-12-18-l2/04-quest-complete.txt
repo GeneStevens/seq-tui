@@ -1,0 +1,50 @@
+┌─ Your character ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Crowns 15 | bags 0 of 20 slots | bank 0 of 40 | bind point none yet                                                                                │
+│ [Gear]  Bags   Stats                                                                                                                               │
+│ Gear worn                                                                                                                                          │
+│ > Head      -                                                                                                                                      │
+│   Chest     -                                                                                                                                      │
+│   Legs      -                                                                                                                                      │
+│   Hands     -                                                                                                                                      │
+│   Feet      -                                                                                                                                      │
+│   Ring 1    -                                                                                                                                      │
+│   Ring 2    -                                                                                                                                      │
+│   Neck      -                                                                                                                                      │
+│   Main hand Worn Short Sword Common [bound]  damage 2-5 / 2.2s                                                                                     │
+│   Off hand  -                                                                                                                                      │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
+│ Nothing is worn there.                                                                                                                             │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ Tab next tab · Up / Down choose · Enter takes it off · out of combat only                                                                          │
+│ Esc or C closes · N traders · T trade                                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Thornwick Gate, Thornwick Downs | → Hew Wickett at Mill Field has work for you, 36m NE | road: faster, 125% | heard 0.0s ago  ? help  q quit

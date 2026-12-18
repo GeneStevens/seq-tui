@@ -1,0 +1,50 @@
+┌─ Thornwick Downs, at 18,329 m, north up ───────────────────────────────────────────────────────────────┐┌─ You: in combat ─────────────────────────┐
+│                                      ░                          """""                                  ││ Brenna  Lv 1 Warrior          | 15 crowns│
+│                                      ░       m       """""""""""c""""""                                ││ HP 126/130 ############################- │
+│                                      ░             """"""""""""""""""""""                              ││ MP 40/40 ############################### │
+│                                      ░            """"""""""""""""""""""""                             ││ XP ##################--------- 12 to Lv 2│
+│                                      ░            """"""""""""""""""""""""""                           ││ Atk ON Ret ON | Meadow Wolf              │
+│                                      ░            """"""""""""""""""""""""""""                         ││ Attacked by Meadow Wolf                  │
+│                                      ░           """""""""""""""""""""""""""""                         │└──────────────────────────────────────────┘
+│                                      ░           """""""""""""""""""""""""""""                         │┌─ Quest chain (Ctrl+K) ───────────────────┐
+│                                      ░          """""""""""""""""""""""""""""           c              ││ Out of the Home Copse                    │
+│                                      ░          """""""""""""""""""""""""""""                          ││ Step 2 of 3                              │
+│                                      ░           "";"""""""""""""""""""""""""                          ││ Watch the Home Copse for 3 minutes, out  │
+│                                      ░            """"""""""""""""""""""""""                           ││ of any fight.                            │
+│                                      ░              """"""""""""""""""""""""                           ││ Watching… 0 of 180 s                     │
+│                                      ░            M@ """""""""""""""""""""""                           ││ The watch is broken: it starts over,     │
+│                                      ░                 """"""""""""""""""""                            ││ from 0 of 180 seconds, once you are out  │
+│                                      ░                  """""""""""cm"""""                             ││ of the fight.                            │
+│                                      ░                                                                ·│└──────────────────────────────────────────┘
+│                                      ░                                                                ·│┌─ Target ─────────────────────────────────┐
+│                                      ░                                                                ·││ M Meadow Wolf  Lv 1                      │
+│                                      ░       c                                                        ·││ HP 45/45 ######################## 2m SW  │
+│                                      ░                                                               ··││ even, fighting you                       │
+│                                      ░                                                c             ···│└──────────────────────────────────────────┘
+│                                      ░                                                             ····│┌─ Nearby ─────────────────────────────────┐
+│                                      ░                                                            ·····││ Q Hew Wickett <Miller>   90m S [not yet] │
+│                                      ░                                                           ······││ Q Tobias Hatch <Headma… 96m SE [not yet] │
+│                                      ░                                                          ·······││ Q Cecily Cobb <Granar… 103m SE [not yet] │
+│                                      ░                                                         ········││ +48 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt 6.2s                         2 Bash ready                         3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none   |   Meadow Wolf: none                                                                                                                  │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •3  Party ────── [say] Hew Wickett: Go to the Home Copse, the wood north of Wickett Mill, past the barley fields. ─┐
+│ ! 00:00:17.9 You're too far away to reach that with that                                                                                           │
+│ ! 00:00:17.9 You're too far away to do that                                                                                                        │
+│   00:00:18.9 You start attacking Meadow Wolf                                                                                                       │
+│   00:00:33.3 You use Taunt on Meadow Wolf                                                                                                          │
+│   00:00:33.3 You begin fighting Meadow Wolf                                                                                                        │
+│ + 00:00:33.3 The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight.                                            │
+│   00:00:33.3 You are in combat with Meadow Wolf                                                                                                    │
+│   00:00:33.4 Meadow Wolf targeted Brenna                                                                                                           │
+│   00:00:36.2 Hill Wolf is out of view                                                                                                              │
+│   00:00:37.9 You miss Meadow Wolf                                                                                                                  │
+│   00:00:38.0 Meadow Wolf began attacking Brenna                                                                                                    │
+│ < 00:00:38.0 Meadow Wolf hits you for 4                                                                                                            │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ F: stop attacking · Esc: clear the target
+ ONLINE | → The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight, 6m N | key 1 Taunt ok            ? help  q quit

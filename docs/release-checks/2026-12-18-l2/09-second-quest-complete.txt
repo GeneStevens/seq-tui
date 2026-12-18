@@ -1,0 +1,50 @@
+┌─ Thornwick Downs — Mill Field, at 44,243 m, north up ──────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                  ░     ▲ Home Copse 95m                              ········                          ││ Brenna  Lv 1 Warrior          | 15 crowns│
+│                  ░                                                  ········            c              ││ HP 130/130 ############################# │
+│                  ░                                                  ·······                            ││ MP 40/40 ############################### │
+│                  ░                                                  ·······                            ││ XP ##################--------- 12 to Lv 2│
+│                  ░                                                  ·······                            ││ Atk off Ret ON | none                    │
+│                  ░                                                  ·······                            │└──────────────────────────────────────────┘
+│                  ░                                                  ·······                            │┌─ Quest chain (Ctrl+K) ───────────────────┐
+│                  ░                                                   ······                            ││ Out of the Home Copse                    │
+│                  ░                              ########    ;        ······                            ││ Step 1 of 3                              │
+│                  ░       c                      ######## ≈≈≈≈≈≈######·····#######                   c  ││ Go to the Home Copse, the wood north of  │
+│                  ░                              ######## ≈≈≈≈≈≈######·····#######                      ││ Wickett Mill, past the barley fields.    │
+│                  ░                              ######## ≈≈≈≈≈≈######·····#######                      │└──────────────────────────────────────────┘
+│                  ░                              ######## ≈≈≈≈≈≈≈  Q! ·····###Q!##                      │┌─ Target ─────────────────────────────────┐
+│                  ░                                 @!                ··◆··  #######                    ││ no target (Tab to choose)                │
+│                  ░                                  ;                ·····  #######                    ││                                          │
+│                  ░          """""""""""""""                          ·····  ###;###"""""""""           ││                                          │
+│                  ░          """""""""""""""                          ··;··  """"""""""""""""           │└──────────────────────────────────────────┘
+│                  ░   ^^                                              ·····                             │┌─ Contracts (K) ──────────────────────────┐
+│                  ░···^^                                              ·····       ······················││ Word from Wickett Mill             READY │
+│                  ░·····················································································│└──────────────────────────────────────────┘
+│                  ░····D················································································│┌─ Nearby ─────────────────────────────────┐
+│                  ░·····················································································││ Q Hew Wickett <Miller>   1m SW [not yet] │
+│                  ░·············································································        ││ Q Tobias Hatch <Headman… 18m E [not yet] │
+│                  ░   ^^                           ····················                                 ││ Q Cecily Cobb <Granary … 33m E [not yet] │
+│                  ░                                                                                     ││ ; Wickett Mill         3m S scout marker │
+│                  ░          """"""""""""""""""""""""""""""""""""                                       ││ ; Mill Pond          17m NE scout marker │
+│                  ░                                                                                     ││ +43 more                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat •3  Party ────── [say] Hew Wickett: Go to the Home Copse, the wood north of Wickett Mill, past the barley fields. ─┐
+│ + 23:57:41.3 On the quest chain Wolves by the Pond, step 3 of 3: Tell Hew Wickett at Wickett Mill what you saw. It is optional; /dismiss gives it  │
+│                up for good.                                                                                                                        │
+│   23:57:41.3 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us what you  │
+│                find. (/feedback sends it to us.)                                                                                                   │
+│ ! 23:57:50.1 Something solid blocks the way                                                                                                        │
+│ ! 23:57:59.5 Something solid blocks the way                                                                                                        │
+│   23:58:04.8 Meadow Wolf is out of view                                                                                                            │
+│   23:58:11.7 Hew Wickett says: They come down from somewhere, those wolves. The Home Copse, I'd wager. It's the thick wood north of here, past the │
+│                barley. You could hide a cart in it. Go and watch it from the edge, would you? Then take word to Cecily Cobb at the Granary, not to │
+│                me. She keeps count of every sack in Barleycross. If wolves are about, she'll want them counted too.                                │
+│ + 23:58:11.7 Quest complete: Wolves by the Pond: 8 experience                                                                                      │
+│ + 23:58:11.7 New quest: Out of the Home Copse. Go to the Home Copse, the wood north of Wickett Mill, past the barley fields.                       │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ G: talk to Hew Wickett <Miller>
+ ONLINE | Mill Field, Thornwick Downs | Out of the Home Copse 1/3 | → Home Copse, 96m N | heard 0.2s ago                                ? help  q quit

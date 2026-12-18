@@ -1,0 +1,50 @@
+┌─ Your character ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Crowns 17 | bags 0 of 20 slots | bank 0 of 40 | bind point none yet                                                                                │
+│  Gear   Bags  [Stats]                                                                                                                              │
+│ Level 1 Warrior                                                                                                                                    │
+│ Quest: Out of the Home Copse (step 2 of 3)                                                                                                         │
+│ Next: Watch the Home Copse for 3 minutes, out of any fight. (Watching… 14 of 180 s)                                                                │
+│ Headgear: shown (/set headgear off hides it)                                                                                                       │
+│ Unattended today: 0 m of 2 h at full rate                                                                                                          │
+│ Health   130  (regen 2 a tick)                                                                                                                     │
+│ Mana     40  (regen 2, resting 18)                                                                                                                 │
+│ Armour   14  (cuts 13% of a hit)                                                                                                                   │
+│ Accuracy 0  (75% to hit)                                                                                                                           │
+│ Worn Short Sword: 9–16 / 2.2s  (5.6 damage/s)                                                                                                      │
+│ Strength  24                                                                                                                                       │
+│ Agility   0                                                                                                                                        │
+│ Stamina   0                                                                                                                                        │
+│ Intellect 0                                                                                                                                        │
+│ Wisdom    0                                                                                                                                        │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ Tab next tab · Up / Down scroll                                                                                                                    │
+│ Esc or C closes · N traders · T trade                                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 130/130 | Target: none
+ ONLINE | Thornwick Downs | Out of the Home Copse 2/3 | → Hand in: Word from Wickett Mill (Thornwick), 105m S | heard 0.0s ago          ? help  q quit

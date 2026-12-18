@@ -24,7 +24,7 @@ func questScreenLines(m *model.Model, ui *QuestUI, w, h int, st Styler) []string
 		add("you dismiss is never offered again.")
 		return padRows(append(rows, "", st.Dim(fit(" Esc closes", w))), w, h)
 	}
-	add(st.Bold(model.QuestProgress(q)))
+	rows = append(rows, st.Bold(fit(" "+model.QuestProgress(q), w))) // fit, then styled
 	if d := q.GetDescription(); d != "" {
 		for _, l := range wrapIndent(d, w-2, "") {
 			add(l)
@@ -33,7 +33,7 @@ func questScreenLines(m *model.Model, ui *QuestUI, w, h int, st Styler) []string
 	add("")
 	add("Now:")
 	for _, l := range stepLines(m, q, w-2, "  ", true, st) {
-		add(l)
+		rows = append(rows, " "+l+" ") // already fit and styled
 	}
 	if model.HasReward(q.GetStepReward()) {
 		add("  This step pays " + m.RewardWords(q.GetStepReward()) + ".")
@@ -54,23 +54,28 @@ func questScreenLines(m *model.Model, ui *QuestUI, w, h int, st Styler) []string
 	return padRows(rows, w, h)
 }
 
-// stepLines are the lines of the current step, at w cells: what to do, how far
-// it has come, where it is done (the zone and the door to take when that is
-// another zone, and with detail the target) and why a watch went back (quests v2), each starting with ind.
+// stepLines are the lines of the current step, each w cells wide (fit, then
+// styled: a caller must not fit them again, which would turn the styling into
+// text): what to do, how far it has come, where it is done (the zone and the
+// door to take when that is another zone, and with detail the target) and why
+// a watch went back (quests v2, or the server's broken-watch notice), each
+// starting with ind.
 func stepLines(m *model.Model, q *pb.QuestInfo, w int, ind string, detail bool, st Styler) []string {
 	var out []string
 	for _, l := range wrapIndent(ind+m.QuestStepWords(q), w, ind) {
-		out = append(out, l)
+		out = append(out, fit(l, w))
 	}
 	if p := m.QuestProgressLine(q); p != "" {
-		out = append(out, st.Bold(ind+p))
+		out = append(out, st.Bold(fit(ind+p, w)))
 	}
 	if h := m.WatchHint(q); h != "" {
 		for _, l := range wrapIndent(ind+h, w, ind) {
-			out = append(out, st.Yellow(l))
+			out = append(out, st.Yellow(fit(l, w)))
 		}
 	}
-	out = append(out, whereLines(m, q, w, ind, detail)...)
+	for _, l := range whereLines(m, q, w, ind, detail) {
+		out = append(out, fit(l, w))
+	}
 	return out
 }
 

@@ -302,7 +302,7 @@ func roleLines(m *model.Model, r *Role, w, h int, st Styler) []string {
 func chainLines(m *model.Model, q *pb.QuestInfo, w int, st Styler) []string {
 	rows := []string{st.Bold(fit(" "+q.GetName(), w)), fit(fmt.Sprintf(" Step %d of %d", q.GetStep(), q.GetSteps()), w)}
 	for _, l := range stepLines(m, q, w-1, " ", false, st) {
-		rows = append(rows, fit(l, w))
+		rows = append(rows, l+" ") // already fit and styled
 	}
 	return rows
 }

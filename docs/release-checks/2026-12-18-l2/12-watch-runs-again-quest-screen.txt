@@ -1,0 +1,50 @@
+┌─ Quest chain ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Out of the Home Copse, step 2 of 3                                                                                                                 │
+│ Hew Wickett thinks his wolves come out of the Home Copse. Cecily Cobb will want to know.                                                           │
+│                                                                                                                                                    │
+│ Now:                                                                                                                                               │
+│   Watch the Home Copse for 3 minutes, out of any fight.                                                                                            │
+│   Watching… 2 of 180 s                                                                                                                             │
+│   The watch started over at 30 s: you were in combat. Stay within the spot, out of combat, for the whole time.                                     │
+│   (place: Home Copse)                                                                                                                              │
+│ The whole chain pays 10 XP at its end.                                                                                                             │
+│                                                                                                                                                    │
+│ It is optional: nothing waits for it and nothing reminds you.                                                                                      │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ X dismisses it for good (after a question)   Esc closes                                                                                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 128/130 | Target: none
+ ONLINE | Thornwick Downs | Out of the Home Copse 2/3 | → Hand in: Word from Wickett Mill (Thornwick), 105m S | heard 0.6s ago          ? help  q quit

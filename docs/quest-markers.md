@@ -47,6 +47,20 @@ quest moves on (a step done, or the chain dismissed):
   chain the character is on), or by the default words; the sidebar shows it as
   `! <giver>: <line>`.
 
+- **Notices.** `QuestEvent` reason `notice` (seq SEQ-495, D251): a line about
+  a chain the character holds, in the pack's words, shown as it stands in the
+  log and marked `!` in the sidebar. Two today:
+  - a fight broke a timed watch step (`quest.watch_broken`: `The watch is
+    broken: it starts over, from 0 of <n> seconds, once you are out of the
+    fight.`). The server also makes it the objective (the status line's `→`)
+    until the watch runs again; while the objective hints carry it, the
+    sidebar keeps it and the quest box and quest screen show it under the
+    step, and it goes as soon as the hints change;
+  - a contract taken before the chain's board step (`quest.contract_later`:
+    `<chain> still asks this of you first: <step>`), kept until the quest moves
+    on.
+  A notice with no words shows nothing.
+
 ## Troubles
 
 A trouble is a zone's recurring situation (seq D246.3). The server runs its schedule and tells the client each moment; the client keeps only what it is told:
