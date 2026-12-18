@@ -30,14 +30,14 @@
 │ Esc closes                                                                                     ││ +22 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •8  Party ──────────────── [say] Thornwick Contract Board: You're carrying as many contracts as you can ─┐
-│                might have a favour to ask. It's a family one.                                                                            │
-│ + 16:04:03.2 First Steps: step 1 done. Next: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the west end, │
-│                druids at the east), for your first lesson.                                                                               │
-│   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
-│                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
-│                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
+│ + 16:04:03.2 First Steps still asks this of you first: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the │
+│                west end, druids at the east), for your first lesson.                                                                     │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
+│ + 16:04:03.2 First Steps still asks this of you first: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the │
+│                west end, druids at the east), for your first lesson.                                                                     │
 │ + 16:04:03.2 You take the contract Tusks for the Miller                                                                                  │
+│ + 16:04:03.2 First Steps still asks this of you first: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the │
+│                west end, druids at the east), for your first lesson.                                                                     │
 │ + 16:04:03.2 You take the contract Word from Wickett Mill                                                                                │
 │ ! 16:04:03.2 You're carrying as many contracts as you can                                                                                │
 │ + 16:04:03.2 You give up the contract Word from Wickett Mill                                                                             │

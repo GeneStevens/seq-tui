@@ -12,7 +12,7 @@
 │                     ░                            │┌─ Nearby ─────────────────┐
 │                     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░││ D Line West      0m here │
 │                                                  ││ m Plai… 11m E 40/40 even │
-│                                                  ││                          │
+│                                                  ││ & Outskirts Ree… 112m NE │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
 │   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │

@@ -30,8 +30,6 @@
 │ take Wolves at Wickett Mill ok                                                                 ││                                        │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat •7  Party ─ [say] Thornwick Contract Board: Take what suits you. Bring your proof back to this board. … ─┐
-│                it — well, I'm the part of the Watch that says hello. The contract board's right here at my elbow. The east gate down     │
-│                there leads out to the Downs, which is where I'd be myself if they'd only let me! Looking for your trainer? There's a hall│
 │                for every craft along Trainers' Lane. If you'd like work from the Watch, Captain Hartley's in the watch-house. She's short│
 │                with everybody, so don't mind it. Oh, and once you've found your feet out on the Downs, will you come back and see me? I  │
 │                might have a favour to ask. It's a family one.                                                                            │
@@ -40,6 +38,8 @@
 │   16:04:03.2 Thornwick Contract Board says: JOBS FOR THE DOWNS. Fresh ones up every half hour. Hunting, hauling, scouting, and whatever  │
 │                else wants doing out past the East Gate that the Watch has no spare spears for. Take what suits you. Bring your proof back│
 │                to this board. Paid in crowns. You'll come back knowing more than you went out with. (Thornwick Watch)                    │
+│ + 16:04:03.2 First Steps still asks this of you first: Speak to your class trainer on Trainers' Lane, by the north wall (warriors at the │
+│                west end, druids at the east), for your first lesson.                                                                     │
 │ + 16:04:03.2 You take the contract Wolves at Wickett Mill                                                                                │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
  ONLINE | First Steps 2/4 | → Talk to Gorran Stoutarm, 54m NW | road: faster, 125% | heard N.Ns ago | take Wolves at Wickett Mill ok  ? help
