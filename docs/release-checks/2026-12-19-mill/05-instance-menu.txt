@@ -1,0 +1,50 @@
+┌─ Instances ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A private instance of this zone for your group; then press E at its door.                                                                          │
+│                                                                                                                                                    │
+│ > 1  Mill Venture Delve  (venture-mill), door delve-gate                                                                                           │
+│      real-time                                                                                                                                     │
+│      party 3; normal; Venture                                                                                                                      │
+│   2  Mill Peril Delve  (peril-mill), door delve-gate                                                                                               │
+│      real-time                                                                                                                                     │
+│      party 3; heroic; Peril: entry fee 50 crowns, taken when it opens                                                                              │
+│   3  Mill Venture Delve by Turns  (venture-mill-turns), door delve-gate                                                                            │
+│      turn-based, 60-tick rounds (6 s), 24 h to plan                                                                                                │
+│      party 3; normal; sleeps up to 7 d; Venture                                                                                                    │
+│   4  Mill Peril Delve by Turns  (peril-mill-turns), door delve-gate                                                                                │
+│      turn-based, 60-tick rounds (6 s), 24 h to plan                                                                                                │
+│      party 3; heroic; sleeps up to 7 d; Peril: entry fee 50 crowns, taken when it opens                                                            │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ Up / Down or the number choose; Enter opens it; Esc closes the menu.                                                                               │
+│                                                                                                                                                    │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 317/317 | Target: none
+ ONLINE | The Mouth, The Burnt Mill | First Steps 1/4 | → Go to Thornwick (Thornwick), 11m SE | heard 1.0s ago                          ? help  q quit

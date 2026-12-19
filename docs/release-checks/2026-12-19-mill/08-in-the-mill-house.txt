@@ -1,0 +1,50 @@
+ TROUBLE  The Boats Are In: The boats are in at the Count's Weir again! Their crews are all about the weir. Nell Rush has work posted at Eelmere.
+┌─ The Burnt Mill (Mill Venture Delve), at 146,90 m, north up ───────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│    ====                                                                                                ││ Wren  Lv 12 (max) Warrior      | 0 crowns│
+│    ≈≈≈≈                                                         ^     ^     ^     ^     ^     ^        ││ HP 317/317 ############################# │
+│    ≈≈≈≈                                          m                                                     ││ MP 84/84 ############################### │
+│    ≈≈≈#####################################################                                            ││ XP ############################# 2657 max│
+│    ≈≈≈#                          #                       ##     ^     ^     ^     ^     ^     ^        ││ Atk off Ret ON | none                    │
+│    ≈≈≈#                          #  m                    ##                                            │└──────────────────────────────────────────┘
+│   ##≈≈#                          #                       ##                                            │┌─ Instance ───────────────────────────────┐
+│   ##  #                          #                       ##                                            ││ Mill Venture Delve                       │
+│   ##  #                          #                       ##                                            ││ real-time | inside                       │
+│   ##  #                          #                       ##                                            ││ party up to 3 | normal                   │
+│   ##  #                          #                       ##                                            │└──────────────────────────────────────────┘
+│   ##  #                          #                       ##        m                                   │┌─ Target ─────────────────────────────────┐
+│   ##  #                          #                       ##                                            ││ no target (Tab to choose)                │
+│   ##  #                          #                 @     ##                 #########                  ││                                          │
+│   ##  ##############  ###########                                           #########                  ││                                          │
+│   ##  #                          #                       ##                 #########                  │└──────────────────────────────────────────┘
+│   ##  #                          #                       ##                 #########                  │┌─ Nearby ─────────────────────────────────┐
+│   ##  #                    m     #                       ##                                            ││ m Goblin Scrapper  22m E 112/112 trivial │
+│   ##  #                          #                       ##                                            ││ m Goblin Cutter    24m S 146/146 trivial │
+│   ##  #                          #                       ##                                            ││ m Beam Slinger    30m NW 133/133 trivial │
+│   ##  #                          #                       ##                                            ││ m Goblin Slinger   31m N 119/119 trivial │
+│   ##  #                          #                       ##                                            ││ m Goblin Cutter    34m W 146/146 trivial │
+│   ##  #                          #                m      ##                                            ││ D Delve Gate                       81m E │
+│   ##  #                          #                       ##                                            ││                                          │
+│   ##  #                          #                       ##                                            ││                                          │
+│#####  #####################################################                                            ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   12:08:34.7 Sack Carrier comes into view                                                                                                          │
+│   12:08:35.9 Sack Carrier comes into view                                                                                                          │
+│   12:08:37.3 Goblin Scrapper comes into view                                                                                                       │
+│   12:08:43.9 Goblin Cutter comes into view                                                                                                         │
+│   12:08:44.2 Tenter Lurker comes into view                                                                                                         │
+│   12:08:44.2 Goblin Scrapper is out of view                                                                                                        │
+│   12:08:45.0 Sack Carrier is out of view                                                                                                           │
+│   12:09:04.4 Goblin Slinger comes into view                                                                                                        │
+│   12:09:04.8 Sack Carrier is out of view                                                                                                           │
+│   12:09:06.2 Beam Slinger comes into view                                                                                                          │
+│   12:09:07.2 Tenter Lurker is out of view                                                                                                          │
+│   12:09:07.7 Goblin Cutter comes into view                                                                                                         │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | The Burnt Mill (Mill Venture Delve) | heard 0.5s ago                                                                          ? help  q quit

@@ -65,15 +65,25 @@ func TestTheInstancePanelSaysTheTierThePlayersAndWhatItStirred(t *testing.T) {
 			}
 		}
 	}
-	// The Weir's two stirred texts are longer than a small window's panel: the
-	// cut is marked, and a large window shows both whole.
-	m.Instance.Stirred = []string{"Punts are drawn up in the yard, and the whistles have started. A lookout at either end of the weir can call the crews.",
-		"A Wendle boat is tied up at the landing. Its master has come ashore with two of his bargemen."}
-	if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 80, 24, screen.Plain()); !strings.Contains(out, "can call…") {
-		t.Errorf("80x24: the cut stirred text is not marked:\n%s", out)
-	}
-	if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 140, 45, screen.Plain()); !strings.Contains(out, "can call the crews.") || !strings.Contains(out, "ashore with two of his bargemen.") {
-		t.Errorf("140x45: the stirred texts are not whole:\n%s", out)
+	// The Weir's and the Mill's stirred texts are longer than a small window's
+	// panel: the cut is marked, and a large window shows both texts whole.
+	for _, c := range []struct {
+		zone, two, three, cut, end2, end3 string
+	}{
+		{"Weir", "Punts are drawn up in the yard, and the whistles have started. A lookout at either end of the weir can call the crews.",
+			"A Wendle boat is tied up at the landing. Its master has come ashore with two of his bargemen.",
+			"can call…", "can call the crews.", "ashore with two of his bargemen."},
+		{"Mill", "A raid party is coming back over the dam with full sacks. The guards in the race carry horns, and a horn calls every goblin near it.",
+			"Brigands from Eldbury have come across the dam to meet the raiders. They are waiting on the far bank.",
+			"and a hor…", "horn calls every goblin near it.", "raiders. They are waiting on the far"},
+	} {
+		m.Instance.Stirred = []string{c.two, c.three}
+		if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 80, 24, screen.Plain()); !strings.Contains(out, c.cut) {
+			t.Errorf("%s, 80x24: the cut stirred text is not marked:\n%s", c.zone, out)
+		}
+		if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 140, 45, screen.Plain()); !strings.Contains(out, c.end2) || !strings.Contains(out, c.end3) {
+			t.Errorf("%s, 140x45: the stirred texts are not whole:\n%s", c.zone, out)
+		}
 	}
 	// With the group tier not reached the panel says what would reach it.
 	m.Instance.GroupTier, m.Instance.Players, m.Instance.Stirred = "", 1, nil
