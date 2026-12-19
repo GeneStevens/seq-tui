@@ -233,13 +233,14 @@ func instanceInfoLines(m *model.Model, v View, w int) []string {
 // instanceRows is how many rows of text the Instance panel has to show.
 func instanceRows(m *model.Model, v View, w int) int { return len(instanceInfoLines(m, v, w)) }
 
-// instanceLines is the Instance panel cut to h rows. A cut panel ends its last
-// row with "…", as the banner does, so a stirred text cut short (the Weir's run
-// to four rows at 80x24) reads as cut; the log keeps it whole.
+// instanceLines is the Instance panel cut to h rows. A text cut in the middle
+// (the first row left out is one of its wrapped rows, indented) ends its last
+// row shown with "…", as the banner does, so a stirred text cut short (the
+// Weir's runs to five rows at 80x24) reads as cut; the log keeps it whole.
 func instanceLines(m *model.Model, v View, w, h int, st Styler) []string {
 	var rows []string
 	info := instanceInfoLines(m, v, w-1)
-	if h > 0 && len(info) > h {
+	if h > 0 && len(info) > h && strings.HasPrefix(info[h], "  ") {
 		info = append(info[:h-1:h-1], strings.TrimRight(info[h-1], " ")+"…")
 	}
 	for i, l := range info {
