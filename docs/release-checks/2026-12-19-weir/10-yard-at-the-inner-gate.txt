@@ -1,0 +1,50 @@
+┌─ The Count's Weir (Weir Venture Delve), at 29,71 m, north up ──────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│                             ░#                                                                         ││ Wren  Lv 12 (max) Warrior    | 106 crowns│
+│                             ░#                                                                         ││ HP 315/317 ############################- │
+│                             ░#                 m                                                       ││ MP 84/84 ############################### │
+│                             ░#                                                                         ││ XP ############################# 2657 max│
+│                             ░#                                                                         ││ Atk off Ret ON | none                    │
+│                             ░#                                                                         │└──────────────────────────────────────────┘
+│                             ░#                                                                         │┌─ Instance ───────────────────────────────┐
+│                             ░#                                                                         ││ Weir Venture Delve                       │
+│                             ░#                                                                         ││ real-time | inside                       │
+│                             ░#                                                                         ││ party up to 3 | normal                   │
+│                             ░#                                                                         │└──────────────────────────────────────────┘
+│                             ░#                                                                         │┌─ Target ─────────────────────────────────┐
+│                             ░#                                                                         ││ no target (Tab to choose)                │
+│                             ░#                     @                                                   ││                                          │
+│                             ░#                                                                         ││                                          │
+│                             ░########################    ##############################################│└──────────────────────────────────────────┘
+│                             ░                                                                          │┌─ Nearby ─────────────────────────────────┐
+│                             ░                                                                          ││ m Toll-House Cutthro… 26m S 175/175 even │
+│                             ░               #########    ###########################                   ││ m Toll-House Cutthro… 26m S 175/175 even │
+│                             ░               #                   ##                 #                   ││ m Wendle Bargeman     29m N 210/210 even │
+│                             ░               #                   ##                 #                   ││ * Iron Bar                         74m E │
+│                             ░               #                   ##                 #                   ││ D Delve Gate                      267m E │
+│                             ░               #                                      #                   ││                                          │
+│                             ░               #    m   m          ##                                     ││                                          │
+│                             ░               #                   ##                 #                   ││                                          │
+│                             ░               #                   ##                 #                   ││                                          │
+│                             ░               #                   ##                 #                   ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash 0.4s                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   03:25:44.6 You hit Brigand Lookout for 10                                                                                                        │
+│ x 03:25:44.6 You killed Brigand Lookout                                                                                                            │
+│   03:25:44.6 Your target Brigand Lookout is gone                                                                                                   │
+│   03:25:44.6 You stop attacking                                                                                                                    │
+│   03:25:44.6 Brigand Lookout dropped 23 crowns                                                                                                     │
+│   03:25:44.6 Brigand Lookout is dead: the fight is over                                                                                            │
+│   03:25:44.6 You are out of combat                                                                                                                 │
+│   03:25:44.6 Brigand Lookout is out of view                                                                                                        │
+│   03:25:45.6 23 crowns crumbles away                                                                                                               │
+│ + 03:25:45.6 You find 23 crowns                                                                                                                    │
+│   03:25:45.6 Wendle Bargeman is out of view                                                                                                        │
+│   03:25:45.9 Toll-House Cutthroat is out of view                                                                                                   │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | The Count's Weir (Weir Venture Delve) | heard 0.0s ago                                                                        ? help  q quit

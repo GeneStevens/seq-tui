@@ -1,0 +1,50 @@
+┌─ Instances ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A private instance of this zone for your group; then press E at its door.                                                                          │
+│                                                                                                                                                    │
+│ > 1  Weir Venture Delve  (venture-weir), door delve-gate                                                                                           │
+│      real-time                                                                                                                                     │
+│      party 3; normal; Venture                                                                                                                      │
+│   2  Weir Peril Delve  (peril-weir), door delve-gate                                                                                               │
+│      real-time                                                                                                                                     │
+│      party 3; heroic; Peril: entry fee 50 crowns, taken when it opens                                                                              │
+│   3  Weir Venture Delve by Turns  (venture-weir-turns), door delve-gate                                                                            │
+│      turn-based, 60-tick rounds (6 s), 24 h to plan                                                                                                │
+│      party 3; normal; sleeps up to 7 d; Venture                                                                                                    │
+│   4  Weir Peril Delve by Turns  (peril-weir-turns), door delve-gate                                                                                │
+│      turn-based, 60-tick rounds (6 s), 24 h to plan                                                                                                │
+│      party 3; heroic; sleeps up to 7 d; Peril: entry fee 50 crowns, taken when it opens                                                            │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│                                                                                                                                                    │
+│ Up / Down or the number choose; Enter opens it; Esc closes the menu.                                                                               │
+│                                                                                                                                                    │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 317/317 | Target: none
+ ONLINE | The Mouth, The Count's Weir | First Steps 1/4 | → Go to Thornwick (Thornwick), 12m SE | heard 0.8s ago                        ? help  q quit

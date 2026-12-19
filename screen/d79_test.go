@@ -65,6 +65,16 @@ func TestTheInstancePanelSaysTheTierThePlayersAndWhatItStirred(t *testing.T) {
 			}
 		}
 	}
+	// The Weir's two stirred texts are longer than a small window's panel: the
+	// cut is marked, and a large window shows both whole.
+	m.Instance.Stirred = []string{"Punts are drawn up in the yard, and the whistles have started. A lookout at either end of the weir can call the crews.",
+		"A Wendle boat is tied up at the landing. Its master has come ashore with two of his bargemen."}
+	if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 80, 24, screen.Plain()); !strings.Contains(out, "can call…") {
+		t.Errorf("80x24: the cut stirred text is not marked:\n%s", out)
+	}
+	if out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 140, 45, screen.Plain()); !strings.Contains(out, "can call the crews.") || !strings.Contains(out, "ashore with two of his bargemen.") {
+		t.Errorf("140x45: the stirred texts are not whole:\n%s", out)
+	}
 	// With the group tier not reached the panel says what would reach it.
 	m.Instance.GroupTier, m.Instance.Players, m.Instance.Stirred = "", 1, nil
 	out := screen.Render(m, screen.View{Conn: screen.ConnOnline}, 140, 45, screen.Plain())
