@@ -1,0 +1,50 @@
+┌─ The Burnt Mill — The Mouth, at 228,82 m, north up ────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│   ^     ^     ^     ^^    ^^     ^                """"""""""░                                          ││ Wren  Lv 12 (max) Warrior      | 0 crowns│
+│                                                   """"""""""░                                          ││ HP 317/317 ############################# │
+│                           c                       """"""""""░                                          ││ MP 84/84 ############################### │
+│                                                   """"""""""░                                          ││ XP ############################# 2657 max│
+│                                                   """"""""""░                                          ││ Atk off Ret ON | none                    │
+│                                                   """"""""""░                                          │└──────────────────────────────────────────┘
+│                                                             ░                                          │┌─ Quest chain (Ctrl+K) ───────────────────┐
+│                                                             ░                                          ││ First Steps                              │
+│      c                                                      ░                                          ││ Step 1 of 4                              │
+│                                                             ░                                          ││ Speak to Tamsin Hale, the Watch Greeter, │
+│               ##########                           D        ░                                          ││ here in Hawthorn Square.                 │
+│               ##########                                    ░                                          ││ This step is in another zone: Thornwick. │
+│               ##########                                    ░                                          ││ Take the Mill Lane: 8m E of you.         │
+│                                                    @     D  ░                                          │└──────────────────────────────────────────┘
+│                                                             ░                                          │┌─ Target ─────────────────────────────────┐
+│                                                             ░                                          ││ no target (Tab to choose)                │
+│                           c                                 ░                                          ││                                          │
+│                                                             ░                                          ││                                          │
+│                                                             ░                                          │└──────────────────────────────────────────┘
+│                                                             ░                                          │┌─ Nearby ─────────────────────────────────┐
+│                                                             ░                                          ││ D Mill Lane             8m E [next door] │
+│                                                   """"""""""░                                          ││ D Delve Gate                 8m N (shut) │
+│                                                   """"""""""░                                          ││                                          │
+│                     c                             """"""""""░                                          ││                                          │
+│                                                   """"""""""░                                          ││                                          │
+│                                                   """"""""""░                                          ││                                          │
+│                                                   """"""""""░                                          ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   12:06:55.1 Roadside Cutpurse is out of view                                                                                                      │
+│   12:06:55.3 Field Boar is out of view                                                                                                             │
+│   12:06:55.9 Hedge Brigand is out of view                                                                                                          │
+│   12:06:59.6 Greywood Wolf is out of view                                                                                                          │
+│   12:07:02.3 Hedge Brigand is out of view                                                                                                          │
+│   12:07:02.7 Hedge Brigand is out of view                                                                                                          │
+│   12:07:05.2 Road Bruiser comes into view                                                                                                          │
+│   12:07:23.9 Road Bruiser is out of view                                                                                                           │
+│   12:07:25.1 Brigand Punter comes into view                                                                                                        │
+│   12:07:28.3 Brigand Punter is out of view                                                                                                         │
+│   12:07:45.6 Bramble Tusker comes into view                                                                                                        │
+│   12:07:45.8 entered The Burnt Mill                                                                                                                │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Walk: Option-click or arrows · M: large map · C: chat · ?: help
+ ONLINE | The Mouth, The Burnt Mill | First Steps 1/4 | → Go to Thornwick (Thornwick), 8m E | heard 0.5s ago | use door ok              ? help  q quit

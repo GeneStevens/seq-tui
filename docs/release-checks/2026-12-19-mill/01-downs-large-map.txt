@@ -1,0 +1,50 @@
+ TROUBLE  The Boats Are In: The boats are in at the Count's Weir again! Their crews are all about the weir. Nell Rush has work posted at Eelmere.
+┌─ Zone overview ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░;░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    You                                              │
+│                ░         Highfold Sheepfold Turning Wall +1                                  ░     @ you                                           │
+│                ░           Highfold Green      ≈≈                    ^                       ░    People                                           │
+│                ░     #;       Highfold +3      ≈≈ ;   The Hoarstones                         ░     $ vendor  Q quest person  D door                │
+│                ░Highfold Wool Shed!  ##·······====·········  ;                               ░    Quest                                            │
+│                ░ Summer Fold      ; ###  ;    ·≈≈≈Hill Track                                 ░     ! new  D next door                              │
+│                ░                ···    ###     ≈≈≈                                           ░    Events                                           │
+│                ░                ···            ≈≈≈             ;                             ░     ; scout point  v raiders appear                 │
+│                ░     " "        ··Shearing Barn≈≈≈                                           ░     ◆ raiders head for                              │
+│                ░Drovers' Shelter··    "^^^^^^  ≈≈≈                                           ░    Creatures                                        │
+│                ░   " " "       ···   ; ; ; v^"≈≈≈                                            ░     m mob                                           │
+│                ░  ; " " "      ··##   "^" "^^ ≈≈≈                              ^             ░    Ground                                           │
+│                ░  Drove Road +1·· ;    ^^^^^^"≈≈≈North Greywood    " " "     ^^^^            ░     # building  ^ rock  ≈ water                     │
+│                ░              ···     " " " " ≈≈≈Burners' Clearing" " " "     ^^^            ░     : ford  = bridge  " forest                      │
+│                ░             ···Old Kiln " ;#" ≈≈≈         North Goblin Copse                ░     · road  ░ zone edge                             │
+│                ░    ;       ···    ;  " " " "  ≈≈≈             Goblin Stockade +1            ░                                                     │
+│                ░           ···Barleycross Barn ≈≈≈ D                                         ░                                                     │
+│                ░            ··       !;#" " "  ≈≈≈ ;     Goblin Hut                          ░                                                     │
+│                ░ m     ##;##·Wickett Mill +1 " ≈≈≈Brigands' Road                      ^^^^^^^░                                                     │
+│                ░       !#≈#Q◆#Q#       ;" "    ≈≈≈The Millrace      Roofless Tower    ^^^^^^^░                                                     │
+│                ░^      ;    ;#;#          ;    ≈≈≈  ······;·······         ;           ^^^^^^░                                                     │
+│                ░D@····························==;=·····································;··D  ░                                                     │
+│                ░Thornwick Gate +4  Ford Shrine≈≈≈ Old Picket     Far Road              ^^^^^^░                                                     │
+│                ░ m        Fordwatch Watch Hut:::::   ; #          ^^^^                ^^^^^^^░                                                     │
+│                ░  mBarley Hedgerow " " " ##;#::;::                  ;                 ^^^^^^^░                                                     │
+│                ░                Fordwatch +1! ≈≈≈             ##Cold Camp  ##                ░                                                     │
+│                ░          Fordwatch Stockade··≈≈≈                          ##                ░                                                     │
+│                ░                  " " " " "···≈≈≈               " " " " "                    ░                                                     │
+│                ░          South Greywood +1···≈≈≈          South Goblin Copse    " " "       ░                                                     │
+│                ░                  "## " " ;···≈≈≈≈  $           " " " " "       " " "        ░                                                     │
+│                ░   " " "    South Farmstead··" ≈≈≈               " " " " "     " " " "       ░                                                     │
+│                ░  " " " "    Woodward's Hut··  ≈≈≈                              " " " "      ░                                                     │
+│                ░   " ; "   Marlbridge Road···" ≈≈≈                             " " "         ░                                                     │
+│                ░    " " "           " " "···"  ≈≈≈                                           ░                                                     │
+│                ░                     " " ··    ≈≈≈                                           ░                                                     │
+│                ░                        ···   ≈≈≈ Eel Mere                                   ░                                                     │
+│                ░    Eelmere Stilt House···    ≈≈≈≈≈≈≈≈≈≈≈Eel Mere Reeds                      ░                                                     │
+│                ░                      ·;^ ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈Eel Mere Shore              ░                                                     │
+│                ░                   ##!$  ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈          Old Smokehouse  ░                                                     │
+│                ░                   #!Q##" ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈   ··            ;#       ░                                                     │
+│                ░               Eelmere +1; ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ ·······Withy Stakes         ░                                                     │
+│                ░       Eelmere Boat Shed··;············;············     ;                   ░                                                     │
+│                ░░░░░░░░░░░░░░░░░░░░░░░░░░D░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                                                     │
+│ Thornwick Downs, 420m by 450m, north up. You: 13m E, 225m N of the SW corner.                                                                      │
+│ Option-click: walk · arrows + Enter · wheel or + - zoom · Ctrl+A names all · M or Esc closes                                                       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ HP 317/317 | Target: none
+ ONLINE | Thornwick Gate, Thornwick Downs | First Steps 1/4 | → Go to Thornwick (Thornwick), 7m W | road: faster, 125% | heard 0.8s ago ? help  q quit

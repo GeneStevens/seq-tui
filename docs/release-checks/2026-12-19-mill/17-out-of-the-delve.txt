@@ -1,0 +1,50 @@
+┌─ The Burnt Mill — The Mouth, at 220,82 m, north up ────────────────────────────────────────────────────┐┌─ You ────────────────────────────────────┐
+│###      ^     ^     ^     ^^    ^^     ^                """"""""""░                                    ││ Wren  Lv 12 (max) Warrior    | 186 crowns│
+│  #                                                      """"""""""░                                    ││ HP 317/317 ############################# │
+│  #                              c                       """"""""""░                                    ││ MP 84/84 ############################### │
+│  #                                                      """"""""""░                                    ││ XP ############################# 2657 max│
+│  #                                                      """"""""""░                                    ││ Atk off Ret ON | none                    │
+│  #                                                      """"""""""░                                    │└──────────────────────────────────────────┘
+│  #                                                                ░                                    │┌─ Instance ───────────────────────────────┐
+│  #                                                                ░                                    ││ Mill Venture Delve                       │
+│  #         c                                                      ░                                    ││ real-time | open                         │
+│  #                                                                ░                                    ││ party up to 3 | normal                   │
+│  #                  ##########                           D        ░                                    ││ enter at delve-gate (E)                  │
+│                     ##########                                    ░                                    ││                                          │
+│  #                  ##########                                    ░                                    ││                                          │
+│  #                                                 @           D  ░                                    ││                                          │
+│  #                                                                ░                                    │└──────────────────────────────────────────┘
+│  #                                                                ░                                    │┌─ Quest chain (Ctrl+K) ───────────────────┐
+│  #                              c                                 ░                                    ││ First Steps                              │
+│  #                                                                ░                                    ││ Step 1 of 4                              │
+│  #                                                                ░                                    ││ Speak to Tamsin Hale, the Watch Greeter, │
+│  #                                                                ░                                    ││ here in Hawthorn Square.                 │
+│  #                                                                ░                                    ││ This step is in another zone: Thornwick. │
+│  #                                                      """"""""""░                                    ││ Take the Mill Lane: 16m E of you.        │
+│###                                                      """"""""""░                                    │└──────────────────────────────────────────┘
+│                           c                             """"""""""░                                    │┌─ Target ─────────────────────────────────┐
+│                                                         """"""""""░                                    ││ no target (Tab to choose)                │
+│                                                         """"""""""░                                    ││                                          │
+│                                                         """"""""""░                                    ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   12:16:36.1 Tenter Lurker comes into view                                                                                                         │
+│   12:16:38.6 Beam Slinger is out of view                                                                                                           │
+│   12:16:41.4 Tenter Lurker comes into view                                                                                                         │
+│   12:16:47.1 Goblin Slinger is out of view                                                                                                         │
+│   12:16:48.7 Goblin Scrapper comes into view                                                                                                       │
+│   12:16:55.8 Tenter Lurker is out of view                                                                                                          │
+│   12:17:12.1 Sack Carrier comes into view                                                                                                          │
+│   12:17:13.2 Tenter Lurker is out of view                                                                                                          │
+│   12:17:17.5 Sack Carrier is out of view                                                                                                           │
+│   12:17:23.4 Goblin Scrapper is out of view                                                                                                        │
+│   12:17:27.0 entered The Burnt Mill                                                                                                                │
+│   12:17:29.2 Sack Carrier is out of view                                                                                                           │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Walk: Option-click or arrows · M: large map · C: chat · ?: help
+ ONLINE | The Mouth, The Burnt Mill | First Steps 1/4 | → Go to Thornwick (Thornwick), 16m E | heard 0.2s ago | use door ok             ? help  q quit

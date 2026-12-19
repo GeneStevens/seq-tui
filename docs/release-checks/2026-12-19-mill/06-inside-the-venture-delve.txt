@@ -1,0 +1,50 @@
+ TROUBLE  The Boats Are In: The boats are in at the Count's Weir again! Their crews are all about the weir. Nell Rush has work posted at Eelmere.
+┌─ The Burnt Mill (Mill Venture Delve) — The Mouth, at 220,82 m, north up ───────────────────────────────┐┌─ You ────────────────────────────────────┐
+│    ##     ^     ^     ^     ^     ^     ^               """"""""""░                                    ││ Wren  Lv 12 (max) Warrior      | 0 crowns│
+│    ##                                                   """"""""""░                                    ││ HP 317/317 ############################# │
+│    ##                                                   """"""""""░                                    ││ MP 84/84 ############################### │
+│    ##                                                   """"""""""░                                    ││ XP ############################# 2657 max│
+│    ##                                                   """"""""""░                                    ││ Atk off Ret ON | none                    │
+│    ##                                                   """"""""""░                                    │└──────────────────────────────────────────┘
+│    ##                                                             ░                                    │┌─ Instance ───────────────────────────────┐
+│    ##                                                             ░                                    ││ Mill Venture Delve                       │
+│    ##                                                             ░                                    ││ real-time | inside                       │
+│    ##                 #########                                   ░                                    ││ party up to 3 | normal                   │
+│                       #########                          D        ░                                    │└──────────────────────────────────────────┘
+│    ##                 #########                                   ░                                    │┌─ Target ─────────────────────────────────┐
+│    ##                 #########                                   ░                                    ││ no target (Tab to choose)                │
+│    ##                                              @              ░                                    ││                                          │
+│    ##                                                             ░                                    ││                                          │
+│    ##                        m                                    ░                                    │└──────────────────────────────────────────┘
+│    ##                                                             ░                                    │┌─ Nearby ─────────────────────────────────┐
+│    ##                                                             ░                                    ││ D Delve Gate                      11m NE │
+│    ##                                                             ░                                    ││ m Sack Carrier     31m W 151/151 trivial │
+│    ##                                                             ░                                    ││                                          │
+│    ##                                                   """"""""""░                                    ││                                          │
+│######                                                   """"""""""░                                    ││                                          │
+│                                                         """"""""""░                                    ││                                          │
+│                                                         """"""""""░                                    ││                                          │
+│                                                         """"""""""░                                    ││                                          │
+│                                                         """"""""""░                                    ││                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────┘
+┌─ Abilities (keys 1-8, B sets the slots) ───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1 Taunt tgt?                         2 Bash tgt?                          3 -                                  4 -                                 │
+│ 5 -                                  6 -                                  7 -                                  8 -                                 │
+│ You: none                                                                                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌─ [Events: short · v: all]  Chat  Party ────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   12:07:02.7 Hedge Brigand is out of view                                                                                                          │
+│   12:07:05.2 Road Bruiser comes into view                                                                                                          │
+│   12:07:23.9 Road Bruiser is out of view                                                                                                           │
+│   12:07:25.1 Brigand Punter comes into view                                                                                                        │
+│   12:07:28.3 Brigand Punter is out of view                                                                                                         │
+│   12:07:45.6 Bramble Tusker comes into view                                                                                                        │
+│   12:07:45.8 entered The Burnt Mill                                                                                                                │
+│ ! 12:07:55.8 Delve Gate is shut: no expedition is open beyond it. Start one first.                                                                 │
+│   12:07:55.9 Sack Carrier comes into view                                                                                                          │
+│   12:07:59.0 Sack Carrier is out of view                                                                                                           │
+│   12:08:03.2 instance opened: Mill Venture Delve (up to 3 in it); enter at delve-gate with E                                                       │
+│   ~12:05:12  entered The Burnt Mill (Mill Venture Delve)                                                                                           │
+└─ wheel · PgUp/PgDn · Home/End: scroll back ────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ Tab: target · F: attack
+ ONLINE | The Mouth, The Burnt Mill (Mill Venture Delve) | heard 0.0s ago | use door ok                                                 ? help  q quit
