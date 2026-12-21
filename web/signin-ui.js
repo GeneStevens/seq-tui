@@ -29,6 +29,7 @@
       default: // choose
         return '<form data-submit="link">' + err(v) +
           (v.google ? '<button type="button" class="google" data-act="google">Sign in with Google</button><p class="or">or</p>' : "") +
+          (v.discord ? '<button type="button" class="discord" data-act="discord">Continue with Discord</button>' + (v.google ? "" : '<p class="or">or</p>') : "") +
           '<label for="signin-email">Email</label><input id="signin-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" value="' + esc(v.email) + '">' +
           '<button type="submit">Email me a sign-in link</button>' +
           (v.emailOtp ? ' <button type="button" class="link" data-act="code">Use a code instead</button>' : "") + "</form>";

@@ -205,7 +205,7 @@ async function boot() {
       if (to && to !== "/") return location.replace(to); // e.g. /activate?code=… or /play/
       if (s) return startSignedIn(s, false);
     }
-    catch (e) { history.replaceState(null, "", location.pathname); flow.view = { screen: "choose", google: !!cfg.google, emailOtp: cfg.email_otp !== false, error: e.message }; draw(flow.view); return; }
+    catch (e) { history.replaceState(null, "", location.pathname); flow.view = { screen: "choose", google: !!cfg.google, discord: !!cfg.discord, emailOtp: cfg.email_otp !== false, error: e.message }; draw(flow.view); return; }
   }
   const s = auth.saved();
   if (s) {

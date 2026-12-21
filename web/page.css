@@ -6,6 +6,7 @@ input { width: 100%; box-sizing: border-box; padding: .4em; font: 14px "DejaVu S
 button { margin-top: 1em; padding: .5em 1.2em; font-size: 1em; }
 button.link, a { background: none; border: 0; color: #6cf; text-decoration: underline; cursor: pointer; padding: .5em 0; }
 button.google { width: 100%; background: #fff; color: #222; border: 1px solid #ccc; border-radius: 4px; }
+button.discord { width: 100%; background: #5865f2; color: #fff; border: 0; border-radius: 4px; margin-top: 6px; }
 .code { font: 700 1.8em "DejaVu Sans Mono", monospace; letter-spacing: .1em; color: #fff; }
 .error { color: #f88; }
 .or { text-align: center; color: #888; margin: .6em 0 0; }

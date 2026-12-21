@@ -44,7 +44,7 @@ function world(over = {}) {
   const call = (name, ...a) => { w.calls.push([name, ...a]); if (w.stytchFail === name) throw new Error("stytch said no"); };
   w.stytchLib = { StytchHeadlessClient: class {
     constructor(token) { w.calls.push(["client", token]); }
-    get oauth() { return { google: { start: async (o) => call("google.start", o) }, authenticate: async (t, o) => { call("oauth.authenticate", t, o); return { session_jwt: w.jwt }; } }; }
+    get oauth() { return { google: { start: async (o) => call("google.start", o) }, discord: { start: async (o) => call("discord.start", o) }, authenticate: async (t, o) => { call("oauth.authenticate", t, o); return { session_jwt: w.jwt }; } }; }
     get magicLinks() { return { email: { loginOrCreate: async (e, o) => call("link.send", e, o) }, authenticate: async (t, o) => { call("link.authenticate", t, o); return { session_jwt: w.jwt }; } }; }
     get otps() { return { email: { loginOrCreate: async (e, o) => { call("otp.send", e, o); return { method_id: "mid-1" }; } }, authenticate: async (c, m, o) => { call("otp.authenticate", c, m, o); if (c === "000000") throw new Error("That code is not right."); return { session_jwt: w.jwt }; } }; }
     get session() { return { getSync: () => (w.signedIn ? { id: "s" } : null), authenticate: async (o) => { call("session.authenticate", o); return { session_jwt: w.jwt }; }, revoke: async () => call("session.revoke") }; }
@@ -209,6 +209,26 @@ await flowCase("activate: not signed in, approve, deny, bad code", async () => {
   eq((await SeqAuth.activateDecide(auth, "ABCD-EFGH", "deny")).screen, "denied", "deny");
   v = await SeqAuth.activateLoad(auth, "ZZZZ-ZZZZ");
   ok(v.screen === "error" && /wrong/.test(v.error), "a wrong code says so");
+});
+
+// ---- Continue with Discord (shown when /auth/config says discord: true)
+await flowCase("discord: follows /auth/config, approves a code from /activate, shows refusals", async () => {
+  const off = world(); const ao = off.auth(); await ao.config();
+  ok(!/Discord/.test(UI.render(SeqAuth.createFlow(ao, CFG, { onSignedIn() {} }).view)), "no Discord button when the server says off");
+  const DCFG = { ...CFG, discord: true };
+  const w = world({ cfg: DCFG, signedIn: false }); const auth = w.auth(); await auth.config();
+  const flow = SeqAuth.createFlow(auth, DCFG, { returnTo: "/activate?code=ABCD-EFGH", onSignedIn() {} });
+  ok(/Continue with Discord/.test(UI.render(flow.view)), "button shown when on");
+  await flow.act("discord");
+  eq(calls(w, "discord.start")[0][1], { login_redirect_url: "https://localhost:8443/", signup_redirect_url: "https://localhost:8443/" }, "Discord starts through Stytch");
+  const r = await SeqAuth.callbackPage(auth, "?stytch_token_type=oauth&token=dt");
+  eq([r.ok, r.to], [true, "/activate?code=ABCD-EFGH"], "back to /activate");
+  w.signedIn = true;
+  eq((await SeqAuth.activateDecide(auth, "ABCD-EFGH", "confirm")).screen, "approved", "the device code is approved");
+  const bad = world({ cfg: DCFG, sessionReply: null }); const ab = bad.auth(); await ab.config();
+  bad.jwt = "bad";
+  const rr = await SeqAuth.callbackPage(ab, "?stytch_token_type=oauth&token=dt");
+  ok(!rr.ok && /expired/.test(rr.error), "the server's refusal is shown");
 });
 
 // ---- /?after=: the main page returns the player to where they came from
