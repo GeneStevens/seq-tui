@@ -124,6 +124,12 @@
       return stytch().oauth.google.start({ login_redirect_url: url, signup_redirect_url: url });
     }
 
+    async function discord(returnTo) {
+      rememberReturn(returnTo);
+      const url = await callbackURL();
+      return stytch().oauth.discord.start({ login_redirect_url: url, signup_redirect_url: url });
+    }
+
     async function emailLink(email, returnTo) {
       rememberReturn(returnTo);
       const url = await callbackURL();
@@ -159,7 +165,7 @@
       } catch (e) {
         const err = new Error(type === "magic_links"
           ? "That sign-in link did not work: it may have expired, been used already, or been opened on a different device than you asked for it on. Go back and use a code instead."
-          : "Google sign-in did not finish: " + plain(e));
+          : "Sign-in did not finish: " + plain(e));
         err.hintCode = type === "magic_links";
         throw err;
       }
@@ -195,7 +201,7 @@
       return json("/auth/device/approve", { session: jwt, user_code: userCode, confirm: how === "confirm", deny: how === "deny" });
     }
 
-    return { config, saved, exchange, signOut, google, emailLink, emailCode, verifyCode, completeCallback, stytchJWT, link, device, takeReturn, callbackURL };
+    return { config, saved, exchange, signOut, google, emailLink, emailCode, verifyCode, discord, completeCallback, stytchJWT, link, device, takeReturn, callbackURL };
   }
 
   // createFlow is the sign-in panel's state machine: act(name, data) does what the
@@ -203,15 +209,16 @@
   // {screen, error?, …}: choose, busy, sent (a link on its way), code (waiting for
   // the digits), newaccount (offer to link) or done.
   function createFlow(auth, cfg, hooks) {
-    const flow = { view: { screen: "choose", google: !!cfg.google, emailOtp: cfg.email_otp !== false }, email: "", methodId: "" };
+    const flow = { view: { screen: "choose", google: !!cfg.google, discord: !!cfg.discord, emailOtp: cfg.email_otp !== false }, email: "", methodId: "" };
     const set = (v) => { flow.view = v; if (flow.onView) flow.onView(v); };
-    const choose = (error) => set({ screen: "choose", google: !!cfg.google, emailOtp: cfg.email_otp !== false, email: flow.email, error });
+    const choose = (error) => set({ screen: "choose", google: !!cfg.google, discord: !!cfg.discord, emailOtp: cfg.email_otp !== false, email: flow.email, error });
     const finish = (s) => {
       if (s.created && !s.hasCharacters && hooks.offerLink) set({ screen: "newaccount", account: s.account, session: s });
       else { set({ screen: "done", account: s.account }); hooks.onSignedIn(s); }
     };
     const steps = {
       async google() { set({ screen: "busy", text: "Opening Google…" }); await auth.google(hooks.returnTo); },
+      async discord() { set({ screen: "busy", text: "Opening Discord…" }); await auth.discord(hooks.returnTo); },
       async link({ email }) {
         flow.email = email.trim();
         if (!flow.email.includes("@")) return choose("Enter your email address.");
