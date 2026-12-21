@@ -71,11 +71,11 @@ make web-smoke    # builds the wasm and runs it under Node: first screen at 80x2
 
 Serve `web/dist` on the same origin as seqd (a Caddy proxy for `/seq/v1`, no server change), open the page and paste a session token; `docs/browser.md` has a sample Caddyfile, local development with an mkcert certificate, and what the page does. Not in the browser build: duo mode and session logs. Bubble Tea v2.1.0 has no js build, so `third_party/bubbletea` is a copy with one added file (`tty_js.go`); `docs/upstream-bubbletea-js.md` has the patch and the text for an upstream pull request.
 
-## Play on play.spielengine.com
+## Play on seq.spielengine.com
 
-The M11 playtest server is at **https://play.spielengine.com/**. Both clients need an invite code (it starts `seq_inv_`): ask Gene for one, and keep it private. It is read from the environment, never from a flag.
+The M11 playtest server is at **https://seq.spielengine.com/**. Both clients need an invite code (it starts `seq_inv_`): ask Gene for one, and keep it private. It is read from the environment, never from a flag.
 
-**In the browser** (nothing to install): open the link and choose **Sign in with Google**, or enter your email and choose **Email me a sign-in link** (open the link on the same device; **Use a code instead** sends a code to type in). The first time you get a new account; after that the page remembers you and shows **Welcome back** with one **Play** button (and **Sign out**). The game then asks which character to play. If you already have a SEQ account from an invite code, the first sign-in offers **Already have a SEQ account? Link it**: enter the old invite code (or a session token) once and your characters come with you. **Other ways to sign in** (under the sign-in) keeps the old field for a pasted invite code or session token. The page connects back to the host it came from (`wss://play.spielengine.com/seq/v1`, from `location`; there is no host in the page), so it works the same behind any TLS-terminating proxy that serves seqd with `-web-dir`.
+**In the browser** (nothing to install): open the link and choose **Sign in with Google**, or enter your email and choose **Email me a sign-in link** (open the link on the same device; **Use a code instead** sends a code to type in). The first time you get a new account; after that the page remembers you and shows **Welcome back** with one **Play** button (and **Sign out**). The game then asks which character to play. If you already have a SEQ account from an invite code, the first sign-in offers **Already have a SEQ account? Link it**: enter the old invite code (or a session token) once and your characters come with you. **Other ways to sign in** (under the sign-in) keeps the old field for a pasted invite code or session token. The page connects back to the host it came from (`wss://seq.spielengine.com/seq/v1`, from `location`; there is no host in the page), so it works the same behind any TLS-terminating proxy that serves seqd with `-web-dir`.
 
 **In a terminal on a Mac**, either way:
 
@@ -85,14 +85,14 @@ The M11 playtest server is at **https://play.spielengine.com/**. Both clients ne
 Then sign in once, through the browser:
 
 ```
-./seq-tui login -url wss://play.spielengine.com/seq/v1
+./seq-tui login -url wss://seq.spielengine.com/seq/v1
 ```
 
-It prints a code like `BCDF-GHJK` and an address, tries to open your browser on it, and waits. On the page (**/activate**) sign in if you are not already, check that the account named there is yours and the code matches, and choose **Approve**. The terminal notices by itself and saves the sign-in in `~/.config/seq/play.spielengine.com.session` (a file only you can read; `$XDG_CONFIG_HOME/seq` if set). From then on a plain run needs nothing else, and lands on the character picker:
+It prints a code like `BCDF-GHJK` and an address, tries to open your browser on it, and waits. On the page (**/activate**) sign in if you are not already, check that the account named there is yours and the code matches, and choose **Approve**. The terminal notices by itself and saves the sign-in in `~/.config/seq/seq.spielengine.com.session` (a file only you can read; `$XDG_CONFIG_HOME/seq` if set). From then on a plain run needs nothing else, and lands on the character picker:
 
 ```
-./seq-tui -url wss://play.spielengine.com/seq/v1
-./seq-tui logout -url wss://play.spielengine.com/seq/v1     # forget the saved sign-in
+./seq-tui -url wss://seq.spielengine.com/seq/v1
+./seq-tui logout -url wss://seq.spielengine.com/seq/v1     # forget the saved sign-in
 ```
 
 If the saved sign-in has run out (it lasts 90 days) or is refused, the program says so and runs the login again. `SEQ_SESSION_TOKEN=<an invite code or session token>` still overrides all of this, for development and tests; an invite code works that way too (`-new` makes a character).
@@ -105,7 +105,7 @@ The server has a normal public certificate, which the program checks against the
 
 ```
 make release-mac VERSION=v0.1.0
-gh release create v0.1.0 dist/release/*.tar.gz dist/release/SHA256SUMS --repo GeneStevens/seq-tui --title "seq-tui v0.1.0 for Mac" --notes "Unsigned Mac build for the play.spielengine.com playtest. First launch: xattr -d com.apple.quarantine ./seq-tui"
+gh release create v0.1.0 dist/release/*.tar.gz dist/release/SHA256SUMS --repo GeneStevens/seq-tui --title "seq-tui v0.1.0 for Mac" --notes "Unsigned Mac build for the seq.spielengine.com playtest. First launch: xattr -d com.apple.quarantine ./seq-tui"
 ```
 
 ## Playing together (M9, D58)

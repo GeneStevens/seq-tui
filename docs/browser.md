@@ -89,10 +89,11 @@ stubs), `signin-ui.js` (the panel) and Stytch's headless JavaScript SDK.
   browser shows it:
   - `http://localhost:8480/auth/callback` (`make play-web`);
   - `https://localhost:8443/auth/callback` (the dev Caddy setup);
-  - `https://play.spielengine.com/auth/callback` (live).
+  - `https://seq.spielengine.com/auth/callback` (live);
+  - `https://play.spielengine.com/auth/callback` (until the transition ends, see below).
 
-  Add the same three origins as authorized domains (*Frontend SDK*): `http://localhost:8480`,
-  `https://localhost:8443` and `https://play.spielengine.com`. Enable Google OAuth and the
+  Add the same origins as authorized domains (*Frontend SDK*): `http://localhost:8480`,
+  `https://localhost:8443`, `https://seq.spielengine.com` and (during the transition) `https://play.spielengine.com`. Enable Google OAuth and the
   Email OTP and Email magic link products, and **leave PKCE off for email magic links**
   (it is a project setting: "PKCE required for Email Magic Links"), so that a link works
   without the browser having kept a secret. A link that still does not work (used,
@@ -321,15 +322,17 @@ the SGR mouse report; the question is whether the terminal sends it.
 Where Option-click does not arrive, click the thing (or the ground) and press **W**:
 it walks to what was clicked, else the target, else the spot clicked.
 
-## Playing on play.spielengine.com
+## Playing on seq.spielengine.com
 
-In the browser: open https://play.spielengine.com/, sign in with Google or an
+In the browser: open https://seq.spielengine.com/, sign in with Google or an
 emailed link (or code), and play; the next visit shows Welcome back and one Play
-button. In a terminal: `seq-tui login -url wss://play.spielengine.com/seq/v1`
+button. In a terminal: `seq-tui login -url wss://seq.spielengine.com/seq/v1`
 prints a code and opens `/activate`; approve it there and the terminal saves the
-sign-in (`~/.config/seq/play.spielengine.com.session`, mode 0600) and later runs
+sign-in (`~/.config/seq/seq.spielengine.com.session`, mode 0600) and later runs
 need no login. `seq-tui logout` forgets it. The README has the steps.
+
+Transition: the game moved from play.spielengine.com to seq.spielengine.com on 2026-12-21; play.spielengine.com keeps the live connection and API until 2027-02-19, then redirects everything.
 
 ## Served by seqd behind a TLS proxy (M11)
 
-`seqd -web-dir <web/dist> -plain-http` serves this page and `/seq/v1` from one address, with a proxy (HAProxy on play.spielengine.com) ending TLS in front of it. The page takes its server from `location`: `wss://` when the page came over https, `ws://` over http, and the host it came from, so no host name is built in. `?url=` still points a development page at another server.
+`seqd -web-dir <web/dist> -plain-http` serves this page and `/seq/v1` from one address, with a proxy (HAProxy on seq.spielengine.com) ending TLS in front of it. The page takes its server from `location`: `wss://` when the page came over https, `ws://` over http, and the host it came from, so no host name is built in. `?url=` still points a development page at another server.

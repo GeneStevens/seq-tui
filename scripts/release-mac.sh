@@ -2,7 +2,7 @@
 # release-mac.sh builds seq-tui for macOS (Apple silicon and Intel) and packs one
 # .tar.gz per architecture in dist/release, with a README line inside and a
 # SHA256SUMS file beside them. It publishes nothing: README.md ("Play on
-# play.spielengine.com") gives the `gh release create` command to run by hand.
+# seq.spielengine.com") gives the `gh release create` command to run by hand.
 #
 #   scripts/release-mac.sh [VERSION]     (default: the short commit)
 set -eu
@@ -21,7 +21,7 @@ for arch in arm64 amd64; do
 	cat >"$stage/README.txt" <<TXT
 seq-tui $version for macOS ($arch).
 First launch: the binary is not signed. Run  xattr -d com.apple.quarantine ./seq-tui  once (or right-click it in Finder, choose Open).
-Play:  SEQ_SESSION_TOKEN=<your invite code> ./seq-tui -url wss://play.spielengine.com/seq/v1 -new
+Play:  SEQ_SESSION_TOKEN=<your invite code> ./seq-tui -url wss://seq.spielengine.com/seq/v1 -new
 TXT
 	tar -C "$out" -czf "$out/$name.tar.gz" "$name"
 	rm -rf "$stage"

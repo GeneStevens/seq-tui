@@ -45,7 +45,7 @@ type Grant struct {
 
 // DeviceLogin runs the device flow against one server.
 type DeviceLogin struct {
-	Base string       // the server's origin, https://play.spielengine.com
+	Base string       // the server's origin, https://seq.spielengine.com
 	HTTP *http.Client // nil: a client with a short timeout
 	// Wait sleeps between polls (nil: a real sleep that the context cuts short).
 	Wait func(ctx context.Context, d time.Duration) error
