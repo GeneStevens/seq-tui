@@ -46,10 +46,16 @@ func (c *Closing) Left(now time.Time) time.Duration {
 // Replacing is the answer to a dry-run open (instance_current): the instance the
 // player holds a place in ("" for none) and what opening or joining another
 // would do to it, "close" or "leave".
+//
+// CopyCharges and NextChargeMs are the account's charges for an instance of its
+// own (D279.5): how many it holds (at most CopyChargesMax) and when the next is
+// earned (milliseconds since the Unix epoch, 0 when it holds them all).
 type Replacing struct {
-	Instance string
-	Name     string
-	Replace  string
+	Instance     string
+	Name         string
+	Replace      string
+	CopyCharges  int64
+	NextChargeMs int64
 }
 
 // ReplaceLine is the one line that says what doing (as "Opening this" or
@@ -196,7 +202,7 @@ func (m *Model) applyInstanceEvent(e *pb.Event) {
 		m.Closing = &Closing{Space: o.GetInstance(), Name: o.GetName(), Seconds: o.GetSeconds()}
 	case *pb.Event_InstanceCurrent:
 		o := b.InstanceCurrent
-		m.Replacing, m.replacingN = &Replacing{Instance: o.GetInstance(), Name: o.GetName(), Replace: o.GetReplace()}, m.replacingN+1
+		m.Replacing, m.replacingN = &Replacing{Instance: o.GetInstance(), Name: o.GetName(), Replace: o.GetReplace(), CopyCharges: o.GetCopyCharges(), NextChargeMs: o.GetNextChargeMs()}, m.replacingN+1
 	case *pb.Event_RoundStarted:
 		o := b.RoundStarted
 		var prev *Round

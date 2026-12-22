@@ -9,7 +9,7 @@
 │                       p @                        ││ Duo Turns                │
 │                                                  ││ turn-based | inside      │
 │                                                  │└──────────────────────────┘
-│                       M                          │┌─ Round 2, 6 s left ──────┐
+│                        M                         │┌─ Round 2, 6 s left ──────┐
 │                                                  ││ 0 of 2 submitted         │
 │                                                  ││ [ ] you  [ ] bram        │
 │                                                  ││ Plan: empty, not sent    │

@@ -1,9 +1,9 @@
 ┌─ Social: Who ────────────────────────────────────────────────────────────────┐
 │  Chat  [Who]  Friends    Tab switches, Esc closes, / types                   │
 │                                                                              │
+│ Who (0) · 3 in Testgrounds                                                   │
 │  Name             Class       Lv  Zone   (90-99)                             │
 │ nobody matches                                                               │
-│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

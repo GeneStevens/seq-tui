@@ -117,6 +117,7 @@ func TestAnInstanceDeathWakesAtItsEntrance(t *testing.T) {
 	w.Fixture("instance_death.jsonl")
 	w.Place("ann", "aria", gateX, gateY)
 	p := w.Login("ann", "aria")
+	p.EndArrivalSafety()
 	openPreset(t, p, "solo-trial", true)
 	w.Advance(time.Second)
 	p.Press("e")

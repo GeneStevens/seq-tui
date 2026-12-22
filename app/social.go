@@ -431,10 +431,14 @@ func (a *App) socialSend(ctx context.Context, act Action) resultMsg {
 		if r, no := refused("who", res, err); no {
 			return r
 		}
-		entries := list.GetEntries()
+		entries, count, counted := list.GetEntries(), list.GetZoneCount(), zone
+		if counted == "" { // the server counts the asker's own zone
+			a.sess.View(func(m *model.Model) { counted = m.Map.GetName() })
+		}
 		return resultMsg{after: func(a *App) {
 			a.openSocial(screen.TabWho)
 			a.soc.Who, a.soc.WhoAsked, a.soc.WhoFilter = entries, true, arg
+			a.soc.WhoZone, a.soc.WhoCount, a.soc.WhoZoneAsked = counted, count, zone != ""
 		}}
 	case "friends":
 		_, res, err := a.sess.Friends(ctx, "list", "")

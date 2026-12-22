@@ -47,6 +47,12 @@ type SocialUI struct {
 	Who              []*pb.WhoEntry
 	WhoAsked         bool
 	WhoFilter        string
+	// WhoZone is the zone the answer counted (the query's, else the asker's
+	// own) and WhoCount the server's count of it (WhoList.zone_count).
+	WhoZone  string
+	WhoCount uint32
+	// WhoZoneAsked: the query named the zone, so a count of 0 is said too.
+	WhoZoneAsked bool
 }
 
 // NextTab moves to the next tab.
@@ -278,6 +284,10 @@ func whoRows(m *model.Model, ui *SocialUI, w, h int, st Styler) []string {
 	empty := "press R to ask who is online"
 	if ui.WhoAsked {
 		empty = "nobody matches"
+		if h >= 3 {
+			title := st.Bold(fit(" "+model.WhoTitle(len(ui.Who), ui.WhoCount, ui.WhoZone, ui.WhoZoneAsked), w))
+			return append([]string{title}, tableRows(head, lines, ui.Sel, w, h-1, empty, st)...)
+		}
 	}
 	return tableRows(head, lines, ui.Sel, w, h, empty, st)
 }

@@ -365,10 +365,20 @@ func attackMark(m *model.Model, target string) string {
 }
 
 func nearbyLines(m *model.Model, w, h int, st Styler) []string {
-	rows := make([]string, 0, h)
 	if m.Self.Pos == nil {
-		return pad(rows, w, h)
+		return pad(nil, w, h)
 	}
+	// The others in view the server does not send (D279.4) are counted on the
+	// panel's last row.
+	if crowd := model.CrowdLine(m.Crowd); crowd != "" && h >= 2 {
+		return append(nearbyListed(m, w, h-1, st), fit(" "+crowd, w))
+	}
+	return nearbyListed(m, w, h, st)
+}
+
+// nearbyListed is the Nearby panel's list of what the server sent.
+func nearbyListed(m *model.Model, w, h int, st Styler) []string {
+	rows := make([]string, 0, h)
 	list := nearbyList(m)
 	for i, n := range list {
 		if len(rows) == h {

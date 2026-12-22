@@ -144,6 +144,7 @@ func TestDieReleaseRespawn(t *testing.T) {
 	w.Fixture("release.jsonl")
 	w.Place("ann", "aria", 20000, 50000)
 	p := w.Login("ann", "aria")
+	p.EndArrivalSafety()
 	w.Advance(30 * time.Second)
 	p.Model(func(m *model.Model) {
 		if !m.Self.Dead || m.Self.Released {
@@ -174,6 +175,7 @@ func TestDoorAcrossAndBack(t *testing.T) {
 	w.Fixture("door.jsonl")
 	w.Place("ann", "aria", 194000, 10000)
 	p := w.Login("ann", "aria")
+	p.EndArrivalSafety()
 	p.Golden("door_before")
 	p.Press("e")
 	p.Eventually("the other zone", func(m *model.Model) bool {
@@ -378,7 +380,9 @@ func TestDuoGatheringRound(t *testing.T) {
 	w.Place("ann", "aria", gateX, gateY)
 	w.Place("ann", "bram", gateX, gateY)
 	a := w.Login("ann", "aria")
+	a.EndArrivalSafety()
 	b := w.Login("ann", "bram")
+	b.EndArrivalSafety()
 	openPreset(t, a, "duo-turns", true)
 	w.Advance(time.Second)
 	for _, p := range []*scenario.Player{a, b} {

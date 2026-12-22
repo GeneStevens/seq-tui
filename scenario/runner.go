@@ -497,6 +497,32 @@ func (p *Player) start() {
 	p.Sync()
 }
 
+// EndArrivalSafety acts as a player does once in the world, so the character's
+// arrival safety (seq's D280.8: no mob attacks or draws aggro on a character
+// that has just arrived, until it moves or acts) is over and a scenario's mobs
+// behave as they did before it: a scenario whose mob must attack a character
+// that has just logged in calls it. The act is a move to where the character
+// stands: the server counts it as an action, and it goes nowhere. In turn-based
+// play a move is no intent of its own, so nothing is sent.
+func (p *Player) EndArrivalSafety() {
+	p.w.T.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	var at *pb.Pos
+	p.Model(func(m *model.Model) {
+		if !m.TurnBased() && !m.Self.Dead {
+			at = m.Self.Pos
+		}
+	})
+	if at == nil {
+		return
+	}
+	if _, err := p.Sess.Move(ctx, at.GetX(), at.GetY()); err != nil {
+		p.w.T.Fatalf("%s: ending the arrival safety: %v", p.Character, err)
+	}
+	p.Sync()
+}
+
 // stop ends the program and the session.
 func (p *Player) stop() {
 	if p.prog == nil {

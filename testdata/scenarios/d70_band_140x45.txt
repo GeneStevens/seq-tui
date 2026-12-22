@@ -1,27 +1,27 @@
-┌─ Thornwick Downs, at 251,270 m, north up ──────────────────────────────────────────────────────┐┌─ You: in combat ───────────────────────┐
+┌─ Thornwick Downs, at 251,270 m, north up ──────────────────────────────────────────────────────┐┌─ You ──────────────────────────────────┐
 │≈≈≈                                                   """""""""""""""""""""""""""""""           ││ hale  Lv 8 Warrior           | 0 crowns│
 │≈≈≈                             c                    """""""""""""""""""""""""""""""""          ││ HP 249/249 ########################### │
 │≈≈≈                                                  """""""""""""""""""""""""""""""""          ││ MP 40/68 #################------------ │
 │≈≈≈                                                m """"""""""""""""""""""""""""""""""         ││ XP ------------------------ 258 to Lv 9│
-│≈≈≈≈                                                   """""""""""""""""""""""""""""""""        ││ Atk ON Ret ON | Goblin Scrapper        │
-│≈≈≈≈                                                       """""""""""""""""""""#########^      ││ Attacked by Goblin Scrapper            │
-│≈≈≈≈                                                          """"m"""""""""""  #########^     c│└────────────────────────────────────────┘
-│≈≈≈≈                                                              """"          #########^      │┌─ Target ───────────────────────────────┐
-│≈≈≈≈                                                                                            ││ M Goblin Scrapper  Lv 5                │
-│≈≈≈≈≈                                                                                           ││ HP 160/160 ##################### 6m W  │
-│≈≈≈≈≈                                                                                           ││ easy, fighting you                     │
-│≈≈≈≈≈                                       M   @                                         c     ││ Wears: a cudgel                        │
-│≈≈≈≈                                            #####                                           │└────────────────────────────────────────┘
+│≈≈≈≈                                                   """""""""""""""""""""""""""""""""        ││ Atk off Ret ON | Goblin Scrapper       │
+│≈≈≈≈                                                       """""""""""""""""""""#########^      │└────────────────────────────────────────┘
+│≈≈≈≈                                                          """"m"""""""""""  #########^     c│┌─ Target ───────────────────────────────┐
+│≈≈≈≈                                                              """"          #########^      ││ M Goblin Scrapper  Lv 5                │
+│≈≈≈≈                                                                                            ││ HP 160/160 ##################### 6m W  │
+│≈≈≈≈≈                                                                                           ││ easy, not in a fight                   │
+│≈≈≈≈≈                                                                                           ││ Wears: a cudgel                        │
+│≈≈≈≈≈                                       M   @                                         c     │└────────────────────────────────────────┘
 │≈≈≈≈                                            #####                                           │┌─ Nearby ───────────────────────────────┐
 │≈≈≈≈                                            #####                                           ││ ! Wulfric Dunn <Sergean… 125m SW [new] │
-│≈≈≈≈                                                                                            ││ M Goblin Scra… → you 6m W 160/160 easy │
+│≈≈≈≈                                            #####                                           ││ M Goblin Scrapper    6m W 160/160 easy │
 │≈≈≈≈                                                                                            ││ m Goblin Scrapper   25m N 160/160 easy │
 │≈≈≈≈                                                                                            ││ m Goblin Scrapper  32m NE 160/160 easy │
 │≈≈≈≈                                                                                            ││ m Goblin Scrapper  33m SE 160/160 easy │
-│≈≈≈                                                            m c                              ││ ; Goblin Lookout   41m SW scout marker │
-│≈≈≈                                                                                             ││ ; Highlow          104m N scout marker │
+│≈≈≈≈                                                                                            ││ ; Goblin Lookout   41m SW scout marker │
+│≈≈≈                                                            m c                              ││ ; Highlow          104m N scout marker │
 │≈≈≈                                                                                             ││ ; Millrace Ford   107m SW scout marker │
-│≈≈≈                                                                                             ││ +29 more                               │
+│≈≈≈                                                                                             ││ ; Brigands' Road … 111m W scout marker │
+│≈≈≈                                                                                             ││ +28 more                               │
 └────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 1 Taunt ready                      2 Bash range                      3 -                               4 -                               │
@@ -32,14 +32,14 @@
 │   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and characters may be reset. Thanks for playing early, and tell us │
 │                what you find. (/feedback sends it to us.)                                                                                │
 │   16:04:03.2 You target Goblin Scrapper                                                                                                  │
-│   16:04:03.2 Goblin Scrapper targeted hale                                                                                               │
-│   16:04:03.2 You begin fighting Goblin Scrapper                                                                                          │
-│   16:04:03.2 You start attacking Goblin Scrapper                                                                                         │
-│   16:04:03.2 Goblin Scrapper (level 5, easy) is attacking you                                                                            │
-│   16:04:03.2 You are in combat with Goblin Scrapper                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────────────────────────────────────────────────────────────────┘
- Too far: 6 m. Option-click the target to close in · F: stop attacking                                                                      
+ F: attack · Tab: next target                                                                                                               
  ONLINE | Thornwick Downs | heard N.Ns ago | target ok                                                                        ? help  q quit

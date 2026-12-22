@@ -15,9 +15,9 @@
 │                                                  ││ +17 more                 │
 └──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 You start attacking Plain Scuttler                              │
-│   16:04:03.2 Plain Scuttler (level 1, even) is attacking you                 │
-│   16:04:03.2 You are in combat with Plain Scuttler                           │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
+│   16:04:03.2 entered Outskirts                                               │
 │   16:04:03.2 entered Testgrounds                                             │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
  E: go through the Line East to the Outskirts                                   

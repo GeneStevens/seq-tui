@@ -50,6 +50,7 @@ func attackedIn(t *testing.T, name string, keys []string, shows string, leave in
 	w := scenario.New(t, testserver.Options{Zones: []string{testserver.Testgrounds}, Accounts: one("ann", "aria"), Zone: scuttlerBy(23500, 57000)})
 	w.Place("ann", "aria", 11500, 57500)
 	p := w.Login("ann", "aria")
+	p.EndArrivalSafety()
 	p.Press(keys...)
 	if s := p.Screen(140, 45); !strings.Contains(s, shows) {
 		t.Fatalf("%s: the screen is not open:\n%s", name, s)
@@ -120,6 +121,7 @@ func TestARefusalIsShownInThePanel(t *testing.T) {
 	w := scenario.New(t, testserver.Options{Zones: []string{testserver.Testgrounds}, Accounts: one("ann", "aria"), Zone: scuttlerBy(23500, 57000)})
 	w.Place("ann", "aria", 11500, 57500)
 	p := w.Login("ann", "aria")
+	p.EndArrivalSafety()
 	p.Press("n", "enter")
 	waitForAttack(t, w, p)
 	p.Press("enter") // buy

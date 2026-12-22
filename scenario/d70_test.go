@@ -43,6 +43,7 @@ func heavy(cs *core.CharacterSave) {
 func TestAMobInViewShowsItsDifficultyBand(t *testing.T) {
 	w, p, id := d70Hero(t, 8, "goblin-scrappers-a", 6000, nil)
 	_ = w
+	p.EndArrivalSafety()
 	p.Model(func(m *model.Model) {
 		e := m.Entities[id]
 		if e == nil || e.GetCon() != core.Con(int(e.GetLevel()), 8) || e.GetCon() == "" {
