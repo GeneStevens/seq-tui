@@ -96,7 +96,13 @@ func charLines(m *model.Model, v View, w, h int, st Styler) []string {
 	if !gear {
 		price = sellWords(m, inst)
 	}
+	ask := sb.Discard
+	if sb.Tab != TabBags {
+		ask = nil
+	}
 	switch {
+	case ask != nil:
+		rows = append(rows, discardLines(m, ask, w, st)...)
 	case sb.Tab == TabStats:
 		rows = append(rows, pad(nil, w, detailRows)...)
 	case inst == "" && sb.Tab == TabGear:
@@ -105,16 +111,43 @@ func charLines(m *model.Model, v View, w, h int, st Styler) []string {
 	default:
 		rows = append(rows, itemDetail(m, inst, w, price)...)
 	}
-	switch sb.Tab {
-	case TabGear:
+	switch {
+	case ask != nil:
+		rows = append(rows, help(" {Enter} or {Y} discards · {Esc} or {N} keeps it", w, st))
+		rows = append(rows, fit("", w))
+		return pad(rows[:min(len(rows), h)], w, h)
+	case sb.Tab == TabGear:
 		rows = append(rows, help(" {Tab} next tab · {Up} / {Down} choose · {Enter} takes it off · out of combat only", w, st))
-	case TabBags:
+	case sb.Tab == TabBags:
 		rows = append(rows, help(" {Tab} next tab · {Up} / {Down} choose · {Enter} wears it · {U} uses it · {H} heals", w, st))
 	default:
 		rows = append(rows, help(" {Tab} next tab · {Up} / {Down} scroll", w, st))
 	}
-	rows = append(rows, help(" {Esc} or {C} closes · {N} traders · {T} trade", w, st))
+	last := " {Esc} or {C} closes · {N} traders · {T} trade"
+	if sb.Tab == TabBags && inst != "" && m.Discardable(inst) {
+		last += "  ·  {X} discards it…" // the server's mark alone, apart from Enter and U (D284.5)
+	}
+	rows = append(rows, help(last, w, st))
 	return pad(rows[:min(len(rows), h)], w, h)
+}
+
+// discardLines are the discard question in the item card's place (D284.5):
+// "Discard Worn Dirk? It will be gone.", and for a stack the count chosen.
+func discardLines(m *model.Model, q *DiscardAsk, w int, st Styler) []string {
+	name := m.ItemName(q.Inst)
+	text := fmt.Sprintf(" Discard %s? It will be gone.", name)
+	count := ""
+	if q.Max > 1 {
+		if q.Count > 1 {
+			text = fmt.Sprintf(" Discard %s? They will be gone.", model.CountedName(name, q.Count))
+		}
+		count = fmt.Sprintf(" How many [%d] of %d   {Up} / {Down} or digits choose fewer", q.Count, q.Max)
+	}
+	rows := []string{st.Bold(fit(text, w))}
+	if count != "" {
+		rows = append(rows, help(count, w, st))
+	}
+	return pad(rows, w, detailRows)
 }
 
 // bankWords is the bank's fill: "3", or "3 of 20" once the server says the size.

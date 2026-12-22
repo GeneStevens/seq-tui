@@ -91,6 +91,8 @@ func TestEconomyRewardsInTheLog(t *testing.T) {
 		{&pb.Reward{Kind: "equip", Item: "worn-cap"}, "you took off Worn Cap"},
 		{&pb.Reward{Kind: "bank", Item: "worn-cap", Detail: "deposit"}, "you put Worn Cap in the bank"},
 		{&pb.Reward{Kind: "bank", Item: "worn-cap", Detail: "withdraw"}, "you took Worn Cap out of the bank"},
+		{&pb.Reward{Kind: "discard", Item: "worn-cap", Detail: "1"}, "You discard Worn Cap."},
+		{&pb.Reward{Kind: "discard", Item: "worn-cap", Detail: "3"}, "You discard 3 Worn Caps."},
 	} {
 		tc.r.Recipient = "me"
 		event(m, 100, &pb.Event{Body: &pb.Event_Reward{Reward: tc.r}})

@@ -49,6 +49,9 @@ func (a *App) economy(ctx context.Context, act Action) (what, id string, err err
 	case UseItem:
 		what = "use " + act.Note
 		id, err = s.UseItem(ctx, act.ID)
+	case DiscardItem:
+		what = "discard " + act.Note
+		id, err = s.Discard(ctx, act.ID, act.Count)
 	case BankExpand:
 		what = "buy bank slots"
 		id, err = s.BankExpand(ctx, act.NPC, act.Count)
@@ -98,6 +101,9 @@ func step(cur int, k string, n int) int {
 // arrows move the cursor, and Enter takes off the gear under it or wears the item.
 func (a *App) charKey(k string, m *model.Model) Action {
 	sb := &a.mouse.charTab
+	if sb.Discard != nil {
+		return discardAskKey(k, sb, m) // the question comes before every other key
+	}
 	switch {
 	case k == "esc" || k == "c" || k == "q":
 		a.char = false
@@ -109,6 +115,8 @@ func (a *App) charKey(k string, m *model.Model) Action {
 		return Action{Kind: OpenTrade}
 	case k == "u":
 		return a.useKey(m)
+	case k == "x":
+		return a.discardKey(m)
 	case k == "l" || k == "L":
 		return a.linkKey(m)
 	case k == "H":
@@ -177,6 +185,67 @@ func (a *App) useKey(m *model.Model) Action {
 		return Action{Note: why}
 	}
 	return Action{Kind: UseItem, ID: inst, Note: m.ItemName(inst)}
+}
+
+// discardKey asks whether to throw away the bag item under the cursor
+// (D284.5). Only an item the server marks discardable is asked about: the client
+// works out no rule of its own. It never discards: the question does, on a yes.
+func (a *App) discardKey(m *model.Model) Action {
+	sb := &a.mouse.charTab
+	if sb.Tab != screen.TabBags {
+		return Action{Note: "X discards a worthless item under the cursor on the Bags tab"}
+	}
+	stacks := m.Stacks(m.Self.Inventory)
+	if len(stacks) == 0 {
+		return Action{Note: "you carry nothing to discard"}
+	}
+	sk := stacks[min(max(sb.Cur[screen.TabBags], 0), len(stacks)-1)]
+	if !m.Discardable(sk.Inst) {
+		return Action{Note: m.ItemName(sk.Inst) + " can't be discarded: only a worthless item can"}
+	}
+	sb.Discard = &screen.DiscardAsk{Inst: sk.Inst, Max: sk.Count, Count: sk.Count}
+	return Action{}
+}
+
+// discardAskKey answers the discard question: Enter or Y discards the count
+// chosen, Esc, N or Q keeps the item, the arrows and digits choose how many of a
+// stack. Other keys leave the question open.
+func discardAskKey(k string, sb *screen.Sidebar, m *model.Model) Action {
+	q := sb.Discard
+	switch {
+	case k == "ctrl+c":
+		return Action{Kind: Quit}
+	case k == "esc" || k == "n" || k == "q":
+		sb.Discard = nil
+		return Action{Note: "kept " + m.ItemName(q.Inst)}
+	case enter(k) || k == "y":
+		sb.Discard = nil
+		have := 0 // the stack as it is now: it may have changed while asked
+		for _, sk := range m.Stacks(m.Self.Inventory) {
+			if sk.Inst == q.Inst {
+				have = sk.Count
+			}
+		}
+		if have == 0 || !m.Discardable(q.Inst) {
+			return Action{Note: m.ItemName(q.Inst) + " is no longer in your bags to discard"}
+		}
+		n := max(min(q.Count, have), 1)
+		return Action{Kind: DiscardItem, ID: q.Inst, Count: n, Note: model.CountedName(m.ItemName(q.Inst), n)}
+	case up(k) || k == "right" || k == "+" || k == "=":
+		q.Count, q.Typed = min(q.Count+1, q.Max), false
+	case down(k) || k == "left" || k == "-":
+		q.Count, q.Typed = max(q.Count-1, 1), false
+	case k == "backspace":
+		n := q.Count / 10 // emptied, the box takes the next digit afresh
+		q.Count, q.Typed = max(n, 1), n > 0
+	case len(k) == 1 && k[0] >= '0' && k[0] <= '9':
+		n := int(k[0] - '0')
+		if q.Typed {
+			n += q.Count * 10
+		}
+		q.Count, q.Typed = max(min(n, q.Max), 1), true
+	}
+	return Action{}
 }
 
 // tradersKey handles a key on the traders' screen: the list, then a window.
