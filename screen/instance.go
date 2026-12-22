@@ -94,8 +94,17 @@ func perilWords(p *pb.InstancePreset) string {
 func menuLines(m *model.Model, v View, w, h int, st Styler) []string {
 	var rows []string
 	add := func(s string) { rows = append(rows, fit(s, w)) }
-	add(" A private instance of this zone for your group; then press E at its door.")
-	add("")
+	copySel := v.Menu.Sel < len(m.Presets) && m.Presets[v.Menu.Sel].GetKind() == model.CopyKind
+	if copySel {
+		add(" " + model.CopyHelp)
+	} else {
+		add(" A private instance of this zone for your group; then press E at its door.")
+	}
+	if m.CopyPreset() != nil { // what an instance of your own leaves out (D279.5)
+		add(" " + model.CopyShared)
+	} else {
+		add("")
+	}
 	if len(m.Presets) == 0 {
 		add(" This zone offers no instances (or its map has not arrived).")
 	}
@@ -115,6 +124,9 @@ func menuLines(m *model.Model, v View, w, h int, st Styler) []string {
 			rules += "; " + sl
 		}
 		rules += perilWords(p)
+		if p.GetKind() == model.CopyKind {
+			detail, rules = copyRows(m, v)
+		}
 		if i == v.Menu.Sel {
 			rows = append(rows, st.Reverse(fit(head, w)), st.Reverse(fit(detail, w)), st.Reverse(fit(rules, w)))
 		} else {
@@ -131,6 +143,8 @@ func menuLines(m *model.Model, v View, w, h int, st Styler) []string {
 		add("")
 	}
 	switch {
+	case v.Menu.Confirm != "" && copySel:
+		rows = append(rows, st.Bold(fit(" "+v.Menu.Confirm+" Enter opens it, Esc cancels.", w)))
 	case v.Menu.Confirm != "":
 		rows = append(rows, st.Bold(fit(" "+v.Menu.Confirm+": Enter to go on, Esc to keep it", w)))
 	case v.Menu.Asking:
@@ -141,6 +155,26 @@ func menuLines(m *model.Model, v View, w, h int, st Styler) []string {
 	add(" Up / Down or the number choose; Enter opens it; Esc closes the menu.")
 	add(placeKeys(m))
 	return rows[:h]
+}
+
+// copyRows are the two rows under an instance of your own's name (D279.5): the
+// charges, or that the one held sleeps; then who comes in free, or how to go
+// back to the sleeping one.
+func copyRows(m *model.Model, v View) (string, string) {
+	if m.CopyAsleepHere() {
+		return "      " + model.CopyAsleep, "      R walks you back to its door; E there goes in."
+	}
+	charges := m.Replacing.ChargeLine(v.Now)
+	if charges == "" {
+		charges = "Asking the server for your charges…"
+	}
+	var party []string
+	for _, id := range m.GroupIDs() {
+		if g := m.Group[id]; g != nil && g.Entity.GetName() != "" {
+			party = append(party, g.Entity.GetName())
+		}
+	}
+	return "      " + charges, "      " + model.FreeWords(party)
 }
 
 // placeKeys says the keys of the instance you hold a place in: Leave, and for

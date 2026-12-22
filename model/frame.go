@@ -27,6 +27,9 @@ func (m *Model) applyFrame(f *pb.TickFrame) {
 	if s := f.GetSnapshot(); s != nil {
 		m.applySnapshot(s)
 	}
+	if f.Crowd != nil {
+		m.Crowd = f.GetCrowd()
+	}
 	bag := false
 	for _, d := range f.GetDeltas() {
 		m.applyDelta(d)

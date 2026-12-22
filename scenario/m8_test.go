@@ -89,6 +89,7 @@ func TestDirectYourSecondCharacter(t *testing.T) {
 	w.Srv.Give("hale", levelUp(5, nil))
 	w.Srv.Give("bram", levelUpAs("cleric", 5, nil))
 	p := w.LoginWithDuo("ann", "hale", "bram")
+	p.EndArrivalSafety()
 
 	// Out of play, there is nobody to direct.
 	p.Press("x")

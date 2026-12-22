@@ -535,6 +535,12 @@ func (a *App) do(act Action) (tea.Model, tea.Cmd) {
 		a.view.Verbose = !a.view.Verbose
 	case OpenMenu:
 		a.menu = &screen.Menu{}
+		offers := false
+		a.sess.View(func(m *model.Model) { offers = m.CopyPreset() != nil })
+		if offers { // the charges are the server's to say (D279.5)
+			a.inflight++
+			return a, a.send(Action{Kind: AskCharges})
+		}
 	case OpenSlots:
 		a.slots = &screen.Slots{}
 	case OpenInventory:
@@ -697,10 +703,15 @@ func (a *App) menuKey(k string, m *model.Model) Action {
 			return Action{Note: "only your group's leader can close the instance"}
 		}
 		return Action{Note: "you hold no place in an instance"}
+	case "r":
+		return a.returnToCopy(m)
 	case "enter", "space", " ":
+		copySel := a.menu.Sel < n && m.Presets[a.menu.Sel].GetKind() == model.CopyKind
 		switch {
 		case a.menu.Sel >= n:
 			return Action{Note: "this zone offers no instances"}
+		case copySel && a.menu.Confirm == "" && !a.menu.Asking && m.Replacing != nil && m.Replacing.CopyCharges <= 0:
+			return Action{Note: m.Replacing.ChargeLine(a.now())} // nothing to spend: it opens nothing
 		case a.menu.Confirm != "": // the line was read: open it
 			id := m.Presets[a.menu.Sel].GetId()
 			a.menu = nil
@@ -787,6 +798,9 @@ func (a *App) send(act Action) tea.Cmd {
 		case Stop:
 			what = "stop"
 			id, err = a.sess.Stop(ctx)
+		case AskCharges:
+			a.askReplace(ctx, "")
+			return resultMsg{quiet: true} // the menu shows the charges the answer carries
 		case AskReplace:
 			// A dry run first: when the player holds an instance, the menu says what
 			// opening this would do to it, and Enter then opens it. With none, it opens.
@@ -1074,7 +1088,15 @@ func (a *App) askOpen(ctx context.Context, act Action) (resultMsg, bool) {
 	if bad != "" {
 		return resultMsg{note: bad, bad: true, after: stop}, true
 	}
+	own := false
+	a.sess.View(func(m *model.Model) { own = m.Preset(act.ID).GetKind() == model.CopyKind })
 	line := rep.ReplaceLine("Opening this")
+	if own { // an instance of your own always asks first (D279.5)
+		if rep.CopyCharges <= 0 {
+			return resultMsg{note: rep.ChargeLine(a.now()), after: stop}, true
+		}
+		line = rep.CopyConfirm()
+	}
 	if line == "" {
 		return resultMsg{}, false
 	}
@@ -1083,6 +1105,22 @@ func (a *App) askOpen(ctx context.Context, act Action) (resultMsg, bool) {
 			a.menu.Asking, a.menu.Confirm = false, line
 		}
 	}}, true
+}
+
+// returnToCopy walks the character to the door of its sleeping instance of its
+// own (D279.5); E there goes back in.
+func (a *App) returnToCopy(m *model.Model) Action {
+	if !m.CopyAsleepHere() {
+		return Action{Note: "you hold no instance of your own here to go back to"}
+	}
+	door := m.CopyPreset().GetEntrance()
+	for _, d := range m.Map.GetDoors() {
+		if d.GetId() == door && d.GetPos() != nil {
+			a.menu = nil
+			return Action{Kind: Move, X: d.GetPos().GetX(), Y: d.GetPos().GetY(), Note: "walk to " + d.GetName()}
+		}
+	}
+	return Action{Note: "its door is not on this zone's map"}
 }
 
 // stopAsking ends the menu's wait for the ask numbered n.

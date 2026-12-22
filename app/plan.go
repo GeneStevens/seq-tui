@@ -41,6 +41,7 @@ const (
 	PlanSubmit // send the plan
 	OpenInstance
 	AskReplace    // ask what opening the preset ID (Note "open") would replace; Count numbers the ask
+	AskCharges    // ask the account's charges for an instance of its own (a dry run; the menu shows them)
 	LeaveInstance // give up the place in the instance
 	CloseInstance // close the instance for everyone (leader)
 	UseAbility    // use the ability in Slot (1 to 8); ID is a target, "" the current one

@@ -1,24 +1,24 @@
-┌─ Thornwick Downs, at 251,270 m, north up ────────┐┌─ You: in combat ─────────┐
+┌─ Thornwick Downs, at 251,270 m, north up ────────┐┌─ You ────────────────────┐
 │"" ≈≈≈≈           c        """""""""""""          ││ hale  Lv 8 Warrior  | 0cr│
 │""  ≈≈≈≈                  m"""""""""""""          ││ HP 249/249 ############# │
 │""  ≈≈≈≈                     """m""""####  c      ││ MP 40/68 ########------- │
 │c"" ≈≈≈≈                                          ││ XP ---------- 258 to Lv 9│
-│""" ≈≈≈≈               M @               c        ││ Atk ON Ret ON | Goblin S…│
-│""" ≈≈≈≈                ###                       ││ Attacked by Goblin Scrap…│
-│""  ≈≈≈≈                                          │└──────────────────────────┘
-│    ≈≈≈≈                      mc                  │                            
-│    ≈≈≈≈                                          │                            
-└──────────────────────────────────────────────────┘                            
+│""" ≈≈≈≈               M @               c        ││ Atk off Ret ON | Goblin …│
+│""" ≈≈≈≈                ###                       │└──────────────────────────┘
+│""  ≈≈≈≈                                          │┌─ Target ─────────────────┐
+│    ≈≈≈≈                      mc                  ││ M Goblin Scrapper  Lv 5  │
+│    ≈≈≈≈                                          ││ HP 160/160 ####### 6m W  │
+└──────────────────────────────────────────────────┘└──────────────────────────┘
 ┌─ Abilities (keys 1-8, B sets the slots) ─────────────────────────────────────┐
 │ 1 Taunt ready       2 Bash range       3 -                4 -                │
 │ 5 -                 6 -                7 -                8 -                │
 │ You: none   |   Goblin Scrapper: none                                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ┌─ [Events: short · v: all]  Chat  Party ──────────────────────────────────────┐
-│   16:04:03.2 You begin fighting Goblin Scrapper                              │
-│   16:04:03.2 You start attacking Goblin Scrapper                             │
-│   16:04:03.2 Goblin Scrapper (level 5, easy) is attacking you                │
-│   16:04:03.2 You are in combat with Goblin Scrapper                          │
+│   16:04:03.2 SEQ is in alpha. Things will change and sometimes break, and    │
+│                characters may be reset. Thanks for playing early, and tell us│
+│                what you find. (/feedback sends it to us.)                    │
+│   16:04:03.2 You target Goblin Scrapper                                      │
 └─ wheel · PgUp/PgDn · Home/End: scroll back ──────────────────────────────────┘
- Too far: 6 m. Option-click the target to close in · F: stop attacking          
+ F: attack · Tab: next target                                                   
  ONLINE | Thornwick Downs | heard N.Ns ago | target ok            ? help  q quit

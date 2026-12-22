@@ -321,16 +321,21 @@ func logMode(v View) string {
 	return "short · v: all"
 }
 
+// mapTitle names the zone; inside an instance of your own it says so (D279.5).
 func mapTitle(m *model.Model) string {
+	zone := m.Map.GetName()
+	if zone != "" && m.OwnCopy() {
+		zone += " · " + model.CopyInside
+	}
 	switch {
-	case m.Map != nil && m.Map.GetName() != "" && m.Self.Pos != nil:
-		name := m.Map.GetName()
+	case zone != "" && m.Self.Pos != nil:
+		name := zone
 		if p := m.Self.Place; p != "" {
 			name += " — " + p
 		}
 		return fmt.Sprintf("%s, at %d,%d m, north up", name, m.Self.Pos.GetX()/1000, m.Self.Pos.GetY()/1000)
-	case m.Map != nil && m.Map.GetName() != "":
-		return m.Map.GetName() + ", north up"
+	case zone != "":
+		return zone + ", north up"
 	case m.Space != "":
 		return m.Space
 	}

@@ -17,6 +17,7 @@ var reasons = map[string]string{
 	"not_world_zone":         "an instance can only be opened from a world zone, not from inside another instance",
 	"dead":                   "you are dead",
 	"instance_exists":        "your group already has an instance open",
+	"no_copy_charge":         "you have no charge for an instance of your own",
 	"instance_unavailable":   "the server could not make the instance just now",
 	"not_in_party":           "that instance belongs to another group",
 	"party_full":             "the instance is full",

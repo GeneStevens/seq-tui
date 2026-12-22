@@ -205,6 +205,9 @@ type Model struct {
 	// (D49): its preset, party cap, time mode, difficulty and sleep limit. Nil
 	// in a world zone.
 	Instance *pb.InstanceInfo
+	// Crowd is how many other characters are in view that the server does not
+	// send (D279.4): SelfState.crowd, kept current by TickFrame.crowd.
+	Crowd uint32
 
 	// Status is the character's own optional status (D79): "away", "autopilot"
 	// or "" for none. Refusal is the server's last refusal to open or enter an
@@ -504,6 +507,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 	joining := m.joining
 	m.joining = false
 	m.Space, m.Tick, m.GameTimeMs, m.Instance = s.GetSpace(), s.GetTick(), s.GetGameTimeMs(), s.GetInstance()
+	m.Crowd = self.GetCrowd()
 	if m.Instance != nil {
 		m.Refusal = nil // it went in
 	}

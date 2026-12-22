@@ -128,6 +128,7 @@ func TestDownsGetChasedRoundABuilding(t *testing.T) {
 	})
 	w.Place("ann", "hale", 45000, 263000)
 	p := w.Login("ann", "hale")
+	p.EndArrivalSafety()
 	wolf := func() (id string, x, y int64) {
 		p.Model(func(m *model.Model) {
 			for _, e := range m.EntityIDs() {
