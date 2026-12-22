@@ -524,6 +524,12 @@ func (s *Session) UseItem(ctx context.Context, item string) (string, error) {
 	return s.intent(ctx, "use_item", agentkit.UseItem(item))
 }
 
+// Discard throws away count of an item in the bags (D284.5): the server allows
+// it only for one it marks discardable. Its answer is a reward of kind "discard".
+func (s *Session) Discard(ctx context.Context, item string, count int) (string, error) {
+	return s.intent(ctx, "discard", agentkit.Discard(item, max(count, 1)))
+}
+
 // BankExpand buys the next tier of bank slots at a banker; tier is the one
 // the client means (from 1), which the server checks.
 func (s *Session) BankExpand(ctx context.Context, npc string, tier int) (string, error) {

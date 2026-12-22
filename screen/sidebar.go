@@ -33,6 +33,17 @@ type Sidebar struct {
 	Drawer bool
 	Scroll [Tabs]int
 	Cur    [Tabs]int
+	// Discard is the question the character view's X asks (D284.5), nil when
+	// none is open. It is answered before any other key.
+	Discard *DiscardAsk
+}
+
+// DiscardAsk is a question whether to throw away Count (1 to Max) of the bag
+// item Inst. Typed says the count was typed, so a digit goes on the end of it.
+type DiscardAsk struct {
+	Inst       string
+	Max, Count int
+	Typed      bool
 }
 
 // sidebarOpen says the screen is one a sidebar goes beside: the traders (list,

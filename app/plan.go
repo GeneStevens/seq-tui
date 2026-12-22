@@ -124,6 +124,7 @@ const (
 	ShowItems        // show the details of an item linked in the chat or in what a person said (D206)
 	LinkItem         // link the item ID (named Note) into the chat line, opening it if it is shut (D206)
 	ChangeHair       // the owner's free change of the hair of the character ID to HairStyle and HairColour (SW-056)
+	DiscardItem      // throw away Count of the bag item ID (named Note), asked and answered yes (D284.5)
 )
 
 // Action is a key's meaning, with the choice it needs already made.

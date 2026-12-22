@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	pb "github.com/GeneStevens/seq/protocol/seqv1"
@@ -26,6 +27,34 @@ func Traded(inst string) bool { return strings.HasSuffix(inst, BoundMark) }
 // trade after it), from the catalogue the snapshots brought; nil if the server
 // never described it.
 func (m *Model) Item(inst string) *pb.ItemInfo { return m.Items[ItemID(inst)] }
+
+// Discardable says the server marks the item one its owner may throw away from
+// the bags (D284.5). It is the server's rule: the client works out none.
+func (m *Model) Discardable(inst string) bool { return m.Item(inst).GetDiscardable() }
+
+// CountedName is a name with its count, "3 Empty Snail Shells", or the name
+// alone for one: the web's words for a stack (SWEB-341).
+func CountedName(name string, n int) string {
+	if n <= 1 {
+		return name
+	}
+	low := strings.ToLower(name)
+	vowel := func(b byte) bool { return strings.IndexByte("aeiou", b) >= 0 }
+	l := len(low)
+	switch {
+	case strings.HasSuffix(low, "s") || strings.HasSuffix(low, "x") || strings.HasSuffix(low, "z") || strings.HasSuffix(low, "ch") || strings.HasSuffix(low, "sh"):
+		name += "es"
+	case l >= 2 && low[l-1] == 'y' && !vowel(low[l-2]):
+		name = name[:l-1] + "ies"
+	case strings.HasSuffix(low, "fe"):
+		name = name[:l-2] + "ves"
+	case l >= 2 && low[l-1] == 'f' && low[l-2] != 'f':
+		name = name[:l-1] + "ves"
+	default:
+		name += "s"
+	}
+	return fmt.Sprintf("%d %s", n, name)
+}
 
 // ItemName is the item's name, or its id if it was never described.
 func (m *Model) ItemName(inst string) string {
@@ -174,6 +203,12 @@ func (m *Model) describeEconomy(e *pb.Event) (kind, text, reason string, ok bool
 			return "reward", fmt.Sprintf("%s bought %s for %s from %s", who, item, crowns(w.GetAmount()), npc), "", true
 		case "sell":
 			return "reward", fmt.Sprintf("%s sold %s for %s to %s", who, item, crowns(w.GetAmount()), npc), "", true
+		case "discard": // the web's words (SWEB-341); detail is the number thrown away
+			n, _ := strconv.Atoi(w.GetDetail())
+			if who == "you" {
+				return "reward", fmt.Sprintf("You discard %s.", CountedName(item, n)), "", true
+			}
+			return "reward", fmt.Sprintf("%s discarded %s", who, CountedName(item, n)), "", true
 		case "sell_junk":
 			return "reward", fmt.Sprintf("%s sold %s junk item(s) for %s to %s", who, w.GetDetail(), crowns(w.GetAmount()), npc), "", true
 		case "train":

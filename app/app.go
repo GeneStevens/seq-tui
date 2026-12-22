@@ -523,7 +523,8 @@ func (a *App) do(act Action) (tea.Model, tea.Cmd) {
 	case MoveCursor:
 		a.moveCursor(act.Note)
 	case SelectSide:
-		a.activeSide().Tab = min(max(act.Count, 0), screen.Tabs-1)
+		sb := a.activeSide()
+		sb.Tab, sb.Discard = min(max(act.Count, 0), screen.Tabs-1), nil // a click on a tab drops a discard question
 	case ScrollLog:
 		a.scrollLog(act)
 	case ScrollSide:
@@ -825,7 +826,7 @@ func (a *App) send(act Action) tea.Cmd {
 			what, id, err = a.people(ctx, act)
 		case CompanionSummon, CompanionDismiss, CompanionStance, CompanionRole, CompanionOrder:
 			what, id, err = a.companion(ctx, act)
-		case Equip, Unequip, UseItem, BankExpand, Travel, Buy, Sell, SellJunk, Train, Bind, BankDeposit, BankWithdraw, TradeOpen, TradeAdd, TradeCrowns, TradeRemove, TradeConfirm, TradeCancel:
+		case Equip, Unequip, UseItem, DiscardItem, BankExpand, Travel, Buy, Sell, SellJunk, Train, Bind, BankDeposit, BankWithdraw, TradeOpen, TradeAdd, TradeCrowns, TradeRemove, TradeConfirm, TradeCancel:
 			what, id, err = a.economy(ctx, act)
 		case Logout:
 			if a.duo != nil && a.duo.Active() {
