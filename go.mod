@@ -1,6 +1,6 @@
 module github.com/GeneStevens/seq-tui
 
-go 1.27.2
+go 1.27.5
 
 require (
 	charm.land/bubbletea/v2 v2.1.0
