@@ -88,6 +88,7 @@ func (m *Model) itemTag(inst string) string {
 // noteDescribed keeps the items an event describes (D52): a drop, a reward, the
 // stock and lessons of an NPC that came into view.
 func (m *Model) noteDescribed(e *pb.Event) {
+	m.noteAbilityName(e)
 	switch b := e.GetBody().(type) {
 	case *pb.Event_LootDropped:
 		m.noteItem(b.LootDropped.GetItemInfo())

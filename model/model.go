@@ -239,8 +239,11 @@ type Model struct {
 	// Lessons are the abilities the trainers in view teach, as they described
 	// them (D52): the names and words of abilities the character does not know.
 	Lessons map[string]*pb.AbilityInfo
-	NPCs    []*pb.NpcInfo
-	Trade   *pb.TradeState
+	// abilityNames are the names the server gave abilities in its events
+	// (ability_name): another's, a mob's, which the character's own list lacks.
+	abilityNames map[string]string
+	NPCs         []*pb.NpcInfo
+	Trade        *pb.TradeState
 
 	// Dialogues are what each NPC last said to the character, by NPC id, and
 	// Talks counts them; WorldEvents are the last announcement of each timed
@@ -457,6 +460,8 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 		m.Status = b.Status.GetStatus()
 	case *pb.ServerMessage_Unattended:
 		m.Unattended = b.Unattended
+	case *pb.ServerMessage_CrowdCount:
+		m.Crowd = b.CrowdCount.GetCrowd() // a client without tick frames is told it so (D279.4)
 	case *pb.ServerMessage_Chat, *pb.ServerMessage_ChatSettings, *pb.ServerMessage_Party, *pb.ServerMessage_PartyVitals, *pb.ServerMessage_Notice, *pb.ServerMessage_Who, *pb.ServerMessage_Friends:
 		m.applySocial(msg)
 	case *pb.ServerMessage_Pong:
@@ -629,6 +634,7 @@ func (m *Model) apply(e *pb.Event) {
 	case *pb.Event_EntityAppeared:
 		en := b.EntityAppeared.GetEntity()
 		m.remember(en)
+		m.arrivalEffects(en, e.GetGameTimeMs())
 		switch {
 		case en.GetId() == m.Self.ID:
 		case m.Group[en.GetId()] != nil:

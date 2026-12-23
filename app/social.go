@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -514,36 +515,45 @@ func (a *App) socialSend(ctx context.Context, act Action) resultMsg {
 	return bad("not a command: " + verb)
 }
 
+// lineVerbs is every command word of the command line and the request it
+// makes: the help is held to it by a test, so it names every command the
+// client answers.
+var lineVerbs = map[string]string{
+	"": "say", "say": "say", "s": "say",
+	"p": "party", "pc": "party", "partychat": "party",
+	"party": "party?", // chat with text, the party list without
+	"t":     "tell", "tell": "tell", "w": "tell", "whisper": "tell",
+	"r": "reply", "reply": "reply",
+	"ooc": "ooc", "oocsay": "oocsay",
+	"report": "report", "whois": "whois", "bug": "bug", "feedback": "feedback", "news": "news",
+	"rekindle": "rekindle", "embers": "embers", "boon": "boon", "echo": "echo", "roll": "roll", "set": "set",
+	"handoff": "handoff", "assign": "assign", "assignments": "assignments", "agents": "agents",
+	"mute": "mute", "ignore": "mute", "unmute": "unmute", "unignore": "unmute",
+	"invite": "invite", "inv": "invite",
+	"accept": "accept", "decline": "decline", "kick": "kick", "leave": "leave", "who": "who", "status": "status",
+	"friends": "friends", "friend": "friend", "anon": "anon", "chat": "chat", "help": "help", "quest": "quest",
+	"dismiss": "dismiss", "afk": "afk",
+}
+
 // lineVerb maps a command word to the request it makes, "?" for one it does not
 // know.
 func lineVerb(cmd string) string {
-	switch cmd {
-	case "":
-		return "say"
-	case "say", "s":
-		return "say"
-	case "p", "pc", "partychat":
-		return "party"
-	case "party":
-		return "party?" // chat with text, the party list without
-	case "t", "tell", "w", "whisper":
-		return "tell"
-	case "r", "reply":
-		return "reply"
-	case "ooc":
-		return "ooc"
-	case "oocsay", "report", "whois", "bug", "feedback", "news", "rekindle", "embers", "boon", "echo", "roll", "set", "handoff", "assign", "assignments", "agents":
-		return cmd
-	case "mute", "ignore":
-		return "mute"
-	case "unmute", "unignore":
-		return "unmute"
-	case "invite", "inv":
-		return "invite"
-	case "accept", "decline", "kick", "leave", "who", "status", "friends", "friend", "anon", "chat", "help", "quest", "dismiss", "afk":
-		return cmd
+	if v, ok := lineVerbs[cmd]; ok {
+		return v
 	}
 	return "?"
+}
+
+// LineCommands lists the command words the command line answers, for the help's test.
+func LineCommands() []string {
+	var out []string
+	for c := range lineVerbs {
+		if c != "" {
+			out = append(out, c)
+		}
+	}
+	slices.Sort(out)
+	return out
 }
 
 // firstWord splits off the first word.

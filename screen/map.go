@@ -91,6 +91,8 @@ type cell struct {
 	r rune
 	k cellKind
 	a model.AreaKind // for kGround: which ground
+	// faint: a figure drawn dim, a sneaking character's (D287).
+	faint bool
 }
 
 // scale is the map's projection: how many millimetres a cell spans. A cell is
@@ -163,12 +165,15 @@ func (g *grid) cellOf(p *pb.Pos) (c, r int64) {
 	return roundDiv(p.GetX(), g.sc.col) - g.pcol + int64(g.cw/2), int64(g.ch/2) - (roundDiv(p.GetY(), g.sc.row) - g.prow)
 }
 
-func (g *grid) put(c, r int64, ch rune, k cellKind) {
+func (g *grid) put(c, r int64, ch rune, k cellKind) { g.putFigure(c, r, ch, k, false) }
+
+// putFigure is put for a figure, which is drawn faint while it sneaks (D287).
+func (g *grid) putFigure(c, r int64, ch rune, k cellKind, faint bool) {
 	if c < 0 || r < 0 || c >= int64(g.cw) || r >= int64(g.ch) {
 		return
 	}
 	if cur := &g.cells[r][c]; k >= cur.k {
-		*cur = cell{r: ch, k: k}
+		*cur = cell{r: ch, k: k, faint: faint}
 	}
 }
 
@@ -321,7 +326,7 @@ func mapRows(m *model.Model, v View, cw, ch int, st Styler) []string {
 	paintWorld(g, m, v, false)
 	g.pointToObjective(m)
 	g.pointToDestination(m)
-	g.put(int64(cw/2), int64(ch/2), glyphSelf, kSelf)
+	g.putFigure(int64(cw/2), int64(ch/2), glyphSelf, kSelf, m.Sneaking(m.Self.ID))
 	v.Hits.setGrid(g)
 	paintOverlays(g, m, v)
 	return g.styled(st)
@@ -352,7 +357,7 @@ func zoomed(radius int64, zoom int) int64 {
 func overviewRows(m *model.Model, v View, cw, ch int, st Styler) ([]string, marks) {
 	g := overviewGrid(m, v, cw, ch)
 	c, r := g.cellOf(m.Self.Pos)
-	g.put(c, r, glyphSelf, kSelf)
+	g.putFigure(c, r, glyphSelf, kSelf, m.Sneaking(m.Self.ID))
 	paintPlaces(g, m, v)
 	present := g.marksShown()
 	v.Hits.setGrid(g)
@@ -894,7 +899,7 @@ func paintWorld(g *grid, m *model.Model, v View, overview bool) {
 		if e.GetId() == m.Self.Target {
 			gl, k = upper(gl), kTarget
 		}
-		g.put(c, r, gl, k)
+		g.putFigure(c, r, gl, k, m.Sneaking(e.GetId()))
 	}
 	for _, id := range m.GroupIDs() {
 		put(m.Group[id].Entity)
@@ -913,9 +918,9 @@ func (g *grid) styled(st Styler) []string {
 		b.Reset()
 		cells := g.cells[r]
 		for c := 0; c < len(cells); {
-			k, a := cells[c].k, cells[c].a
+			k, a, faint := cells[c].k, cells[c].a, cells[c].faint
 			end := c + 1
-			for end < len(cells) && cells[end].k == k && (k != kGround || cells[end].a == a) {
+			for end < len(cells) && cells[end].k == k && cells[end].faint == faint && (k != kGround || cells[end].a == a) {
 				end++
 			}
 			if k == kEmpty {
@@ -929,7 +934,11 @@ func (g *grid) styled(st Styler) []string {
 			for ; c < end; c++ {
 				run.WriteRune(cells[c].r)
 			}
-			b.WriteString(cellStyle(k, a, st)(run.String()))
+			style := cellStyle(k, a, st)
+			if faint {
+				style = faintStyle(k, st)
+			}
+			b.WriteString(style(run.String()))
 		}
 		rows[r] = b.String()
 	}
@@ -971,6 +980,20 @@ func cellStyle(k cellKind, area model.AreaKind, st Styler) func(string) string {
 		return func(s string) string { return st.Reverse(st.Bold(s)) }
 	}
 	return ident
+}
+
+// faintStyle is how a figure of kind k is drawn while it sneaks (D287): dim
+// where it would be bold, and dim over its colour.
+func faintStyle(k cellKind, st Styler) func(string) string {
+	switch k {
+	case kSelf, kTarget:
+		return func(s string) string { return st.Reverse(st.Dim(s)) }
+	case kRare:
+		return func(s string) string { return st.Yellow(st.Dim(s)) }
+	}
+	var ground model.AreaKind // a figure is never ground
+	base := cellStyle(k, ground, st)
+	return func(s string) string { return st.Dim(base(s)) }
 }
 
 // groundStyle is the colour of a kind of ground; it only repeats the glyph.

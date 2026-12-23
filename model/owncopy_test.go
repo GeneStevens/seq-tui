@@ -25,6 +25,10 @@ func TestTheCrowdCountAndWhosZoneCount(t *testing.T) {
 			t.Errorf("frame %v: crowd %d, want %d", c.crowd, m.Crowd, c.want)
 		}
 	}
+	// A client without tick frames is told it in a message of its own.
+	if m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_CrowdCount{CrowdCount: &pb.CrowdCount{Crowd: 9}}}); m.Crowd != 9 {
+		t.Errorf("crowd_count: crowd %d", m.Crowd)
+	}
 	for _, c := range []struct {
 		n     int
 		count uint32
