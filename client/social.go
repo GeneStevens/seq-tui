@@ -166,3 +166,14 @@ func (s *Session) Bug(ctx context.Context, text, kind string) (*pb.SocialResult,
 func (s *Session) Feedback(ctx context.Context, text, kind string) (*pb.SocialResult, error) {
 	return s.Social(ctx, func(m *pb.Social) { m.Body = &pb.Social_Feedback{Feedback: &pb.Feedback{Text: text, Client: kind}} })
 }
+
+// ShowCharacter asks the server to send the player named, one in view that the
+// crowd left out (D279.4). A refusal is in the reply (Shown false, or Limited),
+// not an error.
+func (s *Session) ShowCharacter(ctx context.Context, name string) (*pb.ShowCharacterReply, error) {
+	c := s.client()
+	if c == nil {
+		return nil, errors.New("not connected")
+	}
+	return c.ShowCharacter(ctx, name)
+}

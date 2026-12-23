@@ -402,6 +402,11 @@ func (a *App) socialSend(ctx context.Context, act Action) resultMsg {
 			return resultMsg{note: "muted " + name + ": their say, party, tell and ooc lines are hidden from you"}
 		}
 		return resultMsg{note: "unmuted " + name}
+	case "showhere":
+		// Show them here (D279.4): the reply is all the server says, shown or not,
+		// and limited when asked too often; each in its own word.
+		rep, err := a.sess.ShowCharacter(ctx, arg)
+		return showNote(arg, rep, err)
 	case "invite", "kick", "accept", "decline":
 		if name == "" && (verb == "invite" || verb == "kick") {
 			return bad("usage: /" + verb + " NAME")
@@ -730,4 +735,18 @@ func inPlan(m *model.Model, act Action) Action {
 		return Action{Kind: PlanAdd, Step: &step}
 	}
 	return act
+}
+
+// showNote is the status line's answer to Show them here (D279.4): the server
+// says shown, or refuses, limited when asked too often; nothing more.
+func showNote(name string, rep *pb.ShowCharacterReply, err error) resultMsg {
+	switch {
+	case err != nil:
+		return resultMsg{note: name + ": " + err.Error(), bad: true}
+	case rep.GetLimited():
+		return resultMsg{note: name + ": limited", bad: true}
+	case !rep.GetShown():
+		return resultMsg{note: name + ": not shown", bad: true}
+	}
+	return resultMsg{note: name + ": shown"}
 }

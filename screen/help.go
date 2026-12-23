@@ -33,6 +33,7 @@ var Bindings = []Binding{
 	{Keys: []string{"up", "down", "left", "right", "w", "a", "s", "d"}, Show: "Arrows, W A S D", What: "tap for one 3 m step, hold to walk that way and let go to stop (Esc stops an Option-click walk)", Group: "Moving"},
 	{Keys: []string{"e", "enter"}, Show: "E, Enter", What: "Use a door: the nearest (stand at it)", Group: "Moving"},
 	{Keys: []string{"m"}, Show: "M", What: "the large map: Option-click a spot to walk there (arrows and Enter do too)", Group: "Moving"},
+	{Keys: []string{"M"}, Show: "Shift+M", What: "the whole dale, every zone and the way to it", Group: "Moving"},
 	{Keys: []string{"+", "=", "-", "_"}, Show: "+ / -", What: "Zoom (the scroll wheel does too)", Group: "Moving"},
 	{Keys: []string{"W"}, Show: "Shift+W", What: "walk to the mob, person or drop last clicked, else your target, else the last clicked spot", Group: "Moving"},
 	{Keys: []string{"ctrl+a", "X"}, Show: "Ctrl+A, Shift+X", What: "name everything on the map, on or off (Alt does too); Shift+X clears your destination", Group: "Moving"},
@@ -122,6 +123,7 @@ var guidePlaying = []section{
 		{"Esc", "stop a walk begun by an Option-click"},
 		{"E, Enter", "Use a door: the nearest (stand at it)"},
 		{"M", "the large map: Option-click a spot to walk there"},
+		{"Shift+M", "the whole dale, every zone and the way to it"},
 	}, []string{
 		"A terminal that reports key releases (Kitty, Ghostty, WezTerm, recent iTerm2) stops you the moment you let go. Any other steps once on a single press and walks while the key repeats, stopping about a tenth of a second after the repeats stop. Two keys held at once walk a diagonal where your terminal reports them.",
 		"Your own mark runs ahead of the server's word so a key shows at once, and it never walks through a wall; the server settles where you are. The status line says how fast you go on the ground you stand on.",
@@ -156,6 +158,7 @@ func mapPage(m *model.Model, _ View, w int, st Styler) []string {
 		"World events and scouting have their own marks. The scout points (;) are gold, as your own scout marker (%) is. A world event's raiders appear at a purple v and head for a purple ◆. Hover over any of them for its name, or Option-click to walk there; Nearby lists the named ones.",
 		"When your objective is off the map an arrow at the edge points to it, with its name and distance (◄ Gorran 23m); the status line names it too. A guard's directions mark a gold ◉ the same way (Shift+X clears it). Nearby lists what matters to your quest first, tagged [step 2] or [2/3].",
 		"The zone edge is the ░ line: walking ends there. Beside it, a zone line is a door (D).",
+		"A sneaking figure is drawn dim.",
 		"A figure's glyph never changes with its gear. The Target panel says what the target wears (\"Wears: …\"); {Shift+L} opens a card with the full look of the person or mob nearest you, or nearest the large map's cursor. Hovering over a person names their class and level.",
 		"The line under the log changes with what you stand next to: the door, the person, the drop, the mobs in view.",
 	} {

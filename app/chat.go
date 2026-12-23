@@ -197,12 +197,17 @@ func (a *App) nameKey(k string, act *Action) bool {
 
 // personKey handles a key while a character's card is open: its four actions, and
 // Esc. The card holds every other key until it is closed.
-func (a *App) personKey(k string) Action {
+func (a *App) personKey(k string, m *model.Model) Action {
 	switch k {
 	case "esc", "q":
 		return Action{Kind: PersonClose}
 	case "ctrl+c":
 		return Action{Kind: Quit}
+	case screen.ShowKey, strings.ToUpper(screen.ShowKey):
+		if a.chat.card.CanShow(m) {
+			return Action{Kind: PersonDo, Count: screen.ActShow}
+		}
+		return Action{}
 	}
 	for i, key := range screen.CardKeys {
 		if k == key || k == strings.ToUpper(key) {
@@ -244,6 +249,17 @@ func (a *App) personDo(act int) (tea.Model, tea.Cmd) {
 	case screen.ActIgnore:
 		a.inflight++
 		return a, a.send(Action{Kind: SocialDo, ID: "mute", Note: c.Name})
+	case screen.ActShow:
+		// At most one a second, as the server allows: a second is refused here in
+		// the server's word for it, without asking.
+		now := a.now()
+		if now.Sub(a.shownAt) < time.Second {
+			a.view.Notice, a.view.NoticeBad = c.Name+": limited", true
+			return a, nil
+		}
+		a.shownAt = now
+		a.inflight++
+		return a, a.send(Action{Kind: SocialDo, ID: "showhere", Note: c.Name})
 	}
 	return a, nil
 }

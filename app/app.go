@@ -65,6 +65,9 @@ type App struct {
 	focusCmd   bool               // a command went to it since the focus changed
 	draftAlt   Draft              // the other character's plan while its focus is away
 	overview   bool               // the whole-zone map
+	dale       bool               // the large map's page of the whole dale (Shift+M), while overview
+	daleAsked  bool               // the whole dale was asked for this session (it is sent only when asked)
+	shownAt    time.Time          // when a card last asked the server to show someone (at most one a second)
 	line       *screen.Line       // the command line, nil when closed
 	soc        *screen.SocialUI   // the Social screen, nil when closed
 	ses        *screen.SessionsUI // the sessions view, nil when closed
@@ -413,7 +416,7 @@ func (a *App) key(k string) (tea.Model, tea.Cmd) {
 		case a.items != nil:
 			act = a.itemKey(k, m)
 		case a.chat.card != nil:
-			act = a.personKey(k)
+			act = a.personKey(k, m)
 		case a.ses != nil:
 			act = a.sessionsKey(k)
 		case a.picker != nil:
@@ -566,7 +569,15 @@ func (a *App) do(act Action) (tea.Model, tea.Cmd) {
 	case OpenContracts:
 		a.cons = &screen.ContractsUI{}
 	case OpenOverview:
-		a.overview, a.mouse.card = true, ""
+		a.overview, a.dale, a.mouse.card = true, false, ""
+	case OpenDale:
+		a.overview, a.dale, a.mouse.card = true, true, ""
+		if !a.daleAsked {
+			// Sent only when asked, and the same until the zones change: once a session.
+			a.daleAsked = true
+			a.inflight++
+			return a, a.send(Action{Kind: AskDale})
+		}
 	case OpenQuest:
 		a.quest = &screen.QuestUI{}
 	case OpenLine:
@@ -755,6 +766,11 @@ func (a *App) send(act Action) tea.Cmd {
 		switch act.Kind {
 		case SocialDo:
 			return a.socialSend(ctx, act)
+		case AskDale:
+			if err := a.sess.RegionMap(ctx); err != nil {
+				return resultMsg{note: "the whole dale: " + err.Error(), bad: true, after: func(a *App) { a.daleAsked = false }}
+			}
+			return resultMsg{quiet: true}
 		case Move:
 			what = "move"
 			id, err = a.sess.Move(ctx, act.X, act.Y)
@@ -900,6 +916,7 @@ func (a *App) render(w, h int, since time.Duration, st screen.Styler) string {
 	v.Menu, v.Slots, v.Create, v.Picker, v.Now = a.menu, a.slots, a.create, a.picker, a.now()
 	v.Char, v.Traders, v.Trade = a.char, a.traders, a.trade
 	v.Talk, v.Board, v.Contracts, v.Overview, v.Role, v.Dirs, v.Item = a.talk, a.board, a.cons, a.overview, a.role, a.dirs, a.items
+	v.Dale = a.overview && a.dale
 	v.Line, v.Social, v.Sessions, v.Quest = a.line, a.soc, a.ses, a.quest
 	v.Rekindle = a.rekindle
 	a.chatView(&v)
