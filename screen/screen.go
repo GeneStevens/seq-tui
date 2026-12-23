@@ -93,6 +93,9 @@ type View struct {
 	Board     *Board
 	Contracts *ContractsUI
 	Overview  bool
+	// Dale shows the large map's page of the whole dale (Shift+M) in place of
+	// the zone, while Overview.
+	Dale bool
 
 	// Role is the screen for choosing the recruit's role, nil when closed. Duo is
 	// the account's second character on a stance, nil when there is none, and
@@ -234,6 +237,8 @@ func Render(m *model.Model, v View, w, h int, st Styler) string {
 		takeover("Recruit's role", func(w, h int) []string { return roleLines(m, v.Role, w, h, st) })
 	case v.Char:
 		takeover("Your character", func(w, h int) []string { return charLines(m, v, w, h, st) })
+	case v.Overview && v.Dale:
+		takeover(DaleTitle, func(w, h int) []string { return daleLines(m, w, h, st) })
 	case v.Overview && m.Map != nil && m.Self.Pos != nil:
 		takeover("Zone overview", func(w, h int) []string { return overviewLines(m, v, w, h, st) })
 	case v.Menu != nil:

@@ -492,6 +492,11 @@ func createLines(m *model.Model, c *Create, w, h int, st Styler) []string {
 		for _, l := range wrap(cl.GetDescription(), w-2) {
 			add(" " + l)
 		}
+		if gear := startItemsLine(cl); gear != "" {
+			for _, l := range wrap(gear, w-2) {
+				add(" " + l)
+			}
+		}
 		var kit []string
 		for _, a := range cl.GetKit() {
 			kit = append(kit, fmt.Sprintf("%s (%s)", a.GetName(), abilityDetail(a)))
@@ -520,6 +525,68 @@ type Slots struct {
 	Slot int // 0 to 7
 	Pick bool
 	Cur  int // the ability under the cursor while Pick
+}
+
+// startItemsLine is what a new character of the class starts with (D283), in
+// the server's order: "Starts with: Rusty Sword, Padded Vest". "" for a class
+// with none, and from a server that does not say.
+func startItemsLine(cl *pb.ClassInfo) string {
+	var names []string
+	for _, it := range cl.GetStartItems() {
+		if n := strings.TrimSpace(it.GetName()); n != "" {
+			names = append(names, n)
+		}
+	}
+	if len(names) == 0 {
+		return ""
+	}
+	return "Starts with: " + strings.Join(names, ", ")
+}
+
+// effectWords is what an ability does in numbers (SEQ-412), in the signed form
+// "Hits for 12-18, stuns 2 s". An effect this form has no word for is left out;
+// "" when none has one, and from a server that does not say.
+func effectWords(a *pb.AbilityInfo) string {
+	var parts []string
+	for _, e := range a.GetEffects() {
+		switch e.GetKind() {
+		case "damage":
+			if e.GetMax() <= 0 {
+				continue
+			}
+			n := fmt.Sprint(e.GetMax())
+			if e.GetMin() > 0 && e.GetMin() < e.GetMax() {
+				n = fmt.Sprintf("%d-%d", e.GetMin(), e.GetMax())
+			}
+			parts = append(parts, "hits for "+n)
+		case "stun":
+			if e.GetDurationMs() > 0 {
+				parts = append(parts, "stuns "+seconds(e.GetDurationMs()))
+			}
+		}
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	out := strings.Join(parts, ", ")
+	return strings.ToUpper(out[:1]) + out[1:]
+}
+
+// seconds is a span in whole or tenths of seconds: "2 s", "1.5 s".
+func seconds(ms int64) string {
+	if ms%1000 == 0 {
+		return fmt.Sprintf("%d s", ms/1000)
+	}
+	return strings.TrimSuffix(fmt.Sprintf("%.1f", float64(ms)/1000), ".0") + " s"
+}
+
+// slotDetail is an ability's line on the slot screen: its numbers, then what it
+// does in them when the server says.
+func slotDetail(a *pb.AbilityInfo) string {
+	if e := effectWords(a); e != "" {
+		return abilityDetail(a) + "; " + e
+	}
+	return abilityDetail(a)
 }
 
 func abilityDetail(a *pb.AbilityInfo) string {
@@ -558,7 +625,7 @@ func slotScreenLines(m *model.Model, v View, w, h int, st Styler) []string {
 		}
 		text := "(empty)"
 		if a := m.AbilityByID(id); a != nil {
-			text = fmt.Sprintf("%-16s %s", a.GetName(), abilityDetail(a))
+			text = fmt.Sprintf("%-16s %s", a.GetName(), slotDetail(a))
 		}
 		text += planned
 		mark := "  "
@@ -596,7 +663,7 @@ func slotScreenLines(m *model.Model, v View, w, h int, st Styler) []string {
 		if sl.Pick && i == sl.Cur {
 			mark = "> "
 		}
-		line := fit(fmt.Sprintf(" %s%-16s %s  %s", mark, a.GetName(), where, abilityDetail(a)), w)
+		line := fit(fmt.Sprintf(" %s%-16s %s  %s", mark, a.GetName(), where, slotDetail(a)), w)
 		if sl.Pick && i == sl.Cur {
 			line = st.Reverse(line)
 		}

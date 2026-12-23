@@ -77,6 +77,7 @@ const (
 	kMarkGrey // a quest in progress (D76)
 	kMarkGold // something new, or ready to hand in; the board that has it
 	kNextDoor // the next door on the way to the objective
+	kBind     // where the character is bound: blue and bold, over the binder there (never gold, the quest's)
 	kDest     // the character's destination (D203): over the person or place it marks
 	kCharacter
 	kMob
@@ -862,6 +863,10 @@ func paintWorld(g *grid, m *model.Model, v View, overview bool) {
 		c, r := g.cellOf(n.GetPos())
 		g.putQuestMark(m, n, c, r)
 	}
+	if p := m.Self.BindPos; p != nil && m.Self.BindZone != "" && m.Self.BindZone == m.Map.GetName() {
+		c, r := g.cellOf(p)
+		g.put(c, r, glyphBinder, kBind)
+	}
 	if d := m.DestinationWaypoint(); d.GetPos() != nil {
 		c, r := g.cellOf(d.GetPos())
 		g.put(c, r, glyphDest, kDest)
@@ -966,6 +971,9 @@ func cellStyle(k cellKind, area model.AreaKind, st Styler) func(string) string {
 		return st.Dim
 	case kDoor:
 		return st.Cyan
+	case kBind:
+		// Bold, so it is told from the binder's own H without colour too.
+		return func(s string) string { return st.Blue(st.Bold(s)) }
 	case kMarkGold, kNextDoor, kPointer, kRare, kDest:
 		return func(s string) string { return st.Yellow(st.Bold(s)) }
 	case kQuestMob, kPlan:

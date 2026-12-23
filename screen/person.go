@@ -55,6 +55,35 @@ var CardKeys = [CardActions]string{"t", "i", "n", "r"}
 
 var cardActLabels = [CardActions]string{"Tell", "Invite", "Ignore", "Report"}
 
+// ActShow is the card's fifth action, on a line of its own and only when CanShow
+// offers it: ask the server to send a player the crowd left out (D279.4).
+const ActShow = CardActions
+
+// ShowKey is ActShow's key.
+const ShowKey = "s"
+
+const showLabel = "Show them here (the crowd left them out)"
+
+// CanShow says the card offers ActShow: the player is online in the zone you
+// are in (the whois says so) and not on your map, so the crowd left them out.
+func (c *CharCard) CanShow(m *model.Model) bool {
+	if c == nil || c.State != CardFound || !c.Online || c.Zone == "" || c.Kind == model.KindNPC || m.Map == nil ||
+		!strings.EqualFold(c.Zone, m.Map.GetName()) || model.Key(c.Name) == model.Key(m.Self.Name) {
+		return false
+	}
+	for _, e := range m.Entities {
+		if model.Key(e.GetName()) == model.Key(c.Name) {
+			return false
+		}
+	}
+	for _, g := range m.Group {
+		if g.Entity != nil && model.Key(g.Entity.GetName()) == model.Key(c.Name) {
+			return false
+		}
+	}
+	return true
+}
+
 // Acts says the card has actions: the character is known, or being asked about.
 func (c *CharCard) Acts() bool { return c.State == CardAsking || c.State == CardFound }
 
@@ -124,10 +153,13 @@ func actionsRow() (markup string, cols [CardActions]int) {
 }
 
 // personHeight is how many rows the card takes, its frame included.
-func personHeight(c *CharCard) int {
+func personHeight(c *CharCard, m *model.Model) int {
 	n := len(c.Info()) + 2 // a blank and the hint, or the actions
 	if c.Acts() {
 		n += 2
+	}
+	if c.CanShow(m) {
+		n++
 	}
 	return n + 2
 }
@@ -141,7 +173,7 @@ func withPerson(mp []string, m *model.Model, v View, w, top int, st Styler) []st
 	if c == nil {
 		return mp
 	}
-	h := personHeight(c)
+	h := personHeight(c, m)
 	if h > len(mp)-2 {
 		return mp
 	}
@@ -162,6 +194,12 @@ func withPerson(mp []string, m *model.Model, v View, w, top int, st Styler) []st
 			y := top + 1 + len(inner) - 1
 			for i, col := range cols {
 				v.Hits.CardActs = append(v.Hits.CardActs, Tab{Rect{1 + col, y, width(cardActLabels[i]) + 2, 1}, i})
+			}
+		}
+		if c.CanShow(m) {
+			inner = append(inner, keyed(" {"+strings.ToUpper(ShowKey)+"} "+showLabel, w-2, ident, st))
+			if v.Hits != nil {
+				v.Hits.CardActs = append(v.Hits.CardActs, Tab{Rect{2, top + len(inner), width(showLabel) + 2, 1}, ActShow})
 			}
 		}
 		inner = append(inner, fit("", w-2))

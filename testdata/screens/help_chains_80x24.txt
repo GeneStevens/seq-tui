@@ -1,6 +1,7 @@
 ┌─ Help: The map and its legend ───────────────────────────────────────────────┐
 │ Legend                                                                       │
 │   You       @ you  % scout marker  + plan end  ◄ objective  ◉ destination    │
+│             H where you are bound                                            │
 │   People    p player  T trainer  $ vendor  B banker  H binder  g guard       │
 │             Q quest person  & board  D door  “ said, for 4 s                 │
 │             » chat names you                                                 │
@@ -17,7 +18,6 @@
 │   board that has something to take or hand in is gold. Mobs that count for a │
 │   contract you hold are gold, and the next door on your way is a gold D.     │
 │   Shape says it as well as colour.                                           │
-│   World events and scouting have their own marks. The scout points (;) are   │
 │ Page 2 of 10  Up, Down scroll  ? next page  Left, Right turn  Esc closes     │
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 115/120 | Target: Shell Rat 12/20                                           

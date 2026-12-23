@@ -374,9 +374,9 @@ func TestTheCardsKeys(t *testing.T) {
 		{"q", screen.CardFound, PersonClose, 0, true},
 		{"w", screen.CardFound, None, 0, false}, // the card holds the movement keys
 	} {
-		a, _, _ := chatApp()
+		a, m, _ := chatApp()
 		a.chat.card = &screen.CharCard{Name: "Mira", State: c.state}
-		got := a.personKey(c.key)
+		got := a.personKey(c.key, m)
 		if got.Kind != c.want || (c.pressed && got.Count != c.count) {
 			t.Errorf("%q in state %d: %+v, want kind %d count %d", c.key, c.state, got, c.want, c.count)
 		}

@@ -1,8 +1,8 @@
 ┌─ Ability slots ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ Keys 1-8 use the slots in play. Up / Down or 1-8 choose; Enter picks an ability.                                                         │
 │ Backspace empties a slot, Esc closes. Slots change out of combat only.                                                                   │
-│ > 1  Flame Dart       1.0 s cast, 6 mana, range 25m, enemy                                                                               │
-│   2  Frost Bolt       2.0 s cast, 12 mana, range 25m, enemy                                                                              │
+│ > 1  Flame Dart       1.0 s cast, 6 mana, range 25m, enemy; Hits for 9-13                                                                │
+│   2  Frost Bolt       2.0 s cast, 12 mana, range 25m, enemy; Hits for 11-15                                                              │
 │   3  Root             1.5 s cast, 10 mana, range 25m, enemy                                                                              │
 │   4  (empty)                                                                                                                             │
 │   5  (empty)                                                                                                                             │
@@ -11,8 +11,8 @@
 │   8  (empty)                                                                                                                             │
 │                                                                                                                                          │
 │ Choose the ability for slot 1: Up / Down, Enter sets it, Esc goes back.                                                                  │
-│   Flame Dart       key 1  1.0 s cast, 6 mana, range 25m, enemy                                                                           │
-│   Frost Bolt       key 2  2.0 s cast, 12 mana, range 25m, enemy                                                                          │
+│   Flame Dart       key 1  1.0 s cast, 6 mana, range 25m, enemy; Hits for 9-13                                                            │
+│   Frost Bolt       key 2  2.0 s cast, 12 mana, range 25m, enemy; Hits for 11-15                                                          │
 │ > Root             key 3  1.5 s cast, 10 mana, range 25m, enemy                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

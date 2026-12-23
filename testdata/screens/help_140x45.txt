@@ -4,6 +4,7 @@
 │   Esc               stop a walk begun by an Option-click                                                                                 │
 │   E, Enter          Use a door: the nearest (stand at it)                                                                                │
 │   M                 the large map: Option-click a spot to walk there                                                                     │
+│   Shift+M           the whole dale, every zone and the way to it                                                                         │
 │                                                                                                                                          │
 │   A terminal that reports key releases (Kitty, Ghostty, WezTerm, recent iTerm2) stops you the moment you let go. Any other steps once on │
 │   a single press and walks while the key repeats, stopping about a tenth of a second after the repeats stop. Two keys held at once walk  │
@@ -32,7 +33,6 @@
 │ When something is refused                                                                                                                │
 │   The server's reason shows in red with a ! in Events, and the status line goes red with it until your next key. Pressing E at a shut    │
 │   door still asks the server; the reason is its answer.                                                                                  │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

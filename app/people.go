@@ -187,9 +187,21 @@ func (a *App) contractsKey(k string, m *model.Model) Action {
 
 // overviewKey handles a key on the zone overview.
 func (a *App) overviewKey(k string, m *model.Model) Action {
+	if a.dale { // the whole dale's page: a page to read, closed as the large map is
+		switch k {
+		case "ctrl+c":
+			return Action{Kind: Quit}
+		case "esc", "m", "M", "q":
+			a.overview, a.dale = false, false
+			a.mouse.cursor = nil
+		}
+		return Action{}
+	}
 	switch k {
 	case "ctrl+c":
 		return Action{Kind: Quit}
+	case "M":
+		return Action{Kind: OpenDale}
 	case "esc", "m", "q":
 		a.overview = false
 		a.mouse.cursor = nil

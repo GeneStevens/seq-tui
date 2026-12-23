@@ -99,12 +99,15 @@ type Self struct {
 	Facts    map[string]*pb.ItemFact
 	BagSlots int64
 	// Quest is the quest chain the character is on (D62), nil when none.
-	Quest         *pb.QuestInfo
-	Contracts     []*pb.ContractInfo // the contracts held, with their progress (SEQ-044)
-	Companion     *pb.CompanionState // the house companion (SEQ-049); nil before the quest is begun
-	Equipped      []string
-	Bank          []string
-	BindZone      string
+	Quest     *pb.QuestInfo
+	Contracts []*pb.ContractInfo // the contracts held, with their progress (SEQ-044)
+	Companion *pb.CompanionState // the house companion (SEQ-049); nil before the quest is begun
+	Equipped  []string
+	Bank      []string
+	BindZone  string
+	// BindPos is where in BindZone the character is bound: the spot of the binder
+	// it bound at. nil before it binds, and from a server that does not say.
+	BindPos       *pb.Pos
 	InventorySize int64
 	// BankSize is the bank's slots, the bought ones included; BankTiers how many
 	// tiers of extra slots were bought (SEQ-192).
@@ -179,6 +182,9 @@ type Model struct {
 	Drops      map[string]*pb.LootDropState
 	Encounters map[string]*pb.EncounterState
 	Map        *pb.ZoneMap // nil until it arrives, which is after the snapshot (D40)
+	// Region is the whole dale (SEQ-522): every world zone the server runs, the
+	// zone lines between them. nil until asked for and answered.
+	Region *pb.RegionMap
 	// Doors is what the server says of each door of Map: usable or not, and why
 	// not in its plain words (SEQ-092), by door id. A door it has said nothing
 	// of is taken as usable.
@@ -464,6 +470,8 @@ func (m *Model) Apply(msg *pb.ServerMessage) {
 		m.Crowd = b.CrowdCount.GetCrowd() // a client without tick frames is told it so (D279.4)
 	case *pb.ServerMessage_Chat, *pb.ServerMessage_ChatSettings, *pb.ServerMessage_Party, *pb.ServerMessage_PartyVitals, *pb.ServerMessage_Notice, *pb.ServerMessage_Who, *pb.ServerMessage_Friends:
 		m.applySocial(msg)
+	case *pb.ServerMessage_RegionMap:
+		m.Region = b.RegionMap // asked for by Shift+M (SEQ-522)
 	case *pb.ServerMessage_Pong:
 		// nothing to show
 	}
@@ -527,7 +535,7 @@ func (m *Model) applySnapshot(s *pb.Snapshot) {
 		Stats: self.GetStats(), Inventory: slices.Clone(self.GetInventory()),
 		Ground: self.GetGround(), SpeedPct: self.GetSpeedPct(), EffectiveSpeedMmS: self.GetEffectiveSpeedMmS(),
 		Crowns: self.GetCrowns(), Equipped: slices.Clone(self.GetEquipped()), Bank: slices.Clone(self.GetBank()),
-		BindZone: self.GetBindZone(), InventorySize: self.GetInventorySize(), Contracts: slices.Clone(self.GetContracts()), Companion: cloneCompanion(self.GetCompanion()),
+		BindZone: self.GetBindZone(), BindPos: clonePosOrNil(self.GetBindPos()), InventorySize: self.GetInventorySize(), Contracts: slices.Clone(self.GetContracts()), Companion: cloneCompanion(self.GetCompanion()),
 		Owed: slices.Clone(self.GetOwed()), Quest: self.GetQuest(),
 		InCombat: self.GetInCombat(), Attackers: slices.Clone(self.GetAttackers()), Place: self.GetPlace(), Hints: slices.Clone(self.GetHints()),
 		Sheet: self.GetSheet(), Facts: factsByItem(self.GetFacts()), BagSlots: self.GetBagSlots(),
@@ -893,6 +901,14 @@ func sortedKeys[V any](mp map[string]V) []string {
 }
 
 func clonePos(p *pb.Pos) *pb.Pos { return &pb.Pos{X: p.GetX(), Y: p.GetY(), Z: p.GetZ()} }
+
+// clonePosOrNil is clonePos for a place that may be unset: nil stays nil.
+func clonePosOrNil(p *pb.Pos) *pb.Pos {
+	if p == nil {
+		return nil
+	}
+	return clonePos(p)
+}
 
 func cloneEntity(e *pb.EntityState) *pb.EntityState {
 	return &pb.EntityState{Id: e.GetId(), Kind: e.GetKind(), Name: e.GetName(), Pos: clonePos(e.GetPos()),

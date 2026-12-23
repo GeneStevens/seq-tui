@@ -84,6 +84,8 @@ func (f *fake) say(b any) {
 		m = &pb.ServerMessage{Body: &pb.ServerMessage_Error{Error: v}}
 	case *pb.Pong:
 		m = &pb.ServerMessage{Body: &pb.ServerMessage_Pong{Pong: v}}
+	case *pb.RegionMap:
+		m = &pb.ServerMessage{Body: &pb.ServerMessage_RegionMap{RegionMap: v}}
 	}
 	b2, _ := proto.Marshal(m)
 	_ = f.conn.Write(context.Background(), websocket.MessageBinary, b2)
@@ -169,6 +171,43 @@ func untilClosed(s *client.Session) {
 
 func newSession(srv *server, rec *record.Writer) *client.Session {
 	return client.NewSession(client.Config{URL: srv.url, TLS: &tls.Config{InsecureSkipVerify: true}, Credential: "seq_st_human", Character: "me-1", Session: "sess", Record: rec})
+}
+
+// The whole dale is asked for on a short connection of its own (the toolkit
+// has no call for it): hello with the credential and no character, the one
+// question, and the answer folded into the model. The play connection is not
+// touched, and the side connection's welcome is not taken for a new connection.
+func TestTheWholeDaleIsAskedForOnASideConnection(t *testing.T) {
+	srv := newServer(t)
+	s := newSession(srv, nil)
+	play := login(t, srv, s)
+	var before int
+	s.View(func(m *model.Model) { before = m.Connections })
+	go func() {
+		f := srv.accept(t)
+		if h := f.next(t).GetHello(); h.GetCredential() != "seq_st_human" || h.GetProtocolVersion() != client.ProtocolVersion || h.GetClient() != "seq-tui" {
+			t.Errorf("hello %v", h)
+		}
+		f.say(&pb.Welcome{ProtocolVersion: client.ProtocolVersion})
+		req := f.next(t).GetRegionMap()
+		if req == nil {
+			t.Error("no region_map asked")
+		}
+		f.say(&pb.RegionMap{RequestId: req.GetRequestId(), Zones: []*pb.RegionZone{{Id: "town", Map: &pb.ZoneMap{Name: "Thornwick"}}}})
+	}()
+	if err := s.RegionMap(ctx(t)); err != nil {
+		t.Fatal(err)
+	}
+	s.View(func(m *model.Model) {
+		if len(m.Region.GetZones()) != 1 || m.Connections != before {
+			t.Errorf("region %v, connections %d (was %d)", m.Region, m.Connections, before)
+		}
+	})
+	select {
+	case m := <-play.in:
+		t.Errorf("the play connection was sent %v", m)
+	default:
+	}
 }
 
 func TestLoginAndEveryIntent(t *testing.T) {

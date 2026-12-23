@@ -5,6 +5,7 @@
 │   Esc               stop a walk begun by an Option-click                     │
 │   E, Enter          Use a door: the nearest (stand at it)                    │
 │   M                 the large map: Option-click a spot to walk there         │
+│   Shift+M           the whole dale, every zone and the way to it             │
 │                                                                              │
 │   A terminal that reports key releases (Kitty, Ghostty, WezTerm, recent      │
 │   iTerm2) stops you the moment you let go. Any other steps once on a single  │
@@ -17,7 +18,6 @@
 │   A door (D) leads to the next zone or to an instance. A zone line (the east │
 │   gate, say) takes you across; E at the far side brings you back. A door     │
 │   that cannot be used says why in the line under the log, and Nearby marks   │
-│   it (shut).                                                                 │
 │ Page 1 of 10  Up, Down scroll  ? next page  Left, Right turn  Esc closes     │
 └──────────────────────────────────────────────────────────────────────────────┘
  HP 130/130 | Target: none                                                      

@@ -72,6 +72,8 @@ const (
 	OpenBoard       // the contract board of the NPC NPC (Count 1: on the held contracts)
 	OpenContracts   // the Contracts screen
 	OpenOverview    // the whole-zone map
+	OpenDale        // the large map's page of the whole dale (Shift+M), asked for the first time
+	AskDale         // ask the server for the whole dale
 	ContractAccept  // take the contract ID from the board NPC
 	ContractTurnIn  // hand the contract ID in at the board NPC
 	ContractAbandon // give the contract ID up
@@ -209,6 +211,8 @@ func Plan(key string, m *model.Model) Action {
 		return Action{Kind: OpenContracts}
 	case "m":
 		return Action{Kind: OpenOverview}
+	case "M":
+		return Action{Kind: OpenDale}
 	case "W":
 		return Action{Kind: WalkTo}
 	case "H":
