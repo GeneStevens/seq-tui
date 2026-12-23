@@ -179,6 +179,13 @@ func TestEffectsOnYouAndOnYourTarget(t *testing.T) {
 	if len(m.EffectsOn("mob")) != 0 {
 		t.Errorf("effects on a dead mob: %+v", m.EffectsOn("mob"))
 	}
+	// Another's ability, which the character's own list lacks, by the name the
+	// server gives it in the event (ability_name), in the log and on its effects.
+	name := "Sneak"
+	at(m, 4200, &pb.Event_AbilityUsed{AbilityUsed: &pb.AbilityUsed{Actor: "rhys", Target: "rhys", Ability: "sneak", AbilityName: &name}})
+	if got := m.Log[len(m.Log)-1].Text; !strings.HasSuffix(got, "used Sneak") || m.AbilityName("sneak") != "Sneak" {
+		t.Errorf("another's ability: %q, named %q", got, m.AbilityName("sneak"))
+	}
 }
 
 func TestSlotSetUpdatesTheBar(t *testing.T) {

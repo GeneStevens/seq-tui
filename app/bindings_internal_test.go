@@ -1,6 +1,7 @@
 package app
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -127,5 +128,15 @@ func TestTheKeysPageListsEveryBindingTheCharacterCanUse(t *testing.T) {
 	with := strings.Join(screen.KeyLines(m, screen.View{Duo: &screen.DuoView{}}, 200), "\n")
 	if !strings.Contains(with, "bring your second character in or out") {
 		t.Errorf("a client with a second character is not told its keys:\n%s", with)
+	}
+}
+
+// The help names every command the command line answers, as "/word".
+func TestTheHelpNamesEveryCommand(t *testing.T) {
+	help := screen.HelpText(bindingModel(t), screen.View{}, 200)
+	for _, c := range LineCommands() {
+		if !regexp.MustCompile(`/` + c + `\b`).MatchString(help) {
+			t.Errorf("the help does not name /%s", c)
+		}
 	}
 }

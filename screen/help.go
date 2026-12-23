@@ -31,21 +31,21 @@ var Groups = []string{"Moving", "Fighting", "People and things", "Screens", "Lea
 // own keys on their last line.
 var Bindings = []Binding{
 	{Keys: []string{"up", "down", "left", "right", "w", "a", "s", "d"}, Show: "Arrows, W A S D", What: "tap for one 3 m step, hold to walk that way and let go to stop (Esc stops an Option-click walk)", Group: "Moving"},
-	{Keys: []string{"e", "enter"}, Show: "E, Enter", What: "go through the nearest door (stand at it)", Group: "Moving"},
+	{Keys: []string{"e", "enter"}, Show: "E, Enter", What: "Use a door: the nearest (stand at it)", Group: "Moving"},
 	{Keys: []string{"m"}, Show: "M", What: "the large map: Option-click a spot to walk there (arrows and Enter do too)", Group: "Moving"},
-	{Keys: []string{"+", "=", "-", "_"}, Show: "+ / -", What: "zoom the map in and out (the scroll wheel does too)", Group: "Moving"},
+	{Keys: []string{"+", "=", "-", "_"}, Show: "+ / -", What: "Zoom (the scroll wheel does too)", Group: "Moving"},
 	{Keys: []string{"W"}, Show: "Shift+W", What: "walk to the mob, person or drop last clicked, else your target, else the last clicked spot", Group: "Moving"},
 	{Keys: []string{"ctrl+a", "X"}, Show: "Ctrl+A, Shift+X", What: "name everything on the map, on or off (Alt does too); Shift+X clears your destination", Group: "Moving"},
-	{Keys: []string{"tab"}, Show: "Tab", What: "choose the next target", Group: "Fighting"},
-	{Keys: []string{"f1", "f2", "f3", "f4", "f5", "f6"}, Show: "F1-F6", What: "target yourself (F1) or the party's members as the Party panel lists them (F2-F6); clicking one there does too", Group: "Fighting"},
-	{Keys: []string{"esc"}, Show: "Esc", What: "clear the target", Group: "Fighting"},
-	{Keys: []string{"f", "space"}, Show: "F, Space", What: "auto-attack on or off (none targeted: what attacks you)", Group: "Fighting"},
+	{Keys: []string{"tab"}, Show: "Tab", What: "Next enemy: the nearest living mob first, then the next", Group: "Fighting"},
+	{Keys: []string{"f1", "f2", "f3", "f4", "f5", "f6"}, Show: "F1-F6", What: "Target yourself (F1); Target a party member (F2-F6), as the Party panel lists them; clicking one there does too", Group: "Fighting"},
+	{Keys: []string{"esc"}, Show: "Esc", What: "Close a window, then clear the target (first it stops an Option-click walk)", Group: "Fighting"},
+	{Keys: []string{"f", "space"}, Show: "F, Space", What: "Attack on or off: auto-attack (none targeted: what attacks you)", Group: "Fighting"},
 	{Keys: []string{"ctrl+r"}, Show: "Ctrl+R", What: "auto-retaliate on or off: fight back at once when something attacks you (on by default)", Group: "Fighting"},
 	{Keys: []string{"1", "2", "3", "4", "5", "6", "7", "8"}, Show: "1-8", What: "use that slot's ability on your target (9: your Echo, once you have one)", Group: "Fighting"},
 	{Keys: []string{"b"}, Show: "B", What: "set the ability slots (out of combat)", Group: "Fighting"},
 	{Keys: []string{"r"}, Show: "R", What: "when you are dead: give up your body and respawn; alive: answer the last tell", Group: "Fighting"},
 	{Keys: []string{"g"}, Show: "G", What: "talk to the nearest person", Group: "People and things"},
-	{Keys: []string{"l"}, Show: "L", What: "loot everything within reach that you may take", Group: "People and things"},
+	{Keys: []string{"l"}, Show: "L", What: "Take all loot in reach (what you may take)", Group: "People and things"},
 	{Keys: []string{"k"}, Show: "K", What: "contracts you hold (X gives one up)", Group: "People and things"},
 	{Keys: []string{"ctrl+k"}, Show: "Ctrl+K", What: "your quest chain: its step; X dismisses it for good", Group: "People and things"},
 	{Keys: []string{"n"}, Show: "N", What: "traders: buy, sell, train, bind, bank, sail", Group: "People and things"},
@@ -120,7 +120,7 @@ var guidePlaying = []section{
 	{"Moving and doors", [][2]string{
 		{"Arrows, W A S D", "tap for one 3 m step; hold to walk that way, let go to stop"},
 		{"Esc", "stop a walk begun by an Option-click"},
-		{"E, Enter", "go through the nearest door (stand at it)"},
+		{"E, Enter", "Use a door: the nearest (stand at it)"},
 		{"M", "the large map: Option-click a spot to walk there"},
 	}, []string{
 		"A terminal that reports key releases (Kitty, Ghostty, WezTerm, recent iTerm2) stops you the moment you let go. Any other steps once on a single press and walks while the key repeats, stopping about a tenth of a second after the repeats stop. Two keys held at once walk a diagonal where your terminal reports them.",
@@ -209,9 +209,9 @@ var guideChains = []section{
 		"A quest's own item is tagged [quest] (and gold) in the bags. It cannot be sold, banked or traded, and it leaves your bags when its quest is handed in, finished or given up; the log says so.",
 	}},
 	{"Fighting", [][2]string{
-		{"Tab", "choose the next target"},
-		{"Esc", "clear the target"},
-		{"F, Space", "auto-attack on or off"},
+		{"Tab", "Next enemy"},
+		{"Esc", "Close a window, then clear the target"},
+		{"F, Space", "Attack on or off: auto-attack"},
 		{"Ctrl+R", "auto-retaliate on or off (on, you fight back when attacked, even with no input)"},
 		{"1-8", "use the ability in that slot on your target (9: your Echo, once you have one)"},
 		{"R", "when you are dead: give up your body and wake at your bind point"},
@@ -420,6 +420,18 @@ func visibleWidth(s string) int {
 func HelpTitle(page int) string {
 	page = min(max(page, 0), len(helpPages)-1)
 	return "Help: " + helpPages[page].title
+}
+
+// HelpText is every page of the help as plain text at width w, for a test.
+func HelpText(m *model.Model, v View, w int) string {
+	var b strings.Builder
+	for _, p := range helpPages {
+		for _, l := range p.lines(m, v, w, Plain()) {
+			b.WriteString(strings.NewReplacer("{", "", "}", "", preStyled, "").Replace(l))
+			b.WriteByte('\n')
+		}
+	}
+	return b.String()
 }
 
 // HelpBindingKeys lists every key name the Bindings name, for a test.

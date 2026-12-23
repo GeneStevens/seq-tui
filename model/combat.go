@@ -77,7 +77,43 @@ func (m *Model) AbilityName(id string) string {
 	if a := m.Lessons[id]; a.GetName() != "" {
 		return a.GetName() // a trainer's lesson the character does not know yet (D52)
 	}
+	if n := m.abilityNames[id]; n != "" {
+		return n // the server named it in an event: another's or a mob's
+	}
 	return id
+}
+
+// noteAbilityName keeps the name an event gave its ability (ability_name).
+func (m *Model) noteAbilityName(e *pb.Event) {
+	type named interface {
+		GetAbility() string
+		GetAbilityName() string
+	}
+	var o named
+	switch b := e.GetBody().(type) {
+	case *pb.Event_Combat:
+		o = b.Combat
+	case *pb.Event_AbilityUsed:
+		o = b.AbilityUsed
+	case *pb.Event_CastStarted:
+		o = b.CastStarted
+	case *pb.Event_CastCancelled:
+		o = b.CastCancelled
+	case *pb.Event_CastInterrupted:
+		o = b.CastInterrupted
+	case *pb.Event_EffectApplied:
+		o = b.EffectApplied
+	case *pb.Event_EffectExpired:
+		o = b.EffectExpired
+	default:
+		return
+	}
+	if id, n := o.GetAbility(), o.GetAbilityName(); id != "" && n != "" {
+		if m.abilityNames == nil {
+			m.abilityNames = map[string]string{}
+		}
+		m.abilityNames[id] = n
+	}
 }
 
 // SlotOf is the slot (1 to 8, 9 for the Echo) an ability is in, 0 if none.
@@ -105,6 +141,12 @@ func (m *Model) EffectsOn(id string) []Effect {
 		return m.Self.Effects
 	}
 	return m.TargetEffects[id]
+}
+
+// Sneaking says whether the entity is in stealth, as far as the client knows:
+// its stealth effect, which the server tells everyone in view (D287).
+func (m *Model) Sneaking(id string) bool {
+	return slices.ContainsFunc(m.EffectsOn(id), func(e Effect) bool { return e.Kind == "stealth" })
 }
 
 // Gauge is what the ability bar says of one slot, a hint for the player: the

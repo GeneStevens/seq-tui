@@ -128,6 +128,17 @@ func (m *Model) noteEffects(en *pb.EntityState, now int64) {
 	}
 }
 
+// arrivalEffects takes the effects an entity comes into view with as all it
+// has: the arrival is the whole of it (a sneaker arrives sneaking, D287), and
+// what was known of it before it left view is gone.
+func (m *Model) arrivalEffects(en *pb.EntityState, now int64) {
+	if en.GetId() == m.Self.ID {
+		return
+	}
+	delete(m.TargetEffects, en.GetId())
+	m.noteEffects(en, now)
+}
+
 // setGroup replaces the character's group with the members listed.
 func (m *Model) setGroup(group []*pb.GroupMember, now int64) {
 	m.Group = map[string]*Member{}

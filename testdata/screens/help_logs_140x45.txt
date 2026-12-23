@@ -15,9 +15,9 @@
 │   quest is handed in, finished or given up; the log says so.                                                                             │
 │                                                                                                                                          │
 │ Fighting                                                                                                                                 │
-│   Tab               choose the next target                                                                                               │
-│   Esc               clear the target                                                                                                     │
-│   F, Space          auto-attack on or off                                                                                                │
+│   Tab               Next enemy                                                                                                           │
+│   Esc               Close a window, then clear the target                                                                                │
+│   F, Space          Attack on or off: auto-attack                                                                                        │
 │   Ctrl+R            auto-retaliate on or off (on, you fight back when attacked, even with no input)                                      │
 │   1-8               use the ability in that slot on your target (9: your Echo, once you have one)                                        │
 │   R                 when you are dead: give up your body and wake at your bind point                                                     │
