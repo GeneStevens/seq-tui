@@ -162,7 +162,30 @@ const (
 	SlotNoMana
 	SlotNoTarget // an enemy ability and nothing targeted
 	SlotRange    // the target is farther than the ability reaches
+	SlotOn       // the ability is on (a stance, or Sneak's stealth): its key turns it off (D219, D293)
 )
+
+// toggledOff is an ability_used's reason when the use turned the ability off
+// (D219, D293).
+const toggledOff = "toggled_off"
+
+// stealthy says whether the ability's effects include stealth (D293): its
+// cooldown starts when its stealth ends, not when it is used.
+func stealthy(a *pb.AbilityInfo) bool {
+	return slices.ContainsFunc(a.GetEffects(), func(e *pb.AbilityEffect) bool { return e.GetKind() == "stealth" })
+}
+
+// On says whether the character's own toggle (a stance, D219) or stealth
+// (Sneak, D293) of the ability is on it, so that its key turns it off.
+func (m *Model) On(ability string) bool {
+	a := m.AbilityByID(ability)
+	if a == nil || !a.GetToggle() {
+		return false
+	}
+	return slices.ContainsFunc(m.Self.Effects, func(e Effect) bool {
+		return e.Ability == ability && e.Source == m.Self.ID && (!stealthy(a) || e.Kind == "stealth")
+	})
+}
 
 // Slot reports the state of slot n (1 to 8) at game time now, and the time left
 // when it waits on a cooldown. The range check uses the straight distance to
@@ -178,6 +201,9 @@ func (m *Model) Slot(n int, now int64) (g Gauge, leftMs int64) {
 	a := m.AbilityByID(s.Ability)
 	if a == nil {
 		return SlotEmpty, 0
+	}
+	if m.On(s.Ability) {
+		return SlotOn, 0 // the server turns it off whatever the cooldowns
 	}
 	if r := m.Self.ReadyAtMs[s.Ability]; r > now {
 		return SlotCooldown, r - now
@@ -332,13 +358,16 @@ func (m *Model) applyCombatEvent(e *pb.Event) {
 		}
 	case *pb.Event_AbilityUsed:
 		if o := b.AbilityUsed; o.GetActor() == me {
+			if o.GetReason() == toggledOff {
+				break // turning it off is free: no cooldown, global or its own (D219, D293)
+			}
 			if m.Self.Cast == nil {
 				m.Self.GCDUntilMs = at + m.Self.GCDMs // an instant ability starts it when it is used
 			}
 			m.Self.Cast = nil
 			m.Self.LastCastEnd = nil
-			if a := m.AbilityByID(o.GetAbility()); a != nil && a.GetCooldownMs() > 0 && m.Self.ReadyAtMs != nil {
-				m.Self.ReadyAtMs[o.GetAbility()] = at + a.GetCooldownMs()
+			if a := m.AbilityByID(o.GetAbility()); a != nil && a.GetCooldownMs() > 0 && !stealthy(a) && m.Self.ReadyAtMs != nil {
+				m.Self.ReadyAtMs[o.GetAbility()] = at + a.GetCooldownMs() // a stealthy one's starts as its stealth ends
 			}
 		}
 	case *pb.Event_EffectApplied:
@@ -360,6 +389,9 @@ func (m *Model) applyCombatEvent(e *pb.Event) {
 		gone := Effect{Ability: o.GetAbility(), Source: o.GetSource(), Kind: o.GetKind(), Stat: o.GetStat()}
 		if o.GetTarget() == me {
 			m.Self.Effects = withoutEffect(m.Self.Effects, gone)
+			if a := m.AbilityByID(o.GetAbility()); a != nil && o.GetKind() == "stealth" && o.GetSource() == me && a.GetCooldownMs() > 0 && m.Self.ReadyAtMs != nil {
+				m.Self.ReadyAtMs[o.GetAbility()] = at + a.GetCooldownMs() // D293: its cooldown starts as its stealth ends
+			}
 		} else if fx := m.TargetEffects[o.GetTarget()]; fx != nil {
 			if fx = withoutEffect(fx, gone); len(fx) == 0 {
 				delete(m.TargetEffects, o.GetTarget())
