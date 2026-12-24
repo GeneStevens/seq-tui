@@ -239,3 +239,44 @@ func TestAbilityReasonsAreInWords(t *testing.T) {
 		}
 	}
 }
+
+// Sneak's cooldown runs from when its stealth ends, a stance's from when it is
+// turned on; while either is on its slot says so, whatever the cooldowns, and
+// turning it off starts no cooldown (D219, D293).
+func TestAToggleOnSaysSoAndSneaksCooldownStartsWhenItEnds(t *testing.T) {
+	for _, c := range []struct {
+		name, kind    string
+		readyAfterOn  int64 // the ready time once it is on
+		readyAfterOff int64 // the ready time once it is off at 4000
+	}{
+		{"sneak", "stealth", 0, 4000 + 5000},
+		{"stance", "buff", 2000 + 5000, 2000 + 5000},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			m := model.New()
+			snap := snapshot(1, c.name)
+			info := snap.GetSnapshot().GetSelf().GetAbilities()[0]
+			info.Toggle, info.Target, info.CastMs = true, "self", 0
+			info.Effects = []*pb.AbilityEffect{{Kind: c.kind}}
+			m.Apply(snap)
+			at(m, 2000, &pb.Event_AbilityUsed{AbilityUsed: &pb.AbilityUsed{Actor: "me", Ability: c.name, Target: "me"}})
+			at(m, 2000, &pb.Event_EffectApplied{EffectApplied: &pb.EffectApplied{Target: "me", Source: "me", Ability: c.name, Kind: c.kind}})
+			if g, _ := m.Slot(1, 2500); g != model.SlotOn || m.Self.ReadyAtMs[c.name] != c.readyAfterOn {
+				t.Fatalf("on: gauge %v, ready at %d", g, m.Self.ReadyAtMs[c.name])
+			}
+			gcd := m.Self.GCDUntilMs
+			at(m, 4000, &pb.Event_AbilityUsed{AbilityUsed: &pb.AbilityUsed{Actor: "me", Ability: c.name, Target: "me", Reason: "toggled_off"}})
+			at(m, 4000, &pb.Event_EffectExpired{EffectExpired: &pb.EffectExpired{Target: "me", Source: "me", Ability: c.name, Kind: c.kind}})
+			if g, left := m.Slot(1, 4000); g != model.SlotCooldown || left != c.readyAfterOff-4000 || m.Self.GCDUntilMs != gcd {
+				t.Fatalf("off: gauge %v left %d, gcd %d (was %d)", g, left, m.Self.GCDUntilMs, gcd)
+			}
+			// A reconnect takes the server's ready time.
+			snap.GetSnapshot().GetSelf().GetSlots()[0].ReadyAtMs = c.readyAfterOff
+			snap.GetSnapshot().Seq, snap.GetSnapshot().GameTimeMs = 10, 4000
+			m.Apply(snap)
+			if g, left := m.Slot(1, 4000); g != model.SlotCooldown || left != c.readyAfterOff-4000 {
+				t.Fatalf("reconnected: gauge %v left %d", g, left)
+			}
+		})
+	}
+}

@@ -174,6 +174,8 @@ func slotStatus(g model.Gauge, left int64) string {
 	switch g {
 	case model.SlotReady:
 		return "ready"
+	case model.SlotOn:
+		return onOff(true) // a stance or Sneak is on: the key turns it off
 	case model.SlotCasting:
 		return "busy"
 	case model.SlotCooldown:
@@ -213,7 +215,7 @@ func slotCell(m *model.Model, v View, n, cw int, st Styler) string {
 	// slot, and the cells are told apart by the blank that ends each.
 	right := cost + slotStatus(g, left)
 	cell := fit(fmt.Sprintf("%d %s %s", n, fit(strings.TrimRight(name, " "), max(min(width(name), cw-3-width(right)-2), 1)), right), cw-1) + " "
-	if g != model.SlotReady {
+	if g != model.SlotReady && g != model.SlotOn {
 		return st.Dim(cell)
 	}
 	return st.Bold(cell)

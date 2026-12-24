@@ -359,6 +359,15 @@ func TestSlotsSayWhatStopsThem(t *testing.T) {
 	if out := draw(); strings.Count(out, "mana") != 2 { // Flame Dart costs 6 and still can be cast; Root and Frost Bolt cannot
 		t.Errorf("not enough mana:\n%s", out)
 	}
+	// A stance that is on says so, with auto-attack's word, over its mana and cooldown.
+	before := strings.Count(draw(), "ON")
+	a := m.Self.Abilities[0]
+	a.Toggle = true
+	m.Self.Effects = append(m.Self.Effects, model.Effect{Ability: a.GetId(), Source: m.Self.ID, Kind: "buff", Stat: "armor"})
+	m.Self.ReadyAtMs[a.GetId()] = m.GameTimeMs + 60000
+	if out := draw(); strings.Count(out, "ON") != before+1 {
+		t.Errorf("a stance on:\n%s", out)
+	}
 }
 
 func TestCastEndedLineShowsWhy(t *testing.T) {
