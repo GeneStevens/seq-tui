@@ -8,8 +8,9 @@
 // pipe the runner writes key bytes to, so a key is parsed as a terminal's would
 // be. The session is client.Session, the transport the program uses.
 //
-// Two speed gates are enforced here (D49): each scenario under MaxScenario, and
-// the whole suite under MaxSuite (see Main).
+// No scenario fails on wall time (seq-design D290): each one's wall and CPU time
+// are printed, and only a runaway fails, one that has the process use more than
+// RunawayCPU while it runs (see budget.go and Main).
 package scenario
 
 import (
@@ -44,12 +45,6 @@ import (
 	"github.com/GeneStevens/seq/testserver"
 )
 
-// The speed gates of D49.
-const (
-	MaxScenario = 2 * time.Second
-	MaxSuite    = 25 * time.Second // about twice the suite's time on an idle host (T8)
-)
-
 // Environment variables a run reads.
 const (
 	// EnvFixtures names a directory: a scenario that declares a fixture writes
@@ -61,8 +56,8 @@ const (
 	// EnvWorld names a directory of packs to load instead of the pinned
 	// seq-world's.
 	EnvWorld = "SEQ_WORLD_PACKS"
-	// EnvSlow is a duration each scenario waits at its end, to show a speed
-	// gate failing.
+	// EnvSlow is a CPU time each scenario burns at its end, to show the
+	// runaway gate failing.
 	EnvSlow = "SEQ_SCENARIO_SLOW"
 )
 
@@ -72,27 +67,21 @@ const Tick = 100 * time.Millisecond
 // Sizes the scenario goldens are drawn at.
 var Sizes = [][2]int{{80, 24}, {140, 45}}
 
-// TooSlow says how a scenario that took took, against limit, fails; "" if it passed.
-func TooSlow(what string, took, limit time.Duration) string {
-	if took <= limit {
-		return ""
-	}
-	return fmt.Sprintf("%s took %v; the limit is %v", what, took.Round(time.Millisecond), limit)
-}
-
 // World is a server and the players in it.
 type World struct {
 	T       *testing.T
 	Srv     *testserver.Server
 	began   time.Time
+	cpuAt   time.Duration // the process's CPU time when the scenario began
 	players []*Player
 	rec     *record.Writer
 	logRoot string // where the players' own session logs are kept (D64)
 	nlogs   int    // sessions started, for their ids
-	// stepped: the scenario is held to MaxScenario a step (see Step), not as a
+	// stepped: the scenario is held to RunawayCPU a step (see Step), not as a
 	// whole.
 	stepped bool
 	stepAt  time.Time
+	stepCPU time.Duration
 	// longWalk: the zones give a heading walk a long timeout (WalkTimeoutMs), so
 	// a key held for seconds needs no keep-alive between looks.
 	longWalk bool
@@ -104,7 +93,7 @@ type World struct {
 // ms) with NewWithWalkTimeout.
 const WalkTimeoutMs = 20_000
 
-// New starts a server for the scenario t and holds the scenario to MaxScenario.
+// New starts a server for the scenario t and holds the scenario to RunawayCPU.
 func New(t *testing.T, o testserver.Options) *World {
 	t.Helper()
 	return NewWithWalkTimeout(t, o, WalkTimeoutMs)
@@ -112,8 +101,8 @@ func New(t *testing.T, o testserver.Options) *World {
 
 // parallel lets the scenario t run beside the others: each has its own server
 // and clock, so the suite takes the time of its slowest few, not of their sum.
-// Only a few run at once (parallelism), so that a scenario held to MaxScenario
-// is not slowed by the dozens waiting beside it. A scenario that starts a
+// Only a few run at once (parallelism), so that the CPU time a scenario sees the
+// process use is mostly its own. A scenario that starts a
 // second world is parallel once.
 func parallel(t *testing.T) {
 	if _, again := inParallel.LoadOrStore(t, true); again {
@@ -166,38 +155,41 @@ func NewWithWalkTimeout(t *testing.T, o testserver.Options, ms int) *World {
 
 func newOn(t *testing.T, srv *testserver.Server) *World {
 	t.Helper()
-	w := &World{T: t, began: time.Now(), Srv: srv, logRoot: filepath.Join(t.TempDir(), "sessions")}
+	w := &World{T: t, began: time.Now(), cpuAt: cpuTime(), Srv: srv, logRoot: filepath.Join(t.TempDir(), "sessions")}
 	t.Cleanup(func() {
 		if d, err := time.ParseDuration(os.Getenv(EnvSlow)); err == nil {
-			time.Sleep(d)
+			spin(d)
 		}
-		took := time.Since(w.began)
-		t.Logf("scenario %s: %v", t.Name(), took.Round(time.Millisecond))
+		wall, cpu := time.Since(w.began), cpuTime()-w.cpuAt
+		t.Logf("scenario %s: %v wall, %v CPU", t.Name(), wall.Round(time.Millisecond), cpu.Round(time.Millisecond))
 		if w.stepped {
 			return // every step was held to the limit as it ended
 		}
-		note(t.Name(), took)
-		gate("scenario "+t.Name(), took, MaxScenario, func(m string) { t.Error(m) }, func(m string) { t.Log(m) })
+		note(t.Name(), wall, cpu)
+		if m := Runaway("scenario "+t.Name(), wall, cpu, RunawayCPU); m != "" {
+			t.Error(m)
+		}
 	})
 	return w
 }
 
-// Step runs one step of a scenario that is too long for MaxScenario as a whole
-// (a delve cleared from end to end): the steps are held to the limit one by one,
-// the first from the start of the scenario, each of the others from the end of the
-// one before, and the suite is still held to MaxSuite. A scenario of one piece
-// stays under MaxScenario in all.
+// Step runs one step of a long scenario (a delve cleared from end to end): the
+// steps are held to RunawayCPU one by one, the first from the start of the
+// scenario, each of the others from the end of the one before, and their times
+// are printed one by one.
 func (w *World) Step(name string, f func()) {
 	w.T.Helper()
 	if !w.stepped {
-		w.stepped, w.stepAt = true, w.began
+		w.stepped, w.stepAt, w.stepCPU = true, w.began, w.cpuAt
 	}
 	f()
-	took := time.Since(w.stepAt)
-	w.stepAt = time.Now()
-	w.T.Logf("scenario %s, step %s: %v", w.T.Name(), name, took.Round(time.Millisecond))
-	note(w.T.Name()+" "+name, took)
-	gate("scenario "+w.T.Name()+", step "+name, took, MaxScenario, func(m string) { w.T.Error(m) }, func(m string) { w.T.Log(m) })
+	wall, cpu := time.Since(w.stepAt), cpuTime()-w.stepCPU
+	w.stepAt, w.stepCPU = time.Now(), cpuTime()
+	w.T.Logf("scenario %s, step %s: %v wall, %v CPU", w.T.Name(), name, wall.Round(time.Millisecond), cpu.Round(time.Millisecond))
+	note(w.T.Name()+" "+name, wall, cpu)
+	if m := Runaway("scenario "+w.T.Name()+", step "+name, wall, cpu, RunawayCPU); m != "" {
+		w.T.Error(m)
+	}
 }
 
 // The zones of seq-world's Thornwick pack (D54), by id. The scenarios load
@@ -1255,14 +1247,14 @@ var (
 	times   []string
 )
 
-func note(name string, took time.Duration) {
+func note(name string, wall, cpu time.Duration) {
 	timesMu.Lock()
 	defer timesMu.Unlock()
-	times = append(times, fmt.Sprintf("  %-50s %v", name, took.Round(time.Millisecond)))
+	times = append(times, fmt.Sprintf("  %-50s %v wall, %v CPU", name, wall.Round(time.Millisecond), cpu.Round(time.Millisecond)))
 }
 
 // Main is a TestMain for a package of scenarios: it runs them, prints each one's
-// time and holds the whole suite to MaxSuite.
+// wall and CPU time and holds the whole suite to RunawaySuiteCPU.
 func Main(m *testing.M) {
 	model.FixClock() // lines carry the time they came: a golden needs it fixed (D121)
 	// The world's packs are loaded once, before any scenario: a scenario that
@@ -1274,13 +1266,16 @@ func Main(m *testing.M) {
 			os.Exit(1)
 		}
 	}
-	began := time.Now()
+	began, cpuAt := time.Now(), cpuTime()
 	code := m.Run()
-	total := time.Since(began)
+	wall, cpu := time.Since(began), cpuTime()-cpuAt
 	if len(times) > 0 {
-		fmt.Printf("scenario times:\n%s\nsuite: %v\n", strings.Join(times, "\n"), total.Round(time.Millisecond))
+		fmt.Printf("scenario times:\n%s\nsuite: %v wall, %v CPU\n", strings.Join(times, "\n"), wall.Round(time.Millisecond), cpu.Round(time.Millisecond))
 	}
-	gate("the scenario suite", total, MaxSuite, func(m string) { fmt.Println("FAIL:", m); code = 1 }, func(m string) { fmt.Println(m) })
+	if m := Runaway("the scenario suite", wall, cpu, RunawaySuiteCPU); m != "" {
+		fmt.Println("FAIL:", m)
+		code = 1
+	}
 	os.Exit(code)
 }
 

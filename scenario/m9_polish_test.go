@@ -87,8 +87,8 @@ func TestLogoutWithTheOKey(t *testing.T) {
 	}
 	ann.LogOut()
 	// The server settles after the logout, on the clock the scenario moves. A stall
-	// there (SEQ-057) still shows: the scenario's own speed gate (MaxScenario, loaded
-	// by the host's load) fails the run, and a hang is the package's to stop; no
+	// there (SEQ-057) still shows: a wait that spins fails on its CPU budget
+	// (HangCPU), and a hang is the package's to stop; no
 	// wall-clock assertion of its own here.
 	w.Advance(time.Second)
 	w.Settle()
