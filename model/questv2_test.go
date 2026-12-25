@@ -99,40 +99,38 @@ func watchSnap(m *model.Model, seq uint64, progress int64, combat bool) {
 	snap(m, seq, "downs", &pb.SelfState{InCombat: combat, Quest: &pb.QuestInfo{Id: "q", Step: 2, Kind: "watch", Need: 20, Progress: progress, Unit: "seconds"}}, nil)
 }
 
-// A watch that falls back to nothing says why, and keeps saying it until it is
-// past where it was; a fight on the timer says so at once.
-func TestAWatchThatResetsSaysWhy(t *testing.T) {
+// A running watch says "Watching…"; a paused one says only the server's words
+// while its notice stands; one that never ran says nothing more in a fight than
+// its step's own text; one that falls back (a death) says it started over.
+func TestAWatchRunsPausesOrNeverRan(t *testing.T) {
+	const paused = "Your watch is paused at 12 of 20 seconds. It will continue when you're out of combat and back at the shore."
 	m := model.New()
 	hint := func() string { return m.WatchHint(m.Quest()) }
-	watchSnap(m, 1, 12, false)
-	if hint() != "" {
-		t.Errorf("a running watch: %q", hint())
+	line := func() string { return m.QuestProgressLine(m.Quest()) }
+	watchSnap(m, 1, 0, true)
+	if hint() != "" || line() != "Watching… 0 of 20 s" {
+		t.Errorf("never ran, in a fight: hint %q, line %q", hint(), line())
 	}
-	watchSnap(m, 2, 0, false)
-	if h := hint(); !strings.Contains(h, "started over at 12 s") || !strings.Contains(h, "left the spot") {
-		t.Errorf("left the spot: %q", h)
+	watchSnap(m, 2, 12, false)
+	if hint() != "" || line() != "Watching… 12 of 20 s" {
+		t.Errorf("running: hint %q, line %q", hint(), line())
 	}
-	watchSnap(m, 3, 5, false)
-	if h := hint(); !strings.Contains(h, "started over at 12 s") {
-		t.Errorf("still short of the old mark: %q", h)
+	watchSnap(m, 3, 12, true)
+	questEvent(m, 3500, model.QuestNotice, 2, paused, nil)
+	event(m, 3600, &pb.Event{Body: &pb.Event_ObjectiveHints{ObjectiveHints: &pb.ObjectiveHints{Actor: "me", Hints: []*pb.Hint{{Kind: "objective", Label: strings.TrimSuffix(paused, ".")}}}}})
+	if hint() != paused || line() != "" {
+		t.Errorf("paused: hint %q, line %q", hint(), line())
 	}
-	watchSnap(m, 4, 12, false)
-	if hint() != "" {
-		t.Errorf("past it: %q", hint())
+	event(m, 3700, &pb.Event{Body: &pb.Event_ObjectiveHints{ObjectiveHints: &pb.ObjectiveHints{Actor: "me", Hints: []*pb.Hint{{Kind: "objective", Label: "Watch from the shore"}}}}})
+	watchSnap(m, 4, 13, false)
+	if hint() != "" || line() != "Watching… 13 of 20 s" {
+		t.Errorf("goes on: hint %q, line %q", hint(), line())
 	}
-	watchSnap(m, 5, 8, false)
-	watchSnap(m, 6, 0, true)
-	if h := hint(); !strings.Contains(h, "in combat") {
-		t.Errorf("in a fight: %q", h)
+	watchSnap(m, 5, 0, false)
+	if h := hint(); h != "The watch started over at 13 s." {
+		t.Errorf("started over: %q", h)
 	}
-	// A delta carries the same news as a snapshot.
-	watchSnap(m, 7, 9, false)
-	m.Apply(&pb.ServerMessage{Body: &pb.ServerMessage_TickFrame{TickFrame: &pb.TickFrame{Deltas: []*pb.SelfDelta{{Part: &pb.SelfDelta_Quest{Quest: &pb.QuestDelta{Quest: &pb.QuestInfo{Id: "q", Step: 2, Kind: "watch", Need: 20, Progress: 0}}}}}}}})
-	if h := hint(); !strings.Contains(h, "started over at 12 s") || !strings.Contains(h, "left the spot") {
-		t.Errorf("a delta's reset (the old mark of 12 s stands): %q", h)
-	}
-	// The next step starts clean.
-	snap(m, 8, "downs", &pb.SelfState{Quest: &pb.QuestInfo{Id: "q", Step: 3, Kind: "kill", Need: 3}}, nil)
+	snap(m, 6, "downs", &pb.SelfState{Quest: &pb.QuestInfo{Id: "q", Step: 3, Kind: "kill", Need: 3}}, nil)
 	if hint() != "" {
 		t.Errorf("another step: %q", hint())
 	}

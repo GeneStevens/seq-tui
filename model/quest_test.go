@@ -165,7 +165,7 @@ func TestStandingNPCsOfTheZoneMapAreKnownBeforeSeen(t *testing.T) {
 // contract taken early until the quest moves on. A notice with no words keeps
 // nothing and puts nothing in the short log.
 func TestANoticeIsKeptWhileTheObjectiveCarriesIt(t *testing.T) {
-	const broken = "The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight."
+	const broken = "Your watch is paused at 12 of 180 seconds. It will continue when you're out of combat and back at the mill pond."
 	const later = "First Steps still asks this of you first: Speak to your class trainer."
 	watch := &pb.QuestInfo{Id: "first-steps", Name: "First Steps", Step: 2, Steps: 4, Kind: "watch", Need: 180}
 	hints := func(m *model.Model, ms int64, label string) {

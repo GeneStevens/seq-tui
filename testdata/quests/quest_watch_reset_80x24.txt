@@ -4,11 +4,11 @@
 │ Now:                                                                         │
 │   Watch the shore from the green.                                            │
 │   Watching… 0 of 20 s                                                        │
-│   The watch started over at 12 s: you left the spot. Stay within the spot,   │
-│   out of combat, for the whole time.                                         │
+│   The watch started over at 12 s.                                            │
 │   (place: Highfold)                                                          │
 │                                                                              │
 │ It is optional: nothing waits for it and nothing reminds you.                │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
