@@ -75,7 +75,7 @@ func TestQuestV2Goldens(t *testing.T) {
 			cut := proto.Clone(questSteps["watch"]).(*pb.QuestInfo)
 			cut.Progress = 0
 			snapQuest(m, cut)
-		}, []string{"Watching… 0 of 20 s", "started over at 12 s", "you left the spot"}},
+		}, []string{"Watching… 0 of 20 s", "The watch started over at 12 s."}},
 		{"quest_zone", "zone", func(m *model.Model, v *screen.View) { v.Quest = &screen.QuestUI{} }, []string{"This step is in another zone: Thornwick.", "Take the Town Gate: 204m SW of you"}},
 		{"quest_downs_from_thornwick", "downs", func(m *model.Model, v *screen.View) { v.Quest = &screen.QuestUI{} }, []string{"This step is in another zone: Thornwick Downs.", "Take the Downs Gate: 18m E of you"}},
 		{"quest_panel_downs_from_thornwick", "downs", func(m *model.Model, v *screen.View) {}, []string{"in another zone:"}},

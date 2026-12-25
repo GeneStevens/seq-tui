@@ -61,8 +61,8 @@ func TestHoverReadsTheServersQuestMarker(t *testing.T) {
 	}
 }
 
-// brokenWatch is the server's notice of a watch a fight broke (D251).
-const brokenWatch = "The watch is broken: it starts over, from 0 of 180 seconds, once you are out of the fight."
+// brokenWatch is the server's notice of a watch a fight paused (D251, seq SEQ-579).
+const brokenWatch = "Your watch is paused at 12 of 180 seconds. It will continue when you're out of combat and back at the mill pond."
 
 // "Quest complete", with the level the server says was reached, the two losses
 // the server now speaks and its notices (a broken watch, a contract taken
@@ -143,16 +143,17 @@ func TestABrokenWatchStaysOnTheTrackerWhileTheHintsSayIt(t *testing.T) {
 		t.Errorf("the tracker lacks the broken watch:\n%s", s)
 	}
 	// On a watch step the quest box beside the map and the quest screen say it
-	// under the step, in colour, with no styling turned into text ("?[33m").
+	// under the step, in colour, with no styling turned into text ("?[33m"), and
+	// not "Watching…": the watch is paused.
 	m.Self.Quest = &pb.QuestInfo{Id: "errand", Name: "The Errand", Step: 1, Steps: 2, Kind: "watch", Need: 180, Text: "Watch the Mill Pond for 3 minutes."}
 	for _, v := range []screen.View{{Conn: screen.ConnOnline}, {Conn: screen.ConnOnline, Quest: &screen.QuestUI{}}} {
 		out := screen.Render(m, v, 160, 50, screen.ANSI())
-		if strings.Contains(out, "?[") || !strings.Contains(out, "The watch is broken:") || !strings.Contains(out, "Watching… 0 of 180 s") {
+		if strings.Contains(out, "?[") || !strings.Contains(out, "Your watch is paused at") || strings.Contains(out, "Watching…") {
 			t.Errorf("quest screen %v: the broken watch under the step, in colour:\n%s", v.Quest != nil, out)
 		}
 	}
 	apply(m, hints(7, "Take a contract")) // the watch runs again
-	if s := side(m); strings.Contains(s, "watch is broken") {
+	if s := side(m); strings.Contains(s, "watch is paused") {
 		t.Errorf("the tracker keeps the broken watch after the hints changed:\n%s", s)
 	}
 	if logs := strings.Join(strings.Fields(screen.Render(m, screen.View{Conn: screen.ConnOnline}, 160, 50, screen.Plain())), " "); !strings.Contains(logs, brokenWatch) {

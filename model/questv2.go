@@ -28,9 +28,11 @@ func (m *Model) QuestItemRefusal(inst string) string {
 }
 
 // QuestProgressLine says how far the current step is: "Kills: 2 of 5", "Held:
-// 2 of 3 charm beads", "Watching… 12 of 20 s". Empty for a step with no count.
+// 2 of 3 charm beads", "Watching… 12 of 20 s". Empty for a step with no count,
+// and for a watch the server says is paused: its notice tells the kept seconds
+// in its own words, and the watch is not watching.
 func (m *Model) QuestProgressLine(q *pb.QuestInfo) string {
-	if q.GetNeed() <= 0 {
+	if q.GetNeed() <= 0 || (q.GetKind() == "watch" && m.BrokenWatch() != "") {
 		return ""
 	}
 	of := fmt.Sprintf("%d of %d", m.stepProgress(q), q.GetNeed())
@@ -119,8 +121,10 @@ func (m *Model) QuestDoor(q *pb.QuestInfo) (string, *pb.Pos) {
 	return "door", p
 }
 
-// WatchHint is the plain note under a watch step that has gone back to the
-// start, "" while it runs or for any other step: why, and what to do.
+// WatchHint is the plain note under a watch step the server says is paused (its
+// own words), or one that has gone back to the start (since the server pauses
+// an interrupted watch, only a death does that); "" while it runs, for a watch
+// that never ran (its step's own text says what to do) or for any other step.
 func (m *Model) WatchHint(q *pb.QuestInfo) string {
 	if q.GetKind() != "watch" {
 		return ""
@@ -128,41 +132,34 @@ func (m *Model) WatchHint(q *pb.QuestInfo) string {
 	if t := m.BrokenWatch(); t != "" { // the server's own words win while it says the watch is broken
 		return t
 	}
-	switch {
-	case m.Self.InCombat && q.GetProgress() == 0:
-		return "The watch is stopped while you are in combat. It starts again from nothing when the fight is over."
-	case m.watchReset != nil && m.watchReset.quest == q.GetId() && m.watchReset.step == q.GetStep() && q.GetProgress() < m.watchReset.peak:
-		return fmt.Sprintf("The watch started over at %d s: you %s. Stay within the spot, out of combat, for the whole time.", m.watchReset.peak, m.watchReset.why)
+	if r := m.watchReset; r != nil && r.quest == q.GetId() && r.step == q.GetStep() && q.GetProgress() < r.peak {
+		return fmt.Sprintf("The watch started over at %d s.", r.peak)
 	}
 	return ""
 }
 
-// watchNote remembers that a watch went back: the quest and step, how far it
-// had come and why.
+// watchNote remembers that a watch went back: the quest and step, and how far
+// it had come.
 type watchNote struct {
 	quest string
 	step  int64
 	peak  int64
-	why   string
 }
 
 // noteQuestChange compares the quest view before and after: a watch whose
-// seconds fell has been reset by leaving the spot or by a fight.
+// seconds fell has been started over (the server pauses a watch on a fight or
+// a step out of the spot, so this is a death).
 func (m *Model) noteQuestChange(old, now *pb.QuestInfo) {
 	if now.GetKind() != "watch" || old.GetKind() != "watch" || old.GetId() != now.GetId() || old.GetStep() != now.GetStep() {
 		m.watchReset = nil
 		return
 	}
 	if now.GetProgress() < old.GetProgress() {
-		why := "left the spot"
-		if m.Self.InCombat || len(m.Self.Attackers) > 0 {
-			why = "were in combat"
-		}
 		peak := old.GetProgress()
 		if r := m.watchReset; r != nil && r.quest == now.GetId() && r.step == now.GetStep() {
 			peak = max(peak, r.peak)
 		}
-		m.watchReset = &watchNote{quest: now.GetId(), step: now.GetStep(), peak: peak, why: why}
+		m.watchReset = &watchNote{quest: now.GetId(), step: now.GetStep(), peak: peak}
 	}
 }
 

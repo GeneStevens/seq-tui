@@ -58,7 +58,7 @@ func questScreenLines(m *model.Model, ui *QuestUI, w, h int, st Styler) []string
 // styled: a caller must not fit them again, which would turn the styling into
 // text): what to do, how far it has come, where it is done (the zone and the
 // door to take when that is another zone, and with detail the target) and why
-// a watch went back (quests v2, or the server's broken-watch notice), each
+// a watch is paused (the server's notice) or went back, each
 // starting with ind.
 func stepLines(m *model.Model, q *pb.QuestInfo, w int, ind string, detail bool, st Styler) []string {
 	var out []string
